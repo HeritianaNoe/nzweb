@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Programming Language — Compiled, Statically-Typed &amp; Fast</title>
+  <link rel="icon" type="image/png" href="nz.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <img src="nz.png" alt="NZ Icon" class="logo-img" />
+        <span class="logo-text">NZ Programming Language</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#examples">Code Examples</a>
+        <a href="#installation">Installation</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="version-pill">
+            <span class="dot"></span> version 0.1.0.6903 Stable Release
+          </div>
+          <h1>Fast, clean, and easy to use.</h1>
+          <p class="hero-subtitle">
+            <strong>NZ</strong> (<code>.nz</code>) is a <em>compiled</em> and <em>statically-typed</em> language. Built to write reliable applications with clean, simple <em>syntax</em>, <em>garbage collection</em>, and batteries-included tooling.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary">Download v0.1.0.6903</a>
+            <a href="#examples" class="btn btn-secondary">View Examples</a>
+          </div>
+          <div class="hero-meta">
+            <span>Compiler: <code>nzc</code></span>
+            <span>•</span>
+            <span>Extension: <code>.nz</code></span>
+          </div>
+        </div>
+
+        <div class="hero-terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="red"></span>
+              <span class="yellow"></span>
+              <span class="green"></span>
+            </div>
+            <span class="terminal-title">main.nz — nzc</span>
+          </div>
+          <pre class="terminal-body"><code><span class="kw">import</span> nz.system;
+
+<span class="type">string</span>[] args = <span class="type">System</span>.<span class="fn">args</span>();
+
+<span class="kw">if</span>(args.<span class="fn">length</span>() == <span class="num">0</span>){
+  <span class="kw">const</span> <span class="type">string</span> lang = <span class="str">"NZ Language"</span>;
+  <span class="type">int</span> year = <span class="num">2026</span>;
+
+  <span class="fn">write</span>(<span class="str">"Welcome to {lang} ({year})"</span>);
+}</code></pre>
+          <div class="terminal-output">
+            <span class="prompt">$</span> nzc run main.nz<br />
+            <span class="out-text">Welcome to NZ Language (2026)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why choose <span class="accent">NZ</span>?</h2>
+          <p>Designed for developers who want high performance without getting bogged down by complexity.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Compiled &amp; Fast</h3>
+            <p>
+              The <code>nzc</code> compiler compiles <code>.nz</code> source code directly into <em>native machine code</em> for high runtime performance.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Statically-Typed &amp; Safe</h3>
+            <p>
+              Catch errors before running your program. Features controlled <em>null-by-default</em> semantics, <code>const</code> immutability, and automatic <em>garbage collection</em>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>Object-Oriented &amp; Concurrent</h3>
+            <p>
+              Full support for <code>class</code>, <code>interface</code>, <code>abstract</code>, <code>extends</code>, and <code>try/catch</code>, along with <em>threads</em> and <em>locks</em> for concurrent work.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Built-in Standard Library</h3>
+            <p>
+              No external packages needed for core tasks: includes <code>nz.io</code>, <code>nz.math</code>, and <code>nz.system</code> right out of the box.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Code Examples -->
+    <section id="examples" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Code Examples <span class="accent">(.nz)</span></h2>
+          <p>See how clean and readable code looks in the NZ language.</p>
+        </div>
+
+        <div class="code-showcase">
+          <div class="code-toolbar">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tab="hello" role="tab">Hello World &amp; Variables</button>
+              <button class="tab-btn" data-tab="oop" role="tab">OOP (Interface &amp; Class)</button>
+              <button class="tab-btn" data-tab="http" role="tab">HTTP Client</button>
+            </div>
+            <button class="copy-btn" id="copyCodeBtn" title="Copy code">
+              <span id="copyBtnText">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="code-container">
+            <div class="code-filename" id="codeFilename">main.nz</div>
+            <pre><code id="codeDisplay"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Installation -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Get the <span class="accent">NZ Compiler (nzc)</span></h2>
+          <p>Detect your operating system and start building right away.</p>
+        </div>
+
+        <!-- Auto-detected OS Banner -->
+        <div class="detected-os-box" id="detectedOsBox">
+          <div class="detected-info">
+            <span class="badge-recommended">Recommended for your system</span>
+            <h3 id="detectedTitle">Detecting your operating system...</h3>
+            <p id="detectedDetails">Version 1.0.0 • Includes Standard Library</p>
+          </div>
+          <a href="#" id="detectedDownloadBtn" class="btn btn-primary btn-lg">
+            Download Installer
+          </a>
+        </div>
+
+        <!-- All Platforms Grid -->
+        <div class="download-grid">
+          <div class="download-card" data-os="windows">
+            <div class="os-header">
+              <h3>Windows (x64)</h3>
+              <span class="file-tag">.zip</span>
+            </div>
+            <p class="file-desc">Complete installer package with automatic <code>nzc</code> PATH setup.</p>
+            <div class="file-meta">
+              <span><strong>File:</strong> nz-windows-x64.zip</span>
+              <span><strong>Size:</strong> 115.3 MB</span>
+            </div>
+            <a href="#download-win" class="btn btn-secondary btn-block download-trigger" data-file="nz-windows-x64.zip">
+              Download for Windows
+            </a>
+          </div>
+
+          <div class="download-card" data-os="linux">
+            <div class="os-header">
+              <h3>Linux (x86_64)</h3>
+              <span class="file-tag">.zip</span>
+            </div>
+            <p class="file-desc">Ready-to-use archive for Ubuntu, Debian, Fedora, and Arch Linux.</p>
+            <div class="file-meta">
+              <span><strong>File:</strong> nzc-linux-x64.zip</span>
+              <span><strong>Size:</strong> 13.8 MB</span>
+            </div>
+            <a href="#download-linux" class="btn btn-secondary btn-block download-trigger" data-file="nzc-linux-x64.zip">
+              Download for Linux
+            </a>
+          </div>
+
+          <div class="download-card" data-os="macos">
+            <div class="os-header">
+              <h3>macOS (Universal)</h3>
+              <span class="file-tag">.zip</span>
+            </div>
+            <p class="file-desc">Supports Apple Silicon and Intel processors.</p>
+            <div class="file-meta">
+              <span><strong>File:</strong> nzc-macos-universal.zip</span>
+              <span><strong>Size:</strong> 25.2 MB</span>
+            </div>
+            <a href="#download-mac" class="btn btn-secondary btn-block download-trigger" data-file="nzc-macos-universal.zip">
+              Download for macOS
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Installation Guide -->
+        <div id="installation" class="install-guide">
+          <h3>Verification &amp; First Run (Terminal)</h3>
+          <p>Once <code>nzc</code> is installed, open your Terminal or Command Prompt and run these commands:</p>
+          <div class="terminal-box">
+            <div class="cmd-line">
+              <span class="comment"># 1. Verify the compiler is installed</span>
+            </div>
+            <div class="cmd-line">
+              <span class="prompt">$</span> <span class="cmd">nzc --version</span>
+            </div>
+            <br />
+            <div class="cmd-line">
+              <span class="comment"># 2. Create project</span>
+            </div>
+            <div class="cmd-line">
+              <span class="prompt">$</span> <span class="cmd">nzc create hello</span>
+            </div>
+            <br />
+            <div class="cmd-line">
+              <span class="comment"># 3. Run a project directly</span>
+            </div>
+            <div class="cmd-line">
+              <span class="prompt">$</span> <span class="cmd">nzc run hello</span>
+            </div>
+            <br />
+            <div class="cmd-line">
+              <span class="comment"># 4. Or compile into a standalone native binary</span>
+            </div>
+            <div class="cmd-line">
+              <span class="prompt">$</span> <span class="cmd">nzc build hello -o hello</span>
+            </div>
+            <br />
+            <div class="cmd-line">
+              <span class="comment"># 5. Help</span>
+            </div>
+            <div class="cmd-line">
+              <span class="prompt">$</span> <span class="cmd">nzc --help</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="nz.png" alt="NZ Icon" class="logo-img logo-img-sm" />
+        <span>NZ Programming Language</span>
+      </div>
+      <p class="copyright">&copy; 2026 NZ Language. Created by RASOLOMANANA Heritiana Noé.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification for download demo -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
