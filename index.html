@@ -221,8 +221,82 @@
           </div>
         </div>
 
-        <!-- Quick Installation Guide -->
+        <!-- Step-by-Step Installation Guide -->
         <div id="installation" class="install-guide">
+          <h3>NZ Installation Guide</h3>
+          <p>Follow the step-by-step instructions below to extract, install, and verify <code>nzc</code> on macOS, Linux, and Windows.</p>
+
+          <div class="download-grid" style="margin-bottom: 32px;">
+            <!-- macOS -->
+            <div class="card">
+              <div class="os-header">
+                <h3>macOS</h3>
+                <span class="file-tag">.zip</span>
+              </div>
+              <div class="terminal-box">
+                <div class="cmd-line"><span class="comment"># 1. Extract the downloaded archive</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">unzip nz-macos-universal.zip</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 2. Navigate into the directory</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">cd nz-macos-universal</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 3. Grant execute permissions</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">chmod +x install.sh</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 4. Run the installation script</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">./install.sh</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 5. Verify the installation</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">~/.local/nz/bin/nzc --version</span></div>
+              </div>
+            </div>
+
+            <!-- Linux -->
+            <div class="card">
+              <div class="os-header">
+                <h3>Linux</h3>
+                <span class="file-tag">.zip</span>
+              </div>
+              <div class="terminal-box">
+                <div class="cmd-line"><span class="comment"># 1. Extract the downloaded archive</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">unzip nz-linux-x64.zip</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 2. Navigate into the directory</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">cd nz-linux-x64</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 3. Grant execute permissions</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">chmod +x install.sh</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 4. Run the installation script</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">./install.sh</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 5. Verify the installation</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">~/.local/nz/bin/nzc --version</span></div>
+              </div>
+            </div>
+
+            <!-- Windows -->
+            <div class="card">
+              <div class="os-header">
+                <h3>Windows</h3>
+                <span class="file-tag">.zip</span>
+              </div>
+              <div class="terminal-box">
+                <div class="cmd-line"><span class="comment"># 1. Extract the downloaded archive</span></div>
+                <div class="cmd-line"><span class="prompt">&gt;</span> <span class="cmd">unzip nz-windows-x64.zip</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 2. Navigate into the directory</span></div>
+                <div class="cmd-line"><span class="prompt">&gt;</span> <span class="cmd">cd nz-windows-x64</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 3. Verify the executable works</span></div>
+                <div class="cmd-line"><span class="prompt">&gt;</span> <span class="cmd">bin\nzc --version</span></div>
+              </div>
+              <p class="file-desc" style="margin-top: 12px; margin-bottom: 0;">
+                Tip: You can also extract using PowerShell, a third-party tool, or right-click and select "Extract All".
+              </p>
+            </div>
+          </div>
+
           <h3>Verification &amp; First Run (Terminal)</h3>
           <p>Once <code>nzc</code> is installed, open your Terminal or Command Prompt and run these commands:</p>
           <div class="terminal-box">
