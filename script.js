@@ -255,7 +255,7 @@ client.<span class="fn">setHeader</span>(<span class="str">"Accept"</span>, <spa
   const detectedDetails = document.getElementById("detectedDetails");
   const detectedDownloadBtn = document.getElementById("detectedDownloadBtn");
 
-  detectedTitle.textContent = `NZ version 0.1.0.6903 for ${detected.name}`;
+  detectedTitle.textContent = `NZ version 0.1.3.936 for ${detected.name}`;
   detectedDetails.textContent = `File: ${detected.file} (${detected.size})`;
   detectedDownloadBtn.textContent = `Download ${detected.file}`;
   detectedDownloadBtn.dataset.file = detected.file;
