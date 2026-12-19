@@ -46,17 +46,20 @@
       <nav id="toc-nav" class="toc-nav">
         <a href="#sec-1" class="nav-link">1. Overview &amp; Structure</a>
         <a href="#sec-2" class="nav-link">2. Types, Variables &amp; Literals</a>
-        <a href="#sec-3" class="nav-link">3. All 44 Keywords</a>
+        <a href="#sec-3" class="nav-link">3. Keywords</a>
         <a href="#sec-4" class="nav-link">4. Operators &amp; Expressions</a>
         <a href="#sec-5" class="nav-link">5. Strings &amp; Interpolation</a>
         <a href="#sec-6" class="nav-link">6. Conditionals &amp; Loops</a>
         <a href="#sec-7" class="nav-link">7. Functions &amp; Generics</a>
-        <a href="#sec-8" class="nav-link">8. 1D &amp; 2D Arrays</a>
-        <a href="#sec-9" class="nav-link">9. struct, interface &amp; OOP</a>
+        <a href="#sec-8" class="nav-link">8. Arrays &amp; Maps</a>
+        <a href="#sec-9" class="nav-link">9. OOP: class, interface, struct, enum</a>
         <a href="#sec-10" class="nav-link">10. Exceptions</a>
-        <a href="#sec-11" class="nav-link">11. Imports &amp; Organization</a>
-        <a href="#sec-12" class="nav-link">12. Complete Example</a>
-        <a href="#sec-13" class="nav-link">13. Limitations &amp; Notes</a>
+        <a href="#sec-11" class="nav-link">11. Imports &amp; Modules</a>
+        <a href="#sec-14" class="nav-link">12. Concurrency (Thread, Lock, Future)</a>
+        <a href="#sec-15" class="nav-link">13. Standard Library Overview</a>
+        <a href="#sec-16" class="nav-link">14. Compiler CLI</a>
+        <a href="#sec-12" class="nav-link">15. Complete Example</a>
+        <a href="#sec-13" class="nav-link">16. Limitations &amp; Notes</a>
       </nav>
 
       <div class="sidebar-footer-links">
@@ -74,7 +77,7 @@
       <section id="intro" class="hero-card">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          <span>Reference Issue 2026-12-16</span>
+          <span>Reference · aligned with nzc 2026-12-18</span>
         </div>
         <h1 class="hero-title">
           NZ Language <span class="accent-text">Syntax Reference</span>
@@ -83,15 +86,14 @@
           Keywords, types, control flow, object-oriented constructs, and runnable examples
         </p>
         <p class="hero-desc">
-          Reference guide built from the NZ source codebase (<code>nzc</code>, <code>lib/nz</code>, and <code>examples</code>).
-          It covers declarations, types, operators, control structures, functions, arrays, structs, classes, generics, exceptions, imports, and complete programs.
+          Reference guide aligned with the current <code>nzc</code> compiler, standard library (<code>lib/nz</code>), and examples. Covers program structure (no <code>main</code>), types (including nullable and generics), operators, control flow, functions, arrays and maps, OOP (class, interface, struct, enum), concurrency, exceptions, imports, CLI usage, and complete programs.
         </p>
         <div class="hero-actions">
-          <a href="#sec-3" class="btn btn-primary">Browse 44 Keywords</a>
+          <a href="#sec-3" class="btn btn-primary">Browse Keywords</a>
           <a href="index.html" class="btn btn-secondary">Return to Landing Page</a>
         </div>
         <div class="hero-note">
-          <strong>Note:</strong> This guide reflects the examined <code>nz_source_updated.zip</code> source snapshot. Constructs or library APIs absent from the inspected files are not treated as guaranteed.
+          <strong>Note:</strong> This guide matches the current language surface: ANTLR/legacy frontends, semantic analysis, LLVM codegen, and the <code>examples/</code> corpus. Prefer the compiler diagnostics when behavior differs from older notes.
         </div>
       </section>
 
@@ -204,10 +206,10 @@ double sci = 1.5e3;</code></pre>
       <section id="sec-3" class="doc-section">
         <div class="section-heading">
           <span class="section-num">03</span>
-          <h2>Complete Keyword List (44)</h2>
+          <h2>Complete Keyword List</h2>
         </div>
         <p>
-          Extracted from the repository's lexer keyword table, grouped by category:
+          Reserved words recognized by the lexer (grouped by category). API names such as <code>write</code> or <code>List</code> are not keywords.
         </p>
 
         <div class="kw-grid">
@@ -221,21 +223,21 @@ double sci = 1.5e3;</code></pre>
           <div class="kw-card">
             <h3>Classes &amp; Abstractions</h3>
             <div class="kw-list">
-              <span class="kw-badge">class</span><span class="kw-badge">extends</span><span class="kw-badge">interface</span><span class="kw-badge">abstract</span><span class="kw-badge">implements</span><span class="kw-badge">override</span><span class="kw-badge">static</span><span class="kw-badge">struct</span>
+              <span class="kw-badge">class</span><span class="kw-badge">extends</span><span class="kw-badge">interface</span><span class="kw-badge">abstract</span><span class="kw-badge">implements</span><span class="kw-badge">override</span><span class="kw-badge">static</span><span class="kw-badge">struct</span><span class="kw-badge">enum</span>
             </div>
           </div>
 
           <div class="kw-card">
             <h3>Control Flow</h3>
             <div class="kw-list">
-              <span class="kw-badge">if</span><span class="kw-badge">else</span><span class="kw-badge">switch</span><span class="kw-badge">case</span><span class="kw-badge">for</span><span class="kw-badge">while</span><span class="kw-badge">do</span><span class="kw-badge">break</span><span class="kw-badge">continue</span>
+              <span class="kw-badge">if</span><span class="kw-badge">else</span><span class="kw-badge">switch</span><span class="kw-badge">case</span><span class="kw-badge">default</span><span class="kw-badge">for</span><span class="kw-badge">while</span><span class="kw-badge">do</span><span class="kw-badge">break</span><span class="kw-badge">continue</span>
             </div>
           </div>
 
           <div class="kw-card">
             <h3>Exceptions</h3>
             <div class="kw-list">
-              <span class="kw-badge">try</span><span class="kw-badge">catch</span><span class="kw-badge">throw</span>
+              <span class="kw-badge">try</span><span class="kw-badge">catch</span><span class="kw-badge">finally</span><span class="kw-badge">throw</span>
             </div>
           </div>
 
@@ -290,7 +292,7 @@ double sci = 1.5e3;</code></pre>
               <tr><td class="cell-strong">Increment / decrement</td><td class="mono-accent">++ -- <span class="text-muted-inline">(prefix and postfix)</span></td></tr>
               <tr><td class="cell-strong">Comparison</td><td class="mono-accent">== != &lt; &lt;= &gt; &gt;=</td></tr>
               <tr><td class="cell-strong">Logical</td><td class="mono-accent">&amp;&amp; || !</td></tr>
-              <tr><td class="cell-strong">Bitwise</td><td class="mono-accent">&amp; | ^ &lt;&lt; &gt;&gt;</td></tr>
+              <tr><td class="cell-strong">Bitwise</td><td class="mono-accent">&amp; | ^ ~ &lt;&lt; &gt;&gt;</td></tr>
               <tr><td class="cell-strong">Bitwise assignment</td><td class="mono-accent">&amp;= |= ^= &lt;&lt;= &gt;&gt;=</td></tr>
               <tr><td class="cell-strong">Conditional (ternary)</td><td class="mono-accent">condition ? value1 : value2</td></tr>
               <tr><td class="cell-strong">Punctuation / access</td><td class="mono-accent">( ) { } [ ] ; , . : ?</td></tr>
@@ -486,7 +488,7 @@ string s = identity<string>("NZ");</code></pre>
       <section id="sec-8" class="doc-section">
         <div class="section-heading">
           <span class="section-num">08</span>
-          <h2>1D &amp; 2D Arrays</h2>
+          <h2>Arrays &amp; Map Literals</h2>
         </div>
         <p>
           Arrays are typed. The <code>length</code> property returns element count. README examples confirm <code>append(value)</code> and its alias <code>push(value)</code>, <code>pop()</code>, <code>remove(value)</code>, and <code>removeAt(index)</code>.
@@ -528,7 +530,7 @@ grid.removeAt(0); // removes a row</code></pre>
       <section id="sec-9" class="doc-section">
         <div class="section-heading">
           <span class="section-num">09</span>
-          <h2>struct, interface &amp; Object-Oriented Programming</h2>
+          <h2>OOP: class, interface, struct &amp; enum</h2>
         </div>
 
         <h3><code>struct</code></h3>
@@ -612,7 +614,7 @@ abstract class Member {
           <h2>Exceptions</h2>
         </div>
         <p>
-          NZ supports <code>try</code>, <code>catch</code>, and <code>throw</code>. Examples throw error strings and catch them in a <code>catch</code> block.
+          NZ supports structured <code>try</code> / <code>catch</code> / <code>finally</code> and <code>throw</code>. The catch parameter may include an optional type (often <code>string</code>).
         </p>
         <div class="code-card" data-lang="nz" data-title="exceptions.nz">
 <pre><code>void divide(int a, int b) {
@@ -647,6 +649,139 @@ import "lib/geometry.nz";  // relative source file</code></pre>
         </div>
         <p>
           Standard modules provide built-in capabilities across the runtime, while imported <code>.nz</code> files can share classes, interfaces, functions, and constants.
+        </p>
+      </section>
+
+
+      <!-- Section: Nullable (embedded earlier style via sec-2 add if needed; full blocks here) -->
+      <section id="sec-nullable" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">02b</span>
+          <h2>Nullable Types</h2>
+        </div>
+        <p>
+          Append <code>?</code> to a type to allow <code>null</code>. Useful for optional values and partial initialization.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="nullable.nz">
+<pre><code>int? score = null;
+string? name = "Aina";
+
+if (score == null) {
+    score = 0;
+}
+write("score = {score}, name = {name}");</code></pre>
+        </div>
+        <p class="note-sm">
+          Always test against <code>null</code> before reading a nullable value. Generic instantiations may also be nullable, e.g. <code>List&lt;int&gt;?</code>.
+        </p>
+      </section>
+
+      <section id="sec-enum" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">09b</span>
+          <h2>enum</h2>
+        </div>
+        <p>
+          Enumerations declare a fixed set of named variants. Underlying values are ordered indices starting at zero.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="enum.nz">
+<pre><code>enum Color {
+    Red,
+    Green,
+    Blue
+}
+
+Color c = Color.Green;
+write(c);</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-14" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">12</span>
+          <h2>Concurrency: Thread, Lock &amp; Future</h2>
+        </div>
+        <p>
+          Multithreading lives in the <code>nz.system</code> package. Import it before using <code>Thread</code>, <code>Lock</code>, or <code>Future&lt;T&gt;</code>.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="future.nz">
+<pre><code>import nz.system;
+
+int work(int n) {
+    return n * n;
+}
+
+Future&lt;int&gt; f = Future&lt;int&gt;(work, 5);
+int result = f.get();
+write("result = {result}");</code></pre>
+        </div>
+        <div class="code-card" data-lang="nz" data-title="thread_lock.nz">
+<pre><code>import nz.system;
+
+Lock lock = Lock();
+int shared = 0;
+
+void bump() {
+    lock.acquire();
+    shared = shared + 1;
+    lock.release();
+}
+
+Thread t = Thread(bump);
+t.start();
+t.wait();
+write("shared = {shared}");</code></pre>
+        </div>
+        <p class="note-sm">
+          <code>System.args()</code>, <code>exit</code>, <code>EXIT_SUCCESS</code>, and <code>EXIT_FAILURE</code> are also provided by <code>nz.system</code>.
+        </p>
+      </section>
+
+      <section id="sec-15" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">13</span>
+          <h2>Standard Library Overview</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="col-md">Module</th><th>Provides</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono-accent">nz.io</td><td>Console and file I/O, processes</td></tr>
+              <tr><td class="mono-accent">nz.net</td><td>HTTP client/server, request and response types</td></tr>
+              <tr><td class="mono-accent">nz.collections</td><td>Dynamic lists, maps, sets, generic collections</td></tr>
+              <tr><td class="mono-accent">nz.math</td><td>Mathematical functions and constants</td></tr>
+              <tr><td class="mono-accent">nz.system</td><td>Date/time, regex helpers, Thread, Lock, Future, System.args, exit</td></tr>
+              <tr><td class="mono-accent">nz.json / nz.xml</td><td>Serialization and parsing</td></tr>
+              <tr><td class="mono-accent">nz.security</td><td>Hashing and related helpers</td></tr>
+              <tr><td class="mono-accent">nz.exception</td><td>Base exception definitions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-16" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">14</span>
+          <h2>Compiler CLI (<code>nzc</code>)</h2>
+        </div>
+        <div class="code-card" data-lang="bash" data-title="cli">
+<pre><code>nzc --version
+nzc --help
+
+# Run a source file directly
+nzc run main.nz
+
+# Compile to a native binary
+nzc build main.nz -o main
+./main
+
+# Common flags (see --help for your build)
+nzc build examples/hello -o hello -run</code></pre>
+        </div>
+        <p>
+          Entry programs do not declare <code>void main()</code> or <code>int main(string[] args)</code>. Use top-level statements and, when needed, <code>System.args()</code> after <code>import nz.system;</code>.
         </p>
       </section>
 
@@ -702,16 +837,17 @@ write(labels.toString());</code></pre>
           <h2>Limitations &amp; Things to Verify</h2>
         </div>
         <ul class="bullet-list">
-          <li>The lexer reserves the 44 keywords listed above; API names are not reserved keywords.</li>
-          <li>Functions and methods use braced blocks; expression-bodied <code>=&gt;</code> syntax is noted as unsupported.</li>
-          <li>Nullable types <code>T?</code> appear in language notes, but nullable operator rules beyond what is shown in the repository are not assumed here.</li>
-          <li>String methods and conversions follow the provided examples; verify edge cases against compiler tests when treating behavior as a full specification.</li>
-          <li>Examples illustrate syntax usage; run a local build of <code>nzc</code> to confirm behavior in your target environment.</li>
+          <li>Keywords are reserved by the lexer; library names (<code>write</code>, <code>List</code>, <code>Thread</code>, …) are ordinary identifiers.</li>
+          <li>Functions and methods always use braced <code>{ ... }</code> bodies. Expression-bodied <code>=&gt;</code> syntax is not supported.</li>
+          <li>There is no <code>main()</code> entry: top-level statements in the entry <code>.nz</code> file run in source order. Imported files should contain declarations only.</li>
+          <li>Nullable types use the <code>T?</code> suffix. Prefer explicit checks against <code>null</code> before use.</li>
+          <li>Concurrency types <code>Thread</code>, <code>Lock</code>, and <code>Future&lt;T&gt;</code> require <code>import nz.system;</code>.</li>
+          <li>Run a local <code>nzc</code> build against <code>examples/</code> to confirm behavior for your target platform.</li>
         </ul>
 
         <div class="sources-box">
-          <strong>Referenced sources:</strong>
-          <code>README.md</code>, <code>include/Token.hpp</code>, <code>src/Lexer.cpp</code>, <code>examples/01_language_fundamentals</code>, <code>examples/04_full_syntax_tour</code>, <code>examples/arrays</code>, <code>examples/arrays2d</code>, <code>examples/collections</code>, <code>examples/regex</code>, <code>examples/class</code>, <code>examples/interface</code>, <code>examples/struct</code>, <code>examples/exceptions</code>.
+          <strong>Aligned with:</strong>
+          current <code>nzc</code> grammar and AST, <code>README.md</code>, <code>examples/</code> (fundamentals, OOP, generics, nullable, concurrency, collections, regex, HTTP), and the standard library under <code>lib/nz</code>.
         </div>
       </section>
 
