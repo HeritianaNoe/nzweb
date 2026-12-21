@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Language — Standard Library Reference</title>
+  <link rel="icon" type="image/png" href="nz.png" />
+  <link rel="stylesheet" href="help.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle table of contents">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand-link">
+          <img src="nz.png" alt="NZ Icon" class="brand-icon" />
+          <span class="brand-text-full">NZ Programming Language</span>
+          <span class="brand-text-short">NZ</span>
+        </a>
+      </div>
+      <nav class="header-right" style="display:flex;gap:18px;align-items:center;font-size:0.9rem;">
+        <a href="index.html#features" style="color:var(--text-secondary);">Features</a>
+        <a href="index.html#examples" style="color:var(--text-secondary);">Examples</a>
+        <a href="index.html#installation" style="color:var(--text-secondary);">Install</a>
+        <a href="document.html" style="color:var(--text-secondary);">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="page-container">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-mobile-header">
+        <span>Table of Contents</span>
+        <button id="close-sidebar-btn" type="button" class="close-sidebar-btn" aria-label="Close table of contents">✕</button>
+      </div>
+      <p class="sidebar-label">Standard Library</p>
+      <nav id="toc-nav" class="toc-nav">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#nz-collections" class="nav-link">1. nz.collections</a>
+        <a href="#nz-math" class="nav-link">2. nz.math</a>
+        <a href="#nz-io" class="nav-link">3. nz.io</a>
+        <a href="#nz-system" class="nav-link">4. nz.system</a>
+        <a href="#nz-exception" class="nav-link">5. nz.exception</a>
+        <a href="#nz-json" class="nav-link">6. nz.json</a>
+        <a href="#nz-xml" class="nav-link">7. nz.xml</a>
+        <a href="#nz-net" class="nav-link">8. nz.net</a>
+        <a href="#nz-security" class="nav-link">9. nz.security</a>
+        <a href="#concurrency" class="nav-link">10. Concurrency</a>
+      </nav>
+      <div class="sidebar-footer-links">
+        <p class="sidebar-footer-title">Documentation</p>
+        <a href="document.html">Syntax &amp; Language Reference</a>
+        <a href="index.html#examples">Interactive Examples</a>
+        <a href="index.html#installation">Installation Guide</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="overview" class="hero-card">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Standard Library · aligned with NZ Language Reference v1.1 · December 2026</span>
+        </div>
+        <h1 class="hero-title">NZ <span class="accent-text">Standard Library</span></h1>
+        <p class="hero-subtitle">Built-in packages, APIs, and runnable examples for every category</p>
+        <p class="hero-desc">
+          Dedicated reference for the NZ standard library packages listed in the official
+          <em>NZ Language Reference</em> (Version 1.1, December 2026). Import any package at the top
+          of your <code>.nz</code> file using <code>import nz.&lt;package&gt;;</code>.
+        </p>
+        <div class="hero-actions">
+          <a href="#nz-collections" class="btn btn-primary">Explore Packages</a>
+          <a href="document.html" class="btn btn-secondary">Back to Language Reference</a>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">00</span>
+          <h2>Packages Overview</h2>
+        </div>
+        <table class="doc-table">
+          <thead><tr><th>Package</th><th>Main contents</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">nz.collections</td><td><code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code></td></tr>
+            <tr><td class="mono-accent">nz.math</td><td>Mathematical functions (<code>sqrt</code>, <code>sin</code>, <code>cos</code>, <code>pi</code>, ...)</td></tr>
+            <tr><td class="mono-accent">nz.io</td><td>Files, read / write operations (<code>File</code>)</td></tr>
+            <tr><td class="mono-accent">nz.system</td><td><code>System.args()</code>, <code>exit</code>, environment</td></tr>
+            <tr><td class="mono-accent">nz.exception</td><td><code>Err.ensure</code>, <code>Err.fail</code>, <code>Err.failKind</code></td></tr>
+            <tr><td class="mono-accent">nz.json</td><td>Reading and writing JSON</td></tr>
+            <tr><td class="mono-accent">nz.xml</td><td>XML manipulation</td></tr>
+            <tr><td class="mono-accent">nz.net</td><td>HTTP client and networking</td></tr>
+            <tr><td class="mono-accent">nz.security</td><td>Security utilities</td></tr>
+            <tr><td class="mono-accent">Concurrency</td><td><code>Thread</code>, <code>Lock</code>, <code>Future&lt;T&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="nz-collections" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2>nz.collections</h2>
+        </div>
+        <p>Provides generic collection data structures: <code>List&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, and <code>Stack&lt;T&gt;</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="collections_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>collections_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-comment">// List&lt;T&gt;</span>
+<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; team = <span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt;();
+team.add(<span class="nz-string">&quot;Aina&quot;</span>);
+team.add(<span class="nz-string">&quot;Heritiana&quot;</span>);
+write(<span class="nz-string">&quot;team size = {team.size()}&quot;</span>);
+
+<span class="nz-comment">// Map&lt;K, V&gt;</span>
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; scores = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+scores.put(<span class="nz-string">&quot;Alice&quot;</span>, <span class="nz-number">95</span>);
+scores.put(<span class="nz-string">&quot;Bob&quot;</span>, <span class="nz-number">88</span>);
+
+<span class="nz-comment">// Set&lt;T&gt;, Queue&lt;T&gt;, Stack&lt;T&gt;</span>
+<span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt; uniqueIds = <span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt;();
+<span class="nz-type">Queue</span>&lt;<span class="nz-type">string</span>&gt; tasks = <span class="nz-type">Queue</span>&lt;<span class="nz-type">string</span>&gt;();
+<span class="nz-type">Stack</span>&lt;<span class="nz-type">string</span>&gt; history = <span class="nz-type">Stack</span>&lt;<span class="nz-type">string</span>&gt;();</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-math" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2>nz.math</h2>
+        </div>
+        <p>Mathematical helper functions and constants including <code>sqrt</code>, <code>sin</code>, <code>cos</code>, and <code>pi</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="math_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>math_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
+
+<span class="nz-type">double</span> x = <span class="nz-number">3.0</span>;
+<span class="nz-type">double</span> y = <span class="nz-number">4.0</span>;
+<span class="nz-type">double</span> hyp = <span class="nz-type">Math</span>.sqrt(x * x + y * y);
+
+write(<span class="nz-string">&quot;hypotenuse = {hyp}&quot;</span>);
+write(<span class="nz-string">&quot;sin(0) = {Math.sin(0.0)}&quot;</span>);
+write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-io" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2>nz.io</h2>
+        </div>
+        <p>File system access for reading and writing files via the <code>File</code> class.</p>
+        <div class="code-card" data-lang="nz" data-title="io_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>io_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io;
+
+<span class="nz-keyword">try</span> {
+    <span class="nz-type">File</span> f = <span class="nz-type">File</span>(<span class="nz-string">&quot;notes.txt&quot;</span>);
+    f.write(<span class="nz-string">&quot;Hello from NZ!&quot;</span>);
+    <span class="nz-type">string</span> content = f.read();
+    write(content);
+} <span class="nz-keyword">catch</span> (<span class="nz-type">FileException</span> e) {
+    write(<span class="nz-string">&quot;I/O error: {e.getMessage()}&quot;</span>);
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-system" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">04</span>
+          <h2>nz.system</h2>
+        </div>
+        <p>Access command-line arguments (<code>System.args()</code>), exit codes (<code>exit</code>), and environment utilities.</p>
+        <div class="code-card" data-lang="nz" data-title="system_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>system_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">string</span>[] args = <span class="nz-type">System</span>.args();   <span class="nz-comment">// args[0] = program name</span>
+write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length}&quot;</span>);
+
+<span class="nz-keyword">if</span> (args.length &lt; <span class="nz-number">1</span>) {
+    exit(EXIT_FAILURE);
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-exception" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">05</span>
+          <h2>nz.exception</h2>
+        </div>
+        <p>Structured error helpers including <code>Err.ensure</code>, <code>Err.fail</code>, and <code>Err.failKind</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="exception_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>exception_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.exception;
+
+<span class="nz-keyword">try</span> {
+    <span class="nz-type">int</span> age = -<span class="nz-number">5</span>;
+    <span class="nz-type">Err</span>.ensure(age &gt;= <span class="nz-number">0</span>, <span class="nz-string">&quot;Age must be non-negative&quot;</span>);
+    <span class="nz-comment">// Or explicitly fail:</span>
+    <span class="nz-comment">// Err.fail(&quot;Unexpected state&quot;);</span>
+    <span class="nz-comment">// Err.failKind(&quot;NumberFormatException&quot;, &quot;Invalid number&quot;);</span>
+} <span class="nz-keyword">catch</span> (e) {
+    write(<span class="nz-string">&quot;Caught: {e}&quot;</span>);
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-json" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">06</span>
+          <h2>nz.json</h2>
+        </div>
+        <p>Utilities for reading (parsing) and writing (serializing) JSON data.</p>
+        <div class="code-card" data-lang="nz" data-title="json_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>json_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.json;
+
+<span class="nz-type">string</span> raw = <span class="nz-string">&quot;{\&quot;name\&quot;: \&quot;NZ\&quot;, \&quot;version\&quot;: 1}&quot;</span>;
+<span class="nz-comment">// Parse and serialize JSON using nz.json helpers</span>
+write(raw);</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-xml" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">07</span>
+          <h2>nz.xml</h2>
+        </div>
+        <p>Utilities for parsing and manipulating XML documents.</p>
+        <div class="code-card" data-lang="nz" data-title="xml_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>xml_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.xml;
+
+<span class="nz-type">string</span> doc = <span class="nz-string">&quot;&lt;user&gt;&lt;name&gt;Aina&lt;/name&gt;&lt;/user&gt;&quot;</span>;
+<span class="nz-comment">// Manipulate XML nodes using nz.xml helpers</span>
+write(doc);</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-net" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">08</span>
+          <h2>nz.net</h2>
+        </div>
+        <p>Networking module providing HTTP client capabilities.</p>
+        <div class="code-card" data-lang="nz" data-title="net_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>net_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.net;
+
+<span class="nz-comment">// Perform HTTP requests using nz.net</span>
+<span class="nz-type">string</span> url = <span class="nz-string">&quot;https://example.com/api&quot;</span>;
+write(<span class="nz-string">&quot;Target endpoint: {url}&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="nz-security" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">09</span>
+          <h2>nz.security</h2>
+        </div>
+        <p>Security utilities for safe application operations.</p>
+        <div class="code-card" data-lang="nz" data-title="security_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>security_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.security;
+
+<span class="nz-comment">// Import nz.security to access built-in security utilities</span>
+write(<span class="nz-string">&quot;nz.security loaded&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="concurrency" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">10</span>
+          <h2>Concurrency (Thread, Lock, Future&lt;T&gt;)</h2>
+        </div>
+        <p>Concurrency primitives provided by the standard library: <code>Thread</code>, <code>Lock</code>, and <code>Future&lt;T&gt;</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="concurrency_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>concurrency_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">Lock</span> lock = <span class="nz-type">Lock</span>();
+<span class="nz-comment">// Thread t = Thread(...);</span>
+<span class="nz-comment">// Future&lt;int&gt; f = ...;</span></code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      function openSidebar() { sidebar.classList.add('open'); backdrop.classList.add('open'); }
+      function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+      const links = document.querySelectorAll('#toc-nav .nav-link');
+      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      function onScroll() {
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 120) current = sec;
+        }
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (current && current.id)));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+  </script>
+</body>
+</html>

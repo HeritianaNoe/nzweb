@@ -50,14 +50,16 @@
         <a href="#sec-6" class="nav-link">6. Conditionals &amp; Loops</a>
         <a href="#sec-7" class="nav-link">7. Functions &amp; Generics</a>
         <a href="#sec-8" class="nav-link">8. Arrays &amp; Maps</a>
-        <a href="#sec-9" class="nav-link">9. OOP: class, interface, struct, enum</a>
-        <a href="#sec-10" class="nav-link">10. Exceptions</a>
-        <a href="#sec-11" class="nav-link">11. Imports &amp; Modules</a>
-        <a href="#sec-12" class="nav-link">12. Concurrency</a>
-        <a href="#sec-13" class="nav-link">13. Standard Library</a>
-        <a href="#sec-14" class="nav-link">14. Compiler CLI</a>
-        <a href="#sec-15" class="nav-link">15. Complete Example</a>
-        <a href="#sec-16" class="nav-link">16. Notes &amp; Limitations</a>
+        <a href="#sec-9" class="nav-link">9. OOP: class &amp; interface</a>
+        <a href="#sec-structs" class="nav-link">10. Structs</a>
+        <a href="#sec-enums" class="nav-link">11. Enums</a>
+        <a href="#sec-10" class="nav-link">12. Exceptions</a>
+        <a href="#sec-11" class="nav-link">13. Imports &amp; Modules</a>
+        <a href="#sec-12" class="nav-link">14. Concurrency</a>
+        <a href="#sec-13" class="nav-link">15. Standard Library</a>
+        <a href="#sec-14" class="nav-link">16. Compiler CLI</a>
+        <a href="#sec-15" class="nav-link">17. Complete Example</a>
+        <a href="#sec-16" class="nav-link">18. Notes &amp; Limitations</a>
       </nav>
       <div class="sidebar-footer-links">
         <p class="sidebar-footer-title">Main Site</p>
@@ -443,7 +445,7 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
       <section id="sec-9" class="doc-section">
         <div class="section-heading">
           <span class="section-num">09</span>
-          <h2>OOP: class, interface, struct, enum</h2>
+          <h2>OOP: class &amp; interface</h2>
         </div>
 
         <h3>Classes</h3>
@@ -513,47 +515,6 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
     <span class="nz-type">string</span> getColor() { <span class="nz-keyword">return</span> <span class="nz-string">&quot;blue&quot;</span>; }
 }</code></pre>
         </div>
-        <h3>Structs</h3>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
-          <div class="code-card-header">
-            <div class="code-card-title">
-              <span class="code-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </span>
-              <span>main.nz</span>
-            </div>
-          </div>
-          <pre class="code-pre"><code><span class="nz-keyword">struct</span> <span class="nz-type">Vec2</span> {
-    <span class="nz-type">double</span> x = <span class="nz-number">0.0</span>;
-    <span class="nz-type">double</span> y = <span class="nz-number">0.0</span>;
-}
-
-<span class="nz-type">Vec2</span> v = <span class="nz-type">Vec2</span>();
-v.x = <span class="nz-number">3.0</span>;
-v.y = <span class="nz-number">4.0</span>;</code></pre>
-        </div>
-        <h3>Enums</h3>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
-          <div class="code-card-header">
-            <div class="code-card-title">
-              <span class="code-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </span>
-              <span>main.nz</span>
-            </div>
-          </div>
-          <pre class="code-pre"><code><span class="nz-keyword">enum</span> <span class="nz-type">Color</span> {
-    Red,
-    Green,
-    Blue
-}
-
-<span class="nz-type">Color</span> c = <span class="nz-type">Color</span>.Red;</code></pre>
-        </div>
         <h3>Access modifiers</h3>
         <table class="doc-table">
           <thead><tr><th>Modifier</th><th>Visibility</th></tr></thead>
@@ -566,9 +527,73 @@ v.y = <span class="nz-number">4.0</span>;</code></pre>
 
       </section>
 
-      <section id="sec-10" class="doc-section">
+      <section id="sec-structs" class="doc-section">
         <div class="section-heading">
           <span class="section-num">10</span>
+          <h2>Structs</h2>
+        </div>
+
+        <p>Structs are declared with the <code>struct</code> keyword. They are intended for simple value types (fields and optionally lightweight methods).</p>
+        <div class="code-card" data-lang="nz" data-title="structs_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>structs_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">struct</span> <span class="nz-type">Vec2</span> {
+    <span class="nz-type">double</span> x = <span class="nz-number">0.0</span>;
+    <span class="nz-type">double</span> y = <span class="nz-number">0.0</span>;
+}
+
+<span class="nz-type">Vec2</span> v = <span class="nz-type">Vec2</span>();
+v.x = <span class="nz-number">3.0</span>;
+v.y = <span class="nz-number">4.0</span>;
+write(<span class="nz-string">&quot;Vec2 = ({v.x}, {v.y})&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-enums" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">11</span>
+          <h2>Enums</h2>
+        </div>
+
+        <p>Enumerations are declared with the <code>enum</code> keyword to define a fixed set of named constants.</p>
+        <div class="code-card" data-lang="nz" data-title="enums_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>enums_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">enum</span> <span class="nz-type">Color</span> {
+    Red,
+    Green,
+    Blue
+}
+
+<span class="nz-keyword">enum</span> <span class="nz-type">Day</span> {
+    Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+}
+
+<span class="nz-type">Color</span> c = <span class="nz-type">Color</span>.Red;
+<span class="nz-type">Day</span> today = <span class="nz-type">Day</span>.Monday;
+write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-10" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">12</span>
           <h2>Exceptions</h2>
         </div>
 
@@ -610,7 +635,7 @@ v.y = <span class="nz-number">4.0</span>;</code></pre>
 
       <section id="sec-11" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">11</span>
+          <span class="section-num">13</span>
           <h2>Imports &amp; Modules</h2>
         </div>
         <div class="code-card" data-lang="nz" data-title="main.nz">
@@ -634,7 +659,7 @@ v.y = <span class="nz-number">4.0</span>;</code></pre>
 
       <section id="sec-12" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">12</span>
+          <span class="section-num">14</span>
           <h2>Concurrency</h2>
         </div>
 
@@ -658,9 +683,10 @@ v.y = <span class="nz-number">4.0</span>;</code></pre>
 
       <section id="sec-13" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">13</span>
+          <span class="section-num">15</span>
           <h2>Standard Library Overview</h2>
         </div>
+        <p>For full documentation and examples for every standard library package, see the dedicated <a href="stdlib.html" style="color:var(--accent);font-weight:600;">Standard Library Reference</a>.</p>
 
         <table class="doc-table">
           <thead><tr><th>Package</th><th>Main contents</th></tr></thead>
@@ -680,7 +706,7 @@ v.y = <span class="nz-number">4.0</span>;</code></pre>
 
       <section id="sec-14" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">14</span>
+          <span class="section-num">16</span>
           <h2>Compiler CLI</h2>
         </div>
 
@@ -711,7 +737,7 @@ nzc build main.nz -o my_prog</code></pre>
 
       <section id="sec-15" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">15</span>
+          <span class="section-num">17</span>
           <h2>Complete Example</h2>
         </div>
         <div class="code-card" data-lang="nz" data-title="main.nz">
@@ -758,7 +784,7 @@ write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);
 
       <section id="sec-16" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">16</span>
+          <span class="section-num">18</span>
           <h2>Notes &amp; Limitations</h2>
         </div>
 
