@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Language — Syntax &amp; Language Reference</title>
+  <link rel="icon" type="image/png" href="nz.png" />
+  <link rel="stylesheet" href="help.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle table of contents">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand-link">
+          <img src="nz.png" alt="NZ Icon" class="brand-icon" />
+          <span class="brand-text-full">NZ Programming Language</span>
+          <span class="brand-text-short">NZ</span>
+        </a>
+      </div>
+      <nav class="header-right" style="display:flex;gap:18px;align-items:center;font-size:0.9rem;">
+        <a href="index.html#features" style="color:var(--text-secondary);">Features</a>
+        <a href="index.html#examples" style="color:var(--text-secondary);">Examples</a>
+        <a href="index.html#installation" style="color:var(--text-secondary);">Install</a>
+        <a href="document.html" style="color:var(--accent);font-weight:600;">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="page-container">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-mobile-header">
+        <span>Table of Contents</span>
+        <button id="close-sidebar-btn" type="button" class="close-sidebar-btn" aria-label="Close table of contents">✕</button>
+      </div>
+      <p class="sidebar-label">Contents</p>
+      <nav id="toc-nav" class="toc-nav">
+        <a href="#sec-1" class="nav-link">1. Overview &amp; Structure</a>
+        <a href="#sec-2" class="nav-link">2. Types, Variables &amp; Literals</a>
+        <a href="#sec-3" class="nav-link">3. Keywords</a>
+        <a href="#sec-4" class="nav-link">4. Operators &amp; Expressions</a>
+        <a href="#sec-5" class="nav-link">5. Strings &amp; Interpolation</a>
+        <a href="#sec-6" class="nav-link">6. Conditionals &amp; Loops</a>
+        <a href="#sec-7" class="nav-link">7. Functions &amp; Generics</a>
+        <a href="#sec-8" class="nav-link">8. Arrays &amp; Maps</a>
+        <a href="#sec-9" class="nav-link">9. OOP: class, interface, struct, enum</a>
+        <a href="#sec-10" class="nav-link">10. Exceptions</a>
+        <a href="#sec-11" class="nav-link">11. Imports &amp; Modules</a>
+        <a href="#sec-12" class="nav-link">12. Concurrency</a>
+        <a href="#sec-13" class="nav-link">13. Standard Library</a>
+        <a href="#sec-14" class="nav-link">14. Compiler CLI</a>
+        <a href="#sec-15" class="nav-link">15. Complete Example</a>
+        <a href="#sec-16" class="nav-link">16. Notes &amp; Limitations</a>
+      </nav>
+      <div class="sidebar-footer-links">
+        <p class="sidebar-footer-title">Main Site</p>
+        <a href="index.html#features">Key Features</a>
+        <a href="index.html#examples">Interactive Examples</a>
+        <a href="index.html#installation">Installation Guide</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="intro" class="hero-card">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Reference · aligned with nzc · December 2026</span>
+        </div>
+        <h1 class="hero-title">NZ Language <span class="accent-text">Syntax Reference</span></h1>
+        <p class="hero-subtitle">Keywords, types, control flow, OOP, and runnable examples</p>
+        <p class="hero-desc">
+          Accurate reference derived from the ANTLR grammar (<code>NZLexer.g4</code> / <code>NZParser.g4</code>),
+          the project README, and the official examples. NZ is statically typed, garbage-collected,
+          and compiled by <code>nzc</code> (C++ / LLVM + ANTLR4).
+          <strong>There is no <code>main()</code> function</strong> — the compiler always starts from
+          <code>main.nz</code>; top-level statements in that file are the program entry point.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-1" class="btn btn-primary">Browse Reference</a>
+          <a href="index.html" class="btn btn-secondary">Return to Landing Page</a>
+        </div>
+      </section>
+
+      <section id="sec-1" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2>Overview &amp; Program Structure</h2>
+        </div>
+
+        <p>A <code>.nz</code> source file is a compilation unit. It may contain package, imports, declarations, and <strong>top-level statements</strong>.</p>
+        <div class="callout-box"><div class="callout-title">Entry point rule</div>
+          The NZ compiler always treats <code>main.nz</code> as the program entry. There is no <code>void main()</code>.
+          Top-level statements in <code>main.nz</code> run in source order. Top-level variables are global.
+        </div>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">string</span>[] args = <span class="nz-type">System</span>.args();   <span class="nz-comment">// args[0] = program name</span>
+<span class="nz-type">int</span> count = <span class="nz-number">0</span>;
+
+<span class="nz-keyword">void</span> hit() {
+    count = count + <span class="nz-number">1</span>;
+}
+
+hit();
+write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;</span>);
+<span class="nz-keyword">if</span> (count == <span class="nz-number">0</span>) {
+    exit(EXIT_FAILURE);   <span class="nz-comment">// natural end exits with 0</span>
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-2" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2>Types, Variables &amp; Literals</h2>
+        </div>
+
+        <h3>Primitive types</h3>
+        <table class="doc-table">
+          <thead><tr><th>Type</th><th>Description</th><th>Literal examples</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">int</td><td>Signed integer (64-bit)</td><td><code>42</code>, <code>-7</code>, <code>0xFF</code>, <code>0b1010</code>, <code>0o77</code></td></tr>
+            <tr><td class="mono-accent">double</td><td>Double-precision float</td><td><code>3.14</code>, <code>1.5e-3</code>, <code>2e10</code></td></tr>
+            <tr><td class="mono-accent">bool</td><td>Boolean</td><td><code>true</code>, <code>false</code></td></tr>
+            <tr><td class="mono-accent">string</td><td>UTF-8 string</td><td><code>"hello"</code>, <code>'line\n'</code></td></tr>
+            <tr><td class="mono-accent">void</td><td>No value (function return)</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="callout-box"><div class="callout-title">No nullable type T?</div>
+          <code>int</code>, <code>double</code> and <code>bool</code> can never be null.
+          Global/static defaults: <code>0</code> / <code>0.0</code> / <code>false</code> / <code>""</code>.
+          Local <code>int</code>/<code>double</code>/<code>bool</code> without initializer hold garbage.
+          Local <code>string</code> always defaults to <code>""</code>.
+        </div>
+        <h3>Variables and constants</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span> compteur = <span class="nz-number">0</span>;
+<span class="nz-keyword">const</span> <span class="nz-type">double</span> PI = <span class="nz-number">3.141592653589793</span>;
+<span class="nz-type">string</span> message = <span class="nz-string">&quot;NZ&quot;</span>;
+<span class="nz-type">bool</span> actif = <span class="nz-keyword">true</span>;
+
+<span class="nz-comment">// Without initializer</span>
+<span class="nz-type">int</span> x;        <span class="nz-comment">// local → garbage</span>
+<span class="nz-type">string</span> s;     <span class="nz-comment">// local → &quot;&quot;</span></code></pre>
+        </div>
+      </section>
+
+      <section id="sec-3" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2>Keywords</h2>
+        </div>
+
+        <p class="keyword-list">
+          <code>int</code> <code>bool</code> <code>double</code> <code>string</code> <code>void</code> <code>const</code>
+          <code>class</code> <code>extends</code> <code>interface</code> <code>abstract</code> <code>implements</code> <code>override</code>
+          <code>static</code> <code>struct</code> <code>enum</code>
+          <code>if</code> <code>else</code> <code>switch</code> <code>case</code> <code>default</code>
+          <code>for</code> <code>while</code> <code>do</code> <code>break</code> <code>continue</code>
+          <code>try</code> <code>catch</code> <code>finally</code> <code>throw</code> <code>return</code>
+          <code>import</code> <code>package</code> <code>this</code>
+          <code>true</code> <code>false</code> <code>null</code>
+          <code>public</code> <code>private</code> <code>protected</code>
+        </p>
+
+      </section>
+
+      <section id="sec-4" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">04</span>
+          <h2>Operators &amp; Expressions</h2>
+        </div>
+
+        <table class="doc-table">
+          <thead><tr><th>Category</th><th>Operators</th></tr></thead>
+          <tbody>
+            <tr><td>Arithmetic</td><td><code>+ - * / % ++ --</code></td></tr>
+            <tr><td>Comparison</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
+            <tr><td>Logical</td><td><code>&amp;&amp; || !</code></td></tr>
+            <tr><td>Bitwise</td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td></tr>
+            <tr><td>Assignment</td><td><code>= += -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;=</code></td></tr>
+            <tr><td>Ternary</td><td><code>cond ? expr1 : expr2</code></td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span> a = <span class="nz-number">10</span>;
+<span class="nz-type">int</span> b = <span class="nz-number">3</span>;
+write(a + b);                 <span class="nz-comment">// 13</span>
+write(a % b);                 <span class="nz-comment">// 1</span>
+write(a &gt; b &amp;&amp; b != <span class="nz-number">0</span>);       <span class="nz-comment">// true</span>
+<span class="nz-type">string</span> label = a &gt;= <span class="nz-number">18</span> ? <span class="nz-string">&quot;adult&quot;</span> : <span class="nz-string">&quot;minor&quot;</span>;
+a += <span class="nz-number">5</span>;                       <span class="nz-comment">// a = 15</span></code></pre>
+        </div>
+      </section>
+
+      <section id="sec-5" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">05</span>
+          <h2>Strings &amp; Interpolation</h2>
+        </div>
+
+        <p>Strings accept double or single quotes. Interpolation uses <code>{expression}</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">string</span> s = <span class="nz-string">&quot;Hello, NZ!&quot;</span>;
+<span class="nz-type">string</span> multi = <span class="nz-string">&quot;line 1\nline 2&quot;</span>;
+<span class="nz-type">string</span> single = <span class="nz-string">&#x27;single quotes&#x27;</span>;
+
+<span class="nz-type">int</span> x = <span class="nz-number">10</span>;
+<span class="nz-type">int</span> y = <span class="nz-number">32</span>;
+write(<span class="nz-string">&quot;sum = {x + y}&quot;</span>);       <span class="nz-comment">// sum = 42</span>
+write(<span class="nz-string">&quot;x = {x}, y = {y}&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-6" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">06</span>
+          <h2>Conditionals &amp; Loops</h2>
+        </div>
+
+        <h3>if / else</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">if</span> (x &gt; <span class="nz-number">0</span>) {
+    write(<span class="nz-string">&quot;positive&quot;</span>);
+} <span class="nz-keyword">else</span> <span class="nz-keyword">if</span> (x == <span class="nz-number">0</span>) {
+    write(<span class="nz-string">&quot;zero&quot;</span>);
+} <span class="nz-keyword">else</span> {
+    write(<span class="nz-string">&quot;negative&quot;</span>);
+}</code></pre>
+        </div>
+        <h3>while / do-while / for / for-each</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span> i = <span class="nz-number">0</span>;
+<span class="nz-keyword">while</span> (i &lt; <span class="nz-number">10</span>) {
+    write(i);
+    i = i + <span class="nz-number">1</span>;
+}
+
+<span class="nz-type">int</span> n = <span class="nz-number">0</span>;
+<span class="nz-keyword">do</span> {
+    write(n);
+    n = n + <span class="nz-number">1</span>;
+} <span class="nz-keyword">while</span> (n &lt; <span class="nz-number">5</span>);
+
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> j = <span class="nz-number">0</span>; j &lt; <span class="nz-number">10</span>; j = j + <span class="nz-number">1</span>) {
+    write(j);
+}
+
+<span class="nz-type">int</span>[] nums = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>, <span class="nz-number">5</span>];
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> v : nums) {
+    write(v);
+}</code></pre>
+        </div>
+        <h3>switch, break, continue</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">switch</span> (choix) {
+    <span class="nz-keyword">case</span> <span class="nz-number">1</span>:
+        write(<span class="nz-string">&quot;one&quot;</span>);
+        <span class="nz-keyword">break</span>;
+    <span class="nz-keyword">case</span> <span class="nz-number">2</span>:
+        write(<span class="nz-string">&quot;two&quot;</span>);
+        <span class="nz-keyword">break</span>;
+    <span class="nz-keyword">default</span>:
+        write(<span class="nz-string">&quot;other&quot;</span>);
+}
+
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; <span class="nz-number">100</span>; i = i + <span class="nz-number">1</span>) {
+    <span class="nz-keyword">if</span> (i == <span class="nz-number">5</span>) <span class="nz-keyword">continue</span>;
+    <span class="nz-keyword">if</span> (i == <span class="nz-number">10</span>) <span class="nz-keyword">break</span>;
+    write(i);
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-7" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">07</span>
+          <h2>Functions &amp; Generics</h2>
+        </div>
+
+        <p>Functions use a block body. Default parameters and generic type parameters are supported.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span> addition(<span class="nz-type">int</span> a, <span class="nz-type">int</span> b) {
+    <span class="nz-keyword">return</span> a + b;
+}
+
+<span class="nz-keyword">void</span> greet(<span class="nz-type">string</span> name = <span class="nz-string">&quot;World&quot;</span>) {
+    write(<span class="nz-string">&quot;Hello, &quot;</span> + name);
+}
+
+T identity&lt;T&gt;(T value) {
+    <span class="nz-keyword">return</span> value;
+}
+
+<span class="nz-type">int</span> r = addition(<span class="nz-number">3</span>, <span class="nz-number">4</span>);
+greet(<span class="nz-string">&quot;Aina&quot;</span>);
+write(identity(<span class="nz-number">42</span>));</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-8" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">08</span>
+          <h2>Arrays &amp; Maps</h2>
+        </div>
+
+        <p>Arrays are dynamic. Methods: <code>add</code>, <code>remove</code>, <code>removeAt</code>, property <code>length</code>.
+        <strong>No <code>push</code> / <code>pop</code></strong>.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span>[] numbers = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>, <span class="nz-number">5</span>];
+<span class="nz-type">string</span>[] names = [<span class="nz-string">&quot;Alice&quot;</span>, <span class="nz-string">&quot;Bob&quot;</span>];
+<span class="nz-type">int</span>[] empty = [];
+
+<span class="nz-type">int</span> first = numbers[<span class="nz-number">0</span>];
+numbers[<span class="nz-number">1</span>] = <span class="nz-number">20</span>;
+<span class="nz-type">int</span> n = numbers.length;
+
+numbers.add(<span class="nz-number">6</span>);
+numbers.remove(<span class="nz-number">20</span>);       <span class="nz-comment">// remove first occurrence of value</span>
+numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment">// remove by index</span>
+
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> v : numbers) {
+    write(v);
+}</code></pre>
+        </div>
+        <h3>Map literals</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-comment">// Syntax: { key : value, ... }</span>
+{ <span class="nz-string">&quot;a&quot;</span> : <span class="nz-number">1</span>, <span class="nz-string">&quot;b&quot;</span> : <span class="nz-number">2</span>, <span class="nz-string">&quot;c&quot;</span> : <span class="nz-number">3</span> }</code></pre>
+        </div>
+        <p>Collections: <code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code> in <code>nz.collections</code>.</p>
+
+      </section>
+
+      <section id="sec-9" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">09</span>
+          <h2>OOP: class, interface, struct, enum</h2>
+        </div>
+
+        <h3>Classes</h3>
+        <p><code>new</code> is optional when constructing an object.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">class</span> <span class="nz-type">Point</span> {
+    <span class="nz-keyword">public</span> <span class="nz-type">int</span> x;
+    <span class="nz-keyword">public</span> <span class="nz-type">int</span> y;
+
+    <span class="nz-type">Point</span>(<span class="nz-type">int</span> x, <span class="nz-type">int</span> y) {
+        <span class="nz-keyword">this</span>.x = x;
+        <span class="nz-keyword">this</span>.y = y;
+    }
+
+    <span class="nz-keyword">public</span> <span class="nz-type">double</span> distance() {
+        <span class="nz-keyword">return</span> <span class="nz-type">Math</span>.sqrt(<span class="nz-keyword">this</span>.x * <span class="nz-keyword">this</span>.x + <span class="nz-keyword">this</span>.y * <span class="nz-keyword">this</span>.y);
+    }
+}
+
+<span class="nz-keyword">abstract</span> <span class="nz-keyword">class</span> <span class="nz-type">Shape</span> {
+    <span class="nz-keyword">abstract</span> <span class="nz-type">double</span> area();
+    <span class="nz-type">string</span> name() { <span class="nz-keyword">return</span> <span class="nz-string">&quot;shape&quot;</span>; }
+}
+
+<span class="nz-keyword">class</span> <span class="nz-type">Circle</span> <span class="nz-keyword">extends</span> <span class="nz-type">Shape</span> {
+    <span class="nz-type">double</span> radius;
+    <span class="nz-type">Circle</span>(<span class="nz-type">double</span> r) { <span class="nz-keyword">this</span>.radius = r; }
+    <span class="nz-keyword">override</span> <span class="nz-type">double</span> area() {
+        <span class="nz-keyword">return</span> <span class="nz-number">3.14159</span> * <span class="nz-keyword">this</span>.radius * <span class="nz-keyword">this</span>.radius;
+    }
+}
+
+<span class="nz-type">Circle</span> c1 = <span class="nz-type">Circle</span>(<span class="nz-number">5.0</span>);
+<span class="nz-type">Circle</span> c2 = <span class="nz-keyword">new</span> <span class="nz-type">Circle</span>(<span class="nz-number">5.0</span>);   <span class="nz-comment">// new is optional</span></code></pre>
+        </div>
+        <h3>Interfaces</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">interface</span> <span class="nz-type">Drawable</span> {
+    <span class="nz-keyword">void</span> draw();
+    <span class="nz-type">string</span> getColor();
+}
+
+<span class="nz-keyword">class</span> <span class="nz-type">Rectangle</span> <span class="nz-keyword">implements</span> <span class="nz-type">Drawable</span> {
+    <span class="nz-type">double</span> w;
+    <span class="nz-type">double</span> h;
+    <span class="nz-keyword">void</span> draw() { /* ... */ }
+    <span class="nz-type">string</span> getColor() { <span class="nz-keyword">return</span> <span class="nz-string">&quot;blue&quot;</span>; }
+}</code></pre>
+        </div>
+        <h3>Structs</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">struct</span> <span class="nz-type">Vec2</span> {
+    <span class="nz-type">double</span> x = <span class="nz-number">0.0</span>;
+    <span class="nz-type">double</span> y = <span class="nz-number">0.0</span>;
+}
+
+<span class="nz-type">Vec2</span> v = <span class="nz-type">Vec2</span>();
+v.x = <span class="nz-number">3.0</span>;
+v.y = <span class="nz-number">4.0</span>;</code></pre>
+        </div>
+        <h3>Enums</h3>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">enum</span> <span class="nz-type">Color</span> {
+    Red,
+    Green,
+    Blue
+}
+
+<span class="nz-type">Color</span> c = <span class="nz-type">Color</span>.Red;</code></pre>
+        </div>
+        <h3>Access modifiers</h3>
+        <table class="doc-table">
+          <thead><tr><th>Modifier</th><th>Visibility</th></tr></thead>
+          <tbody>
+            <tr><td><code>public</code></td><td>Everywhere</td></tr>
+            <tr><td><code>protected</code></td><td>Class + subclasses</td></tr>
+            <tr><td><code>private</code></td><td>Declaring class only</td></tr>
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="sec-10" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">10</span>
+          <h2>Exceptions</h2>
+        </div>
+
+        <p><code>try</code> / <code>catch</code> / <code>finally</code> and <code>throw</code>.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">try</span> {
+    <span class="nz-keyword">if</span> (x &lt; <span class="nz-number">0</span>) {
+        <span class="nz-keyword">throw</span> <span class="nz-string">&quot;Negative value forbidden&quot;</span>;
+    }
+    write(<span class="nz-string">&quot;{10 / zero}&quot;</span>);
+} <span class="nz-keyword">catch</span> (<span class="nz-type">DivisionByZeroException</span> e) {
+    write(<span class="nz-string">&quot;{e.getName()}: {e.getMessage()}&quot;</span>);
+} <span class="nz-keyword">catch</span> (<span class="nz-type">string</span> msg) {
+    write(<span class="nz-string">&quot;Error: &quot;</span> + msg);
+} <span class="nz-keyword">finally</span> {
+    write(<span class="nz-string">&quot;Always runs&quot;</span>);
+}
+
+<span class="nz-comment">// Short form</span>
+<span class="nz-keyword">try</span> {
+    ...
+} <span class="nz-keyword">catch</span> (e) {
+    write(e);
+}</code></pre>
+        </div>
+        <p>Common kinds: <code>DivisionByZeroException</code>, <code>ArrayOutOfBoundsException</code>, <code>NullPointerException</code>, <code>NumberFormatException</code>, <code>FileException</code>.</p>
+
+      </section>
+
+      <section id="sec-11" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">11</span>
+          <h2>Imports &amp; Modules</h2>
+        </div>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> nz.io;
+
+<span class="nz-keyword">import</span> nz.math;                 <span class="nz-comment">// qualified package name</span>
+<span class="nz-keyword">import</span> <span class="nz-string">&quot;lib/geometry.nz&quot;</span>;       <span class="nz-comment">// relative file path</span>
+<span class="nz-keyword">import</span> nz.collections;</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-12" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">12</span>
+          <h2>Concurrency</h2>
+        </div>
+
+        <p><code>Thread</code>, <code>Lock</code>, <code>Future&lt;T&gt;</code> via the standard library.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">Lock</span> enrolledLock = <span class="nz-type">Lock</span>();
+<span class="nz-comment">// Thread t = Thread(...);</span>
+<span class="nz-comment">// Future&lt;int&gt; f = ...;</span></code></pre>
+        </div>
+      </section>
+
+      <section id="sec-13" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">13</span>
+          <h2>Standard Library Overview</h2>
+        </div>
+
+        <table class="doc-table">
+          <thead><tr><th>Package</th><th>Main contents</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">nz.collections</td><td><code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code></td></tr>
+            <tr><td class="mono-accent">nz.math</td><td>Math helpers</td></tr>
+            <tr><td class="mono-accent">nz.io</td><td>Files</td></tr>
+            <tr><td class="mono-accent">nz.system</td><td><code>System.args()</code>, <code>exit</code></td></tr>
+            <tr><td class="mono-accent">nz.exception</td><td><code>Err.ensure</code>, <code>Err.fail</code>, <code>Err.failKind</code></td></tr>
+            <tr><td class="mono-accent">nz.json / nz.xml</td><td>JSON and XML</td></tr>
+            <tr><td class="mono-accent">nz.net</td><td>HTTP client</td></tr>
+            <tr><td class="mono-accent">nz.security</td><td>Security utilities</td></tr>
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="sec-14" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">14</span>
+          <h2>Compiler CLI</h2>
+        </div>
+
+        <div class="callout-box"><div class="callout-title">Entry file</div>
+          <code>nzc</code> always starts from <code>main.nz</code>. There is no separate <code>main()</code> symbol.
+        </div>
+        <div class="code-card" data-lang="nz" data-title="shell">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>shell</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code># Version
+nzc --version
+
+# Run directly (entry = main.nz)
+nzc run main.nz
+
+# Build a standalone native binary
+nzc build main.nz -o my_prog</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-15" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">15</span>
+          <h2>Complete Example</h2>
+        </div>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>main.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+<span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-keyword">interface</span> Describable {
+    <span class="nz-type">string</span> describe();
+}
+
+<span class="nz-keyword">class</span> <span class="nz-type">Counter</span> {
+    <span class="nz-keyword">private</span> <span class="nz-type">int</span> value = <span class="nz-number">0</span>;
+    <span class="nz-keyword">void</span> increment() { <span class="nz-keyword">this</span>.value++; }
+    <span class="nz-type">int</span> getValue() { <span class="nz-keyword">return</span> <span class="nz-keyword">this</span>.value; }
+}
+
+<span class="nz-type">int</span>[] scores = [<span class="nz-number">15</span>, <span class="nz-number">18</span>, <span class="nz-number">12</span>];
+scores.add(<span class="nz-number">20</span>);
+
+<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; team = <span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt;();
+team.add(<span class="nz-string">&quot;Aina&quot;</span>);
+team.add(<span class="nz-string">&quot;Heritiana&quot;</span>);
+
+<span class="nz-type">Counter</span> c = <span class="nz-type">Counter</span>();
+c.increment();
+c.increment();
+
+write(<span class="nz-string">&quot;scores length = {scores.length}&quot;</span>);
+write(<span class="nz-string">&quot;team size = {team.size()}&quot;</span>);
+write(<span class="nz-string">&quot;counter = {c.getValue()}&quot;</span>);
+write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);</code></pre>
+        </div>
+      </section>
+
+      <section id="sec-16" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">16</span>
+          <h2>Notes &amp; Limitations</h2>
+        </div>
+
+        <ul>
+          <li>No <code>main()</code> — entry is always <code>main.nz</code> top-level statements.</li>
+          <li>No <code>T?</code> nullable type. Primitives are never null.</li>
+          <li>Arrays use <code>add</code> / <code>remove</code> / <code>removeAt</code> / <code>length</code> (not <code>push</code> / <code>pop</code>).</li>
+          <li>String interpolation: <code>"text {expr}"</code>.</li>
+          <li><code>new</code> is optional for constructors.</li>
+        </ul>
+        <p class="doc-footer-note">Corrected against the ANTLR grammar, README and examples (December 2026).</p>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      function openSidebar() { sidebar.classList.add('open'); backdrop.classList.add('open'); }
+      function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+      const links = document.querySelectorAll('#toc-nav .nav-link');
+      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      function onScroll() {
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 120) current = sec;
+        }
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (current && current.id)));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+  </script>
+</body>
+</html>

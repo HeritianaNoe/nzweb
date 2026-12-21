@@ -26,7 +26,7 @@
         <a href="#features">Features</a>
         <a href="#examples">Code Examples</a>
         <a href="#installation">Installation</a>
-        <a href="help.html">Document</a>
+        <a href="document.html">Documents</a>
       </nav>
     </div>
   </header>
@@ -37,7 +37,7 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="version-pill">
-            <span class="dot"></span> version 0.1.x · Syntax aligned 2026-12-18
+            <span class="dot"></span> version 0.1.x · Docs aligned Dec 2026
           </div>
           <h1>Fast, clean, and easy to use.</h1>
           <p class="hero-subtitle">
@@ -49,6 +49,8 @@
           </div>
           <div class="hero-meta">
             <span>Compiler: <code>nzc</code></span>
+            <span>•</span>
+            <span>Entry: <code>main.nz</code></span>
             <span>•</span>
             <span>Extension: <code>.nz</code></span>
           </div>
@@ -95,7 +97,7 @@
             <h3>Concurrency &amp; Nullables</h3>
             <p>
               <code>Thread</code>, <code>Lock</code>, and <code>Future&lt;T&gt;</code> via <code>import nz.system;</code>.
-              Optional values use the <code>T?</code> nullable form.
+              Primitives are never null; only references (objects, arrays, strings) can be.
             </p>
           </div>
           <div class="card">
@@ -110,7 +112,7 @@
             <div class="card-icon">🛡️</div>
             <h3>Statically-Typed &amp; Safe</h3>
             <p>
-              Catch errors before running your program. Features controlled <em>null-by-default</em> semantics, <code>const</code> immutability, and automatic <em>garbage collection</em>.
+              Catch errors before running your program. Catch errors at compile time. Supports <code>const</code> immutability and automatic <em>garbage collection</em> (atomic reference counting).
             </p>
           </div>
 
