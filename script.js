@@ -3,13 +3,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-  });
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
 
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => navLinks.classList.remove("open"));
-  });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  }
 
   // 2. Code Examples Data
   const codeExamples = {
@@ -190,6 +192,7 @@ client.<span class="fn">setHeader</span>(<span class="str">"Accept"</span>, <spa
   function renderCode(tabKey) {
     currentTab = tabKey;
     const example = codeExamples[tabKey];
+    if (!example || !codeDisplay || !codeFilename) return;
     codeFilename.textContent = example.filename;
     codeDisplay.innerHTML = example.highlighted;
   }
@@ -206,20 +209,22 @@ client.<span class="fn">setHeader</span>(<span class="str">"Accept"</span>, <spa
   renderCode("hello");
 
   // 3. Copy Code Functionality
-  copyCodeBtn.addEventListener("click", async () => {
-    const rawCode = codeExamples[currentTab].raw;
-    try {
-      await navigator.clipboard.writeText(rawCode);
-      copyCodeBtn.classList.add("copied");
-      copyBtnText.textContent = "Copied!";
-      setTimeout(() => {
-        copyCodeBtn.classList.remove("copied");
-        copyBtnText.textContent = "Copy Code";
-      }, 2000);
-    } catch (err) {
-      showToast("Failed to copy code.");
-    }
-  });
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener("click", async () => {
+      const rawCode = codeExamples[currentTab].raw;
+      try {
+        await navigator.clipboard.writeText(rawCode);
+        copyCodeBtn.classList.add("copied");
+        if (copyBtnText) copyBtnText.textContent = "Copied!";
+        setTimeout(() => {
+          copyCodeBtn.classList.remove("copied");
+          if (copyBtnText) copyBtnText.textContent = "Copy Code";
+        }, 2000);
+      } catch (err) {
+        showToast("Failed to copy code.");
+      }
+    });
+  }
 
   // 4. OS Auto-Detection for Download
   function detectOS() {
@@ -255,22 +260,34 @@ client.<span class="fn">setHeader</span>(<span class="str">"Accept"</span>, <spa
   const detectedDetails = document.getElementById("detectedDetails");
   const detectedDownloadBtn = document.getElementById("detectedDownloadBtn");
 
-  detectedTitle.textContent = `NZ version 0.1.3.936 for ${detected.name}`;
-  detectedDetails.textContent = `File: ${detected.file} (${detected.size})`;
-  detectedDownloadBtn.textContent = `Download ${detected.file}`;
-  detectedDownloadBtn.dataset.file = detected.file;
+  if (detectedTitle) {
+    detectedTitle.textContent = `NZ version 0.1.3.936 for ${detected.name}`;
+  }
+  if (detectedDetails) {
+    detectedDetails.textContent = `File: ${detected.file} (${detected.size})`;
+  }
 
-  // Highlight matching OS card
+  // Highlight matching OS card & sync recommended download href
   const matchingCard = document.querySelector(`.download-card[data-os="${detected.key}"]`);
   if (matchingCard) {
     matchingCard.classList.add("highlighted");
+    const matchingLink = matchingCard.querySelector("a.download-trigger");
+    if (detectedDownloadBtn && matchingLink && matchingLink.href) {
+      detectedDownloadBtn.href = matchingLink.href;
+    }
   }
 
-  // 5. Simulated Download Notification (Replace href with real GitHub Release URLs)
+  if (detectedDownloadBtn) {
+    detectedDownloadBtn.textContent = `Download ${detected.file}`;
+    detectedDownloadBtn.dataset.file = detected.file;
+  }
+
+  // 5. Real Download + Toast Notification
   const toast = document.getElementById("toast");
   let toastTimeout;
 
   function showToast(message) {
+    if (!toast) return;
     toast.textContent = message;
     toast.classList.add("show");
     clearTimeout(toastTimeout);
@@ -280,9 +297,10 @@ client.<span class="fn">setHeader</span>(<span class="str">"Accept"</span>, <spa
   }
 
   document.querySelectorAll(".download-trigger, #detectedDownloadBtn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
+    btn.addEventListener("click", () => {
       const fileName = btn.dataset.file || "nzc-installer";
+      btn.setAttribute("download", fileName);
+      btn.setAttribute("rel", "noopener noreferrer");
       showToast(`Starting download: ${fileName} ...`);
     });
   });
