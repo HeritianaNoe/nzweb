@@ -489,7 +489,7 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
 }
 
 <span class="nz-type">Circle</span> c1 = <span class="nz-type">Circle</span>(<span class="nz-number">5.0</span>);
-<span class="nz-type">Circle</span> c2 = <span class="nz-keyword">new</span> <span class="nz-type">Circle</span>(<span class="nz-number">5.0</span>);   <span class="nz-comment">// new is optional</span></code></pre>
+<span class="nz-type">Circle</span> c2 = <span class="nz-type">Circle</span>(<span class="nz-number">2.0</span>);   <span class="nz-comment">// no new keyword</span></code></pre>
         </div>
         <h3>Interfaces</h3>
         <div class="code-card" data-lang="nz" data-title="main.nz">
@@ -533,8 +533,8 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
           <h2>Structs</h2>
         </div>
 
-        <p>Structs are declared with the <code>struct</code> keyword. They are intended for simple value types (fields and optionally lightweight methods).</p>
-        <div class="code-card" data-lang="nz" data-title="structs_example.nz">
+        <p>Structs are declared with the <code>struct</code> keyword. They hold data only: declaring a method inside a struct is a compile error. Use a <code>class</code> when you need behaviour.</p>
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -542,7 +542,7 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>structs_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">struct</span> <span class="nz-type">Vec2</span> {
@@ -564,7 +564,7 @@ write(<span class="nz-string">&quot;Vec2 = ({v.x}, {v.y})&quot;</span>);</code><
         </div>
 
         <p>Enumerations are declared with the <code>enum</code> keyword to define a fixed set of named constants.</p>
-        <div class="code-card" data-lang="nz" data-title="enums_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -572,7 +572,7 @@ write(<span class="nz-string">&quot;Vec2 = ({v.x}, {v.y})&quot;</span>);</code><
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>enums_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">enum</span> <span class="nz-type">Color</span> {
@@ -609,24 +609,20 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
               <span>main.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">try</span> {
-    <span class="nz-keyword">if</span> (x &lt; <span class="nz-number">0</span>) {
-        <span class="nz-keyword">throw</span> <span class="nz-string">&quot;Negative value forbidden&quot;</span>;
-    }
-    write(<span class="nz-string">&quot;{10 / zero}&quot;</span>);
-} <span class="nz-keyword">catch</span> (<span class="nz-type">DivisionByZeroException</span> e) {
-    write(<span class="nz-string">&quot;{e.getName()}: {e.getMessage()}&quot;</span>);
-} <span class="nz-keyword">catch</span> (<span class="nz-type">string</span> msg) {
-    write(<span class="nz-string">&quot;Error: &quot;</span> + msg);
-} <span class="nz-keyword">finally</span> {
-    write(<span class="nz-string">&quot;Always runs&quot;</span>);
-}
+          <pre class="code-pre"><code><span class="nz-type">int</span> x = <span class="nz-number">5</span>;
+<span class="nz-type">int</span> zero = <span class="nz-number">0</span>;
 
-<span class="nz-comment">// Short form</span>
 <span class="nz-keyword">try</span> {
-    ...
-} <span class="nz-keyword">catch</span> (e) {
-    write(e);
+    <span class="nz-keyword">if</span> (x &lt; <span class="nz-number">0</span>) {
+        <span class="nz-keyword">throw</span> <span class="nz-string">"Negative value forbidden"</span>;
+    }
+    write(<span class="nz-string">"{10 / zero}"</span>);
+} <span class="nz-keyword">catch</span> (DivisionByZeroException e) {
+    write(<span class="nz-string">"{e.getName()}: {e.getMessage()}"</span>);
+} <span class="nz-keyword">catch</span> (<span class="nz-type">string</span> msg) {
+    write(<span class="nz-string">"Error: "</span> + msg);
+} <span class="nz-keyword">finally</span> {
+    write(<span class="nz-string">"Always runs"</span>);
 }</code></pre>
         </div>
         <p>Common kinds: <code>DivisionByZeroException</code>, <code>ArrayOutOfBoundsException</code>, <code>NullPointerException</code>, <code>NumberFormatException</code>, <code>FileException</code>.</p>
@@ -675,9 +671,33 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
               <span>main.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-type">Lock</span> enrolledLock = <span class="nz-type">Lock</span>();
-<span class="nz-comment">// Thread t = Thread(...);</span>
-<span class="nz-comment">// Future&lt;int&gt; f = ...;</span></code></pre>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">int</span> square(<span class="nz-type">int</span> n) {
+    <span class="nz-keyword">return</span> n * n;
+}
+
+<span class="nz-type">int</span> total = <span class="nz-number">0</span>;
+<span class="nz-type">Lock</span> lock = <span class="nz-type">Lock</span>();
+
+<span class="nz-type">void</span> add(<span class="nz-type">int</span> times) {
+    <span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; times; i++) {
+        lock.lock();
+        total++;
+        lock.unlock();
+    }
+}
+
+<span class="nz-type">Thread</span> t1 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
+<span class="nz-type">Thread</span> t2 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
+t1.start();
+t2.start();
+t1.wait();
+t2.wait();
+write(<span class="nz-string">"total = {total}"</span>);            <span class="nz-comment">// 2000</span>
+
+<span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(square, <span class="nz-number">5</span>);
+write(<span class="nz-string">"square = {f.get()}"</span>);         <span class="nz-comment">// 25</span></code></pre>
         </div>
       </section>
 
@@ -793,7 +813,7 @@ write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);
           <li>No <code>T?</code> nullable type. Primitives are never null.</li>
           <li>Arrays use <code>add</code> / <code>remove</code> / <code>removeAt</code> / <code>length</code> (not <code>push</code> / <code>pop</code>).</li>
           <li>String interpolation: <code>"text {expr}"</code>.</li>
-          <li><code>new</code> is optional for constructors.</li>
+          <li>There is no <code>new</code> keyword: call the constructor directly, e.g. <code>Circle(5.0)</code>.</li>
         </ul>
         <p class="doc-footer-note">Corrected against the ANTLR grammar, README and examples (December 2026).</p>
 

@@ -109,7 +109,7 @@
           <h2>nz.collections</h2>
         </div>
         <p>Provides generic collection data structures: <code>List&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, and <code>Stack&lt;T&gt;</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="collections_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -117,7 +117,7 @@
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>collections_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
@@ -146,7 +146,7 @@ scores.put(<span class="nz-string">&quot;Bob&quot;</span>, <span class="nz-numbe
           <h2>nz.math</h2>
         </div>
         <p>Mathematical helper functions and constants including <code>sqrt</code>, <code>sin</code>, <code>cos</code>, and <code>pi</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="math_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -154,7 +154,7 @@ scores.put(<span class="nz-string">&quot;Bob&quot;</span>, <span class="nz-numbe
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>math_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
@@ -175,7 +175,7 @@ write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</cod
           <h2>nz.io</h2>
         </div>
         <p>File system access for reading and writing files via the <code>File</code> class.</p>
-        <div class="code-card" data-lang="nz" data-title="io_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -183,18 +183,17 @@ write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</cod
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>io_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io;
 
-<span class="nz-keyword">try</span> {
-    <span class="nz-type">File</span> f = <span class="nz-type">File</span>(<span class="nz-string">&quot;notes.txt&quot;</span>);
-    f.write(<span class="nz-string">&quot;Hello from NZ!&quot;</span>);
-    <span class="nz-type">string</span> content = f.read();
-    write(content);
-} <span class="nz-keyword">catch</span> (<span class="nz-type">FileException</span> e) {
-    write(<span class="nz-string">&quot;I/O error: {e.getMessage()}&quot;</span>);
+<span class="nz-type">File</span> f = <span class="nz-type">File</span>(<span class="nz-string">"notes.txt"</span>);
+f.writeAsString(<span class="nz-string">"Salama!"</span>);                       <span class="nz-comment">// FileMode.Write (default): overwrites</span>
+f.writeAsString(<span class="nz-string">"\nAndalana faha-2"</span>, FileMode.Append);
+
+<span class="nz-keyword">if</span> (f.isExists()) {
+    write(f.readAsString());
 }</code></pre>
         </div>
       </section>
@@ -205,7 +204,7 @@ write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</cod
           <h2>nz.system</h2>
         </div>
         <p>Access command-line arguments (<code>System.args()</code>), exit codes (<code>exit</code>), and environment utilities.</p>
-        <div class="code-card" data-lang="nz" data-title="system_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -213,7 +212,7 @@ write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</cod
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>system_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
@@ -233,7 +232,7 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
           <h2>nz.exception</h2>
         </div>
         <p>Structured error helpers including <code>Err.ensure</code>, <code>Err.fail</code>, and <code>Err.failKind</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="exception_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -241,7 +240,7 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>exception_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.exception;
@@ -264,7 +263,7 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
           <h2>nz.json</h2>
         </div>
         <p>Utilities for reading (parsing) and writing (serializing) JSON data.</p>
-        <div class="code-card" data-lang="nz" data-title="json_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -272,14 +271,15 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>json_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.json;
 
-<span class="nz-type">string</span> raw = <span class="nz-string">&quot;{\&quot;name\&quot;: \&quot;NZ\&quot;, \&quot;version\&quot;: 1}&quot;</span>;
-<span class="nz-comment">// Parse and serialize JSON using nz.json helpers</span>
-write(raw);</code></pre>
+<span class="nz-type">JsonValue</span> data = JSON.parse(<span class="nz-string">"{\"name\":\"NZ\",\"version\":1}"</span>);
+write(<span class="nz-string">"name = "</span> + data.get(<span class="nz-string">"name"</span>).asString());
+write(<span class="nz-string">"version = "</span> + toString(data.get(<span class="nz-string">"version"</span>).asInt()));
+write(JSON.stringify(data));</code></pre>
         </div>
       </section>
 
@@ -289,7 +289,7 @@ write(raw);</code></pre>
           <h2>nz.xml</h2>
         </div>
         <p>Utilities for parsing and manipulating XML documents.</p>
-        <div class="code-card" data-lang="nz" data-title="xml_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -297,14 +297,17 @@ write(raw);</code></pre>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>xml_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.xml;
 
-<span class="nz-type">string</span> doc = <span class="nz-string">&quot;&lt;user&gt;&lt;name&gt;Aina&lt;/name&gt;&lt;/user&gt;&quot;</span>;
-<span class="nz-comment">// Manipulate XML nodes using nz.xml helpers</span>
-write(doc);</code></pre>
+<span class="nz-type">XmlNode</span> root = <span class="nz-type">XmlNode</span>(<span class="nz-string">"library"</span>);
+root.addTextChild(<span class="nz-string">"title"</span>, <span class="nz-string">"Boky NZ"</span>);
+
+<span class="nz-type">XmlDocument</span> doc = <span class="nz-type">XmlDocument</span>(root);
+write(doc.toString());
+write(<span class="nz-string">"title = "</span> + root.findChild(<span class="nz-string">"title"</span>).text);</code></pre>
         </div>
       </section>
 
@@ -314,7 +317,7 @@ write(doc);</code></pre>
           <h2>nz.net</h2>
         </div>
         <p>Networking module providing HTTP client capabilities.</p>
-        <div class="code-card" data-lang="nz" data-title="net_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -322,14 +325,22 @@ write(doc);</code></pre>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>net_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.net;
 
-<span class="nz-comment">// Perform HTTP requests using nz.net</span>
-<span class="nz-type">string</span> url = <span class="nz-string">&quot;https://example.com/api&quot;</span>;
-write(<span class="nz-string">&quot;Target endpoint: {url}&quot;</span>);</code></pre>
+<span class="nz-comment">// Plain http:// only. Needs a server listening on 127.0.0.1:8080.</span>
+<span class="nz-type">HttpClient</span> client = <span class="nz-type">HttpClient</span>(<span class="nz-string">"127.0.0.1"</span>, <span class="nz-number">8080</span>);
+client.setTimeout(<span class="nz-number">3000</span>);
+
+<span class="nz-type">HttpResponse</span> res = client.get(<span class="nz-string">"/"</span>);
+<span class="nz-keyword">if</span> (res.status == <span class="nz-number">0</span>) {
+    write(<span class="nz-string">"Request failed: "</span> + client.lastError);
+} <span class="nz-keyword">else</span> {
+    write(<span class="nz-string">"Status: "</span> + toString(res.status));
+    write(res.body);
+}</code></pre>
         </div>
       </section>
 
@@ -339,7 +350,7 @@ write(<span class="nz-string">&quot;Target endpoint: {url}&quot;</span>);</code>
           <h2>nz.security</h2>
         </div>
         <p>Security utilities for safe application operations.</p>
-        <div class="code-card" data-lang="nz" data-title="security_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -347,13 +358,18 @@ write(<span class="nz-string">&quot;Target endpoint: {url}&quot;</span>);</code>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>security_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.security;
 
-<span class="nz-comment">// Import nz.security to access built-in security utilities</span>
-write(<span class="nz-string">&quot;nz.security loaded&quot;</span>);</code></pre>
+<span class="nz-comment">// FIPS-197 AES-128 test vector</span>
+<span class="nz-type">string</span> plain = <span class="nz-string">"00112233445566778899aabbccddeeff"</span>;
+<span class="nz-type">string</span> key = <span class="nz-string">"000102030405060708090a0b0c0d0e0f"</span>;
+
+<span class="nz-type">string</span> cipher = <span class="nz-type">Aes</span>.encryptBlockHex(plain, key);
+write(cipher);   <span class="nz-comment">// 69c4e0d86a7b0430d8cdb78070b4c55a</span>
+write(<span class="nz-type">Aes</span>.decryptBlockHex(cipher, key));</code></pre>
         </div>
       </section>
 
@@ -363,7 +379,7 @@ write(<span class="nz-string">&quot;nz.security loaded&quot;</span>);</code></pr
           <h2>Concurrency (Thread, Lock, Future&lt;T&gt;)</h2>
         </div>
         <p>Concurrency primitives provided by the standard library: <code>Thread</code>, <code>Lock</code>, and <code>Future&lt;T&gt;</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="concurrency_example.nz">
+        <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -371,14 +387,36 @@ write(<span class="nz-string">&quot;nz.security loaded&quot;</span>);</code></pr
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>concurrency_example.nz</span>
+              <span>main.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
 
+<span class="nz-type">int</span> square(<span class="nz-type">int</span> n) {
+    <span class="nz-keyword">return</span> n * n;
+}
+
+<span class="nz-type">int</span> total = <span class="nz-number">0</span>;
 <span class="nz-type">Lock</span> lock = <span class="nz-type">Lock</span>();
-<span class="nz-comment">// Thread t = Thread(...);</span>
-<span class="nz-comment">// Future&lt;int&gt; f = ...;</span></code></pre>
+
+<span class="nz-type">void</span> add(<span class="nz-type">int</span> times) {
+    <span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; times; i++) {
+        lock.lock();
+        total++;
+        lock.unlock();
+    }
+}
+
+<span class="nz-type">Thread</span> t1 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
+<span class="nz-type">Thread</span> t2 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
+t1.start();
+t2.start();
+t1.wait();
+t2.wait();
+write(<span class="nz-string">"total = {total}"</span>);            <span class="nz-comment">// 2000</span>
+
+<span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(square, <span class="nz-number">5</span>);
+write(<span class="nz-string">"square = {f.get()}"</span>);         <span class="nz-comment">// 25</span></code></pre>
         </div>
       </section>
     </main>
