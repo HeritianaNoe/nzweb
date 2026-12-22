@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NZ Programming Language</title>
+  <title>NZ Standard Library — Documentation</title>
   <link rel="icon" type="image/png" href="nz.png" />
   <link rel="stylesheet" href="help.css" />
 </head>
@@ -43,16 +43,21 @@
       <p class="sidebar-label">Standard Library</p>
       <nav id="toc-nav" class="toc-nav">
         <a href="#overview" class="nav-link">Overview</a>
-        <a href="#nz-collections" class="nav-link">1. nz.collections</a>
-        <a href="#nz-math" class="nav-link">2. nz.math</a>
-        <a href="#nz-io" class="nav-link">3. nz.io</a>
-        <a href="#nz-system" class="nav-link">4. nz.system</a>
-        <a href="#nz-exception" class="nav-link">5. nz.exception</a>
-        <a href="#nz-json" class="nav-link">6. nz.json</a>
-        <a href="#nz-xml" class="nav-link">7. nz.xml</a>
-        <a href="#nz-net" class="nav-link">8. nz.net</a>
-        <a href="#nz-security" class="nav-link">9. nz.security</a>
-        <a href="#concurrency" class="nav-link">10. Concurrency</a>
+        <a href="#import" class="nav-link">1. Import</a>
+        <a href="#syntax" class="nav-link">2. Basic Syntax</a>
+        <a href="#list" class="nav-link">3. List&lt;T&gt;</a>
+        <a href="#map" class="nav-link">4. Map&lt;K, V&gt;</a>
+        <a href="#set" class="nav-link">5. Set&lt;T&gt;</a>
+        <a href="#queue" class="nav-link">6. Queue&lt;T&gt;</a>
+        <a href="#stack" class="nav-link">7. Stack&lt;T&gt;</a>
+        <a href="#generics" class="nav-link">8. Generic Functions</a>
+        <a href="#io" class="nav-link">9. nz.io</a>
+        <a href="#math" class="nav-link">10. nz.math</a>
+        <a href="#system" class="nav-link">11. nz.system</a>
+        <a href="#json" class="nav-link">12. nz.json</a>
+        <a href="#exception" class="nav-link">13. nz.exception</a>
+        <a href="#demo" class="nav-link">14. Collections Demo</a>
+        <a href="#notes" class="nav-link">15. Notes &amp; Best Practices</a>
       </nav>
       <div class="sidebar-footer-links">
         <p class="sidebar-footer-title">Documentation</p>
@@ -66,50 +71,34 @@
       <section id="overview" class="hero-card">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          <span>Standard Library · aligned with NZ Language Reference v1.1 · December 2026</span>
+          <span>Standard Library · from NZ source · December 2026</span>
         </div>
         <h1 class="hero-title">NZ <span class="accent-text">Standard Library</span></h1>
-        <p class="hero-subtitle">Built-in packages, APIs, and runnable examples for every category</p>
+        <p class="hero-subtitle">Syntax · Classes · Functions</p>
         <p class="hero-desc">
-          Dedicated reference for the NZ standard library packages listed in the official
-          <em>NZ Language Reference</em> (Version 1.1, December 2026). Import any package at the top
-          of your <code>.nz</code> file using <code>import nz.&lt;package&gt;;</code>.
+          Full documentation of the official NZ standard library.
+          Focus on <code>nz.collections</code> (List, Map, Set, Queue, Stack)
+          with complete examples for each category.
         </p>
         <div class="hero-actions">
-          <a href="#nz-collections" class="btn btn-primary">Explore Packages</a>
-          <a href="document.html" class="btn btn-secondary">Back to Language Reference</a>
+          <a href="#list" class="btn btn-primary">Explore Collections</a>
+          <a href="document.html" class="btn btn-secondary">Language Reference</a>
         </div>
       </section>
 
-      <section class="doc-section">
-        <div class="section-heading">
-          <span class="section-num">00</span>
-          <h2>Packages Overview</h2>
-        </div>
-        <table class="doc-table">
-          <thead><tr><th>Package</th><th>Main contents</th></tr></thead>
-          <tbody>
-            <tr><td class="mono-accent">nz.collections</td><td><code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code></td></tr>
-            <tr><td class="mono-accent">nz.math</td><td>Mathematical functions (<code>sqrt</code>, <code>sin</code>, <code>cos</code>, <code>pi</code>, ...)</td></tr>
-            <tr><td class="mono-accent">nz.io</td><td>Files, read / write operations (<code>File</code>)</td></tr>
-            <tr><td class="mono-accent">nz.system</td><td><code>System.args()</code>, <code>exit</code>, environment</td></tr>
-            <tr><td class="mono-accent">nz.exception</td><td><code>Err.ensure</code>, <code>Err.fail</code>, <code>Err.failKind</code></td></tr>
-            <tr><td class="mono-accent">nz.json</td><td>Reading and writing JSON</td></tr>
-            <tr><td class="mono-accent">nz.xml</td><td>XML manipulation</td></tr>
-            <tr><td class="mono-accent">nz.net</td><td>HTTP client and networking</td></tr>
-            <tr><td class="mono-accent">nz.security</td><td>Security utilities</td></tr>
-            <tr><td class="mono-accent">Concurrency</td><td><code>Thread</code>, <code>Lock</code>, <code>Future&lt;T&gt;</code></td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="nz-collections" class="doc-section">
+      <!-- 1. Import -->
+      <section id="import" class="doc-section">
         <div class="section-heading">
           <span class="section-num">01</span>
-          <h2>nz.collections</h2>
+          <h2>Introduction &amp; Import</h2>
         </div>
-        <p>Provides generic collection data structures: <code>List&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, and <code>Stack&lt;T&gt;</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>
+          The NZ language ships with a standard library organized under the <code>nz.*</code> packages.
+          The main package is <code>nz.collections</code>, which provides the generic types
+          <code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code> and <code>Stack&lt;T&gt;</code>.
+        </p>
+        <h3>Import styles</h3>
+        <div class="code-card" data-lang="nz" data-title="import.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -117,36 +106,239 @@
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>import.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-comment">// Preferred (package style)</span>
+<span class="nz-keyword">import</span> nz.collections;
+<span class="nz-keyword">import</span> nz.io;
+<span class="nz-keyword">import</span> nz.math;
+<span class="nz-keyword">import</span> nz.system;
+<span class="nz-keyword">import</span> nz.json;
+<span class="nz-keyword">import</span> nz.exception;
+
+<span class="nz-comment">// Classic path style (still supported)</span>
+<span class="nz-keyword">import</span> <span class="nz-string">"lib/collections.nz"</span>;
+<span class="nz-keyword">import</span> <span class="nz-string">"lib/io.nz"</span>;</code></pre>
+        </div>
+        <p>
+          After <code>import nz.collections;</code> you can use <code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>,
+          <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code> and <code>Stack&lt;T&gt;</code> directly.
+          Note: <code>Map</code> can also be loaded via the <code>nz.map</code> package (auto-loaded when using Map).
+        </p>
+      </section>
+
+      <!-- 2. Basic Syntax -->
+      <section id="syntax" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2>Basic NZ Syntax (summary)</h2>
+        </div>
+        <p>
+          Primitive types: <code>int</code>, <code>double</code>, <code>bool</code>, <code>string</code>.
+          Arrays: <code>T[]</code> (e.g. <code>int[]</code>, <code>string[]</code>).
+          Generics: <code>class List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="syntax.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>syntax.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-comment">// Variables &amp; constants</span>
+<span class="nz-type">int</span> age = <span class="nz-number">21</span>;
+<span class="nz-keyword">const</span> <span class="nz-type">int</span> LIMIT = <span class="nz-number">10</span>;
+<span class="nz-type">double</span> pi = <span class="nz-number">3.14159</span>;
+<span class="nz-type">string</span> name = <span class="nz-string">"Aina"</span>;
+<span class="nz-type">bool</span> active = <span class="nz-keyword">true</span>;
+
+<span class="nz-comment">// Array literal &amp; methods</span>
+<span class="nz-type">int</span>[] nums = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>];
+nums.add(<span class="nz-number">5</span>);
+<span class="nz-type">int</span> len = nums.length;
+nums.removeAt(<span class="nz-number">0</span>);
+
+<span class="nz-comment">// String interpolation</span>
+write(<span class="nz-string">"Hello {name}, age={age}"</span>);
+
+<span class="nz-comment">// Control flow</span>
+<span class="nz-keyword">if</span> (age &gt;= <span class="nz-number">18</span>) { write(<span class="nz-string">"adult"</span>); }
+<span class="nz-keyword">else if</span> (age &gt;= <span class="nz-number">13</span>) { write(<span class="nz-string">"teen"</span>); }
+<span class="nz-keyword">else</span> { write(<span class="nz-string">"child"</span>); }
+
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; <span class="nz-number">10</span>; i = i + <span class="nz-number">1</span>) { ... }
+<span class="nz-keyword">while</span> (cond) { ... }
+<span class="nz-keyword">do</span> { ... } <span class="nz-keyword">while</span> (cond);
+
+<span class="nz-comment">// Functions</span>
+<span class="nz-type">int</span> square(<span class="nz-type">int</span> x) { <span class="nz-keyword">return</span> x * x; }
+<span class="nz-type">T</span> identity&lt;<span class="nz-type">T</span>&gt;(<span class="nz-type">T</span> value) { <span class="nz-keyword">return</span> value; }
+
+<span class="nz-comment">// Classes</span>
+<span class="nz-keyword">class</span> Point {
+    <span class="nz-type">int</span> x; <span class="nz-type">int</span> y;
+    Point(<span class="nz-type">int</span> x, <span class="nz-type">int</span> y) { <span class="nz-keyword">this</span>.x = x; <span class="nz-keyword">this</span>.y = y; }
+    <span class="nz-type">int</span> sum() { <span class="nz-keyword">return</span> <span class="nz-keyword">this</span>.x + <span class="nz-keyword">this</span>.y; }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- 3. List -->
+      <section id="list" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2>nz.collections — List&lt;T&gt;</h2>
+        </div>
+        <p>
+          <code>List&lt;T&gt;</code> is a dynamic (resizable) list that stores elements of the same type.
+          It is backed by a <code>T[]</code> array and preserves insertion order.
+        </p>
+
+        <h3>Constructor &amp; basic properties</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method / Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">List&lt;T&gt;()</td><td>Creates an empty list.</td></tr>
+            <tr><td class="mono-accent">int size()</td><td>Number of elements in the list.</td></tr>
+            <tr><td class="mono-accent">bool isEmpty()</td><td>True if the list contains no elements.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Adding &amp; modifying</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">void add(T value)</td><td>Appends an element at the end.</td></tr>
+            <tr><td class="mono-accent">void addArray(T[] items)</td><td>Appends all elements from an array.</td></tr>
+            <tr><td class="mono-accent">void addAll(List&lt;T&gt; other)</td><td>Appends all elements from another list.</td></tr>
+            <tr><td class="mono-accent">void insert(int index, T value)</td><td>Inserts an element at the given index (shifts the rest).</td></tr>
+            <tr><td class="mono-accent">void set(int index, T value)</td><td>Replaces the value at the given index.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Access &amp; removal</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">T get(int index)</td><td>Returns the element at the index.</td></tr>
+            <tr><td class="mono-accent">T first()</td><td>Returns the first element (throws if empty).</td></tr>
+            <tr><td class="mono-accent">T last()</td><td>Returns the last element (throws if empty).</td></tr>
+            <tr><td class="mono-accent">T removeAt(int index)</td><td>Removes and returns the element at the index.</td></tr>
+            <tr><td class="mono-accent">bool remove(T value)</td><td>Removes the first occurrence. Returns false if not found.</td></tr>
+            <tr><td class="mono-accent">bool removeValue(T value)</td><td>Alias of <code>remove(T)</code>.</td></tr>
+            <tr><td class="mono-accent">void clear()</td><td>Removes all elements.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Search &amp; conversion</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">int indexOf(T value)</td><td>First index of the value (−1 if not found).</td></tr>
+            <tr><td class="mono-accent">T[] toArray()</td><td>Returns the backing array (or a copy depending on implementation).</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>String representation like <code>"[a, b, c]"</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Full example — List&lt;string&gt; &amp; List&lt;int&gt;</h3>
+        <div class="code-card" data-lang="nz" data-title="list_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>list_demo.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
 
-<span class="nz-comment">// List&lt;T&gt;</span>
-<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; team = <span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt;();
-team.add(<span class="nz-string">&quot;Aina&quot;</span>);
-team.add(<span class="nz-string">&quot;Heritiana&quot;</span>);
-write(<span class="nz-string">&quot;team size = {team.size()}&quot;</span>);
+<span class="nz-comment">// List of strings</span>
+<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; names = <span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt;();
+names.add(<span class="nz-string">"Aina"</span>);
+names.add(<span class="nz-string">"Soa"</span>);
+names.add(<span class="nz-string">"Noé"</span>);
+names.addArray([<span class="nz-string">"Heri"</span>, <span class="nz-string">"Fara"</span>]);
+write(<span class="nz-string">"size = {names.size()}"</span>);          <span class="nz-comment">// 5</span>
+write(<span class="nz-string">"first = {names.first()}"</span>);        <span class="nz-comment">// Aina</span>
+write(<span class="nz-string">"last  = {names.last()}"</span>);         <span class="nz-comment">// Fara</span>
+write(<span class="nz-string">"get(1)= {names.get(1)}"</span>);         <span class="nz-comment">// Soa</span>
+write(names.toString());                 <span class="nz-comment">// [Aina, Soa, Noé, Heri, Fara]</span>
 
-<span class="nz-comment">// Map&lt;K, V&gt;</span>
-<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; scores = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
-scores.put(<span class="nz-string">&quot;Alice&quot;</span>, <span class="nz-number">95</span>);
-scores.put(<span class="nz-string">&quot;Bob&quot;</span>, <span class="nz-number">88</span>);
+names.insert(<span class="nz-number">1</span>, <span class="nz-string">"Rivo"</span>);
+names.set(<span class="nz-number">0</span>, <span class="nz-string">"Aina-Be"</span>);
+<span class="nz-type">bool</span> removed = names.remove(<span class="nz-string">"Noé"</span>);
+write(<span class="nz-string">"after remove Noé: {names.toString()}"</span>);
 
-<span class="nz-comment">// Set&lt;T&gt;, Queue&lt;T&gt;, Stack&lt;T&gt;</span>
-<span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt; uniqueIds = <span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt;();
-<span class="nz-type">Queue</span>&lt;<span class="nz-type">string</span>&gt; tasks = <span class="nz-type">Queue</span>&lt;<span class="nz-type">string</span>&gt;();
-<span class="nz-type">Stack</span>&lt;<span class="nz-type">string</span>&gt; history = <span class="nz-type">Stack</span>&lt;<span class="nz-type">string</span>&gt;();</code></pre>
+<span class="nz-comment">// List of integers + addAll</span>
+<span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt; a = <span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt;();
+a.add(<span class="nz-number">10</span>); a.add(<span class="nz-number">20</span>);
+<span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt; b = <span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt;();
+b.add(<span class="nz-number">30</span>); b.add(<span class="nz-number">40</span>);
+a.addAll(b);
+write(<span class="nz-string">"merged = {a.toString()}"</span>);          <span class="nz-comment">// [10, 20, 30, 40]</span>
+write(<span class="nz-string">"indexOf(30) = {a.indexOf(30)}"</span>);    <span class="nz-comment">// 2</span></code></pre>
         </div>
       </section>
 
-      <section id="nz-math" class="doc-section">
+      <!-- 4. Map -->
+      <section id="map" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">02</span>
-          <h2>nz.math</h2>
+          <span class="section-num">04</span>
+          <h2>nz.collections — Map&lt;K, V&gt;</h2>
         </div>
-        <p>Mathematical helper functions and constants including <code>sqrt</code>, <code>sin</code>, <code>cos</code>, and <code>pi</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>
+          <code>Map&lt;K,V&gt;</code> is a dictionary (key → value). Keys are unique.
+          Implemented with a pair of arrays (<code>keys[]</code>, <code>values[]</code>).
+          Supports map literals: <code>Map&lt;string,int&gt; m = {"a": 1, "b": 2};</code>
+        </p>
+
+        <h3>Constructor &amp; properties</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method / Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Map&lt;K, V&gt;()</td><td>Creates an empty map.</td></tr>
+            <tr><td class="mono-accent">Map&lt;K,V&gt; putInit(K key, V value)</td><td>Internal helper used by map literals.</td></tr>
+            <tr><td class="mono-accent">int size()</td><td>Number of key-value pairs.</td></tr>
+            <tr><td class="mono-accent">bool isEmpty()</td><td>True if the map is empty.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>CRUD operations</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">void put(K key, V value)</td><td>Adds or updates the value for the key.</td></tr>
+            <tr><td class="mono-accent">V get(K key)</td><td>Returns the value (throws if key is missing).</td></tr>
+            <tr><td class="mono-accent">V getOrDefault(K key, V fallback)</td><td>Returns the fallback when the key is not found.</td></tr>
+            <tr><td class="mono-accent">bool remove(K key)</td><td>Removes the entry. Returns true on success.</td></tr>
+            <tr><td class="mono-accent">bool tryRemove(K key)</td><td>Alias of <code>remove</code>.</td></tr>
+            <tr><td class="mono-accent">void putAll(Map&lt;K,V&gt; other)</td><td>Adds all entries from another map.</td></tr>
+            <tr><td class="mono-accent">void clear()</td><td>Removes all entries.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Search &amp; iteration</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">bool containsKey(K key)</td><td>True if the key exists.</td></tr>
+            <tr><td class="mono-accent">bool containsValue(V value)</td><td>True if the value exists.</td></tr>
+            <tr><td class="mono-accent">K keyAt(int index)</td><td>Key at the given index (0..size-1).</td></tr>
+            <tr><td class="mono-accent">V valueAt(int index)</td><td>Value at the given index.</td></tr>
+            <tr><td class="mono-accent">K[] keySet()</td><td>Array of all keys.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>Format <code>"{k1: v1, k2: v2}"</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Full example — Map</h3>
+        <div class="code-card" data-lang="nz" data-title="map_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -154,28 +346,73 @@ scores.put(<span class="nz-string">&quot;Bob&quot;</span>, <span class="nz-numbe
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>map_demo.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
 
-<span class="nz-type">double</span> x = <span class="nz-number">3.0</span>;
-<span class="nz-type">double</span> y = <span class="nz-number">4.0</span>;
-<span class="nz-type">double</span> hyp = <span class="nz-type">Math</span>.sqrt(x * x + y * y);
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; ages = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+ages.put(<span class="nz-string">"Aina"</span>, <span class="nz-number">21</span>);
+ages.put(<span class="nz-string">"Soa"</span>, <span class="nz-number">25</span>);
+ages.put(<span class="nz-string">"Noé"</span>, <span class="nz-number">30</span>);
+write(ages.toString());                    <span class="nz-comment">// {Aina: 21, Soa: 25, Noé: 30}</span>
+write(<span class="nz-string">"Aina = {ages.get(\"Aina\")}"</span>);
+write(<span class="nz-string">"missing = {ages.getOrDefault(\"X\", -1)}"</span>);
 
-write(<span class="nz-string">&quot;hypotenuse = {hyp}&quot;</span>);
-write(<span class="nz-string">&quot;sin(0) = {Math.sin(0.0)}&quot;</span>);
-write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</code></pre>
+ages.put(<span class="nz-string">"Aina"</span>, <span class="nz-number">22</span>);                      <span class="nz-comment">// update</span>
+ages.remove(<span class="nz-string">"Noé"</span>);
+write(<span class="nz-string">"containsKey Aina? {ages.containsKey(\"Aina\")}"</span>);
+write(<span class="nz-string">"keyAt(0)={ages.keyAt(0)}, valueAt(0)={ages.valueAt(0)}"</span>);
+
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; extra = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+extra.put(<span class="nz-string">"Fara"</span>, <span class="nz-number">18</span>);
+ages.putAll(extra);
+write(<span class="nz-string">"after putAll: {ages.toString()}"</span>);
+write(<span class="nz-string">"keySet = {ages.keySet()}"</span>);
+
+<span class="nz-comment">// Map literal (const supported)</span>
+<span class="nz-keyword">const</span> <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">string</span>&gt; capitals = {
+    <span class="nz-string">"Madagascar"</span>: <span class="nz-string">"Antananarivo"</span>,
+    <span class="nz-string">"France"</span>: <span class="nz-string">"Paris"</span>,
+    <span class="nz-string">"Japan"</span>: <span class="nz-string">"Tokyo"</span>
+};
+write(capitals[<span class="nz-string">"Madagascar"</span>]);        <span class="nz-comment">// Antananarivo</span></code></pre>
         </div>
       </section>
 
-      <section id="nz-io" class="doc-section">
+      <!-- 5. Set -->
+      <section id="set" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">03</span>
-          <h2>nz.io</h2>
+          <span class="section-num">05</span>
+          <h2>nz.collections — Set&lt;T&gt;</h2>
         </div>
-        <p>File system access for reading and writing files via the <code>File</code> class.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>
+          <code>Set&lt;T&gt;</code> stores unique values and preserves insertion order.
+          <code>add</code> does nothing (and returns false) when the value already exists.
+        </p>
+
+        <h3>Main methods</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Set&lt;T&gt;()</td><td>Creates an empty set.</td></tr>
+            <tr><td class="mono-accent">int size() / bool isEmpty()</td><td>Size and emptiness check.</td></tr>
+            <tr><td class="mono-accent">bool add(T value)</td><td>Adds if not already present. Returns false on duplicate.</td></tr>
+            <tr><td class="mono-accent">void addArray(T[] items)</td><td>Adds elements (duplicates ignored).</td></tr>
+            <tr><td class="mono-accent">bool remove(T value)</td><td>Removes the value. Returns true on success.</td></tr>
+            <tr><td class="mono-accent">bool contains(T value)</td><td>True if the value is present.</td></tr>
+            <tr><td class="mono-accent">T get(int index)</td><td>Access by insertion order index.</td></tr>
+            <tr><td class="mono-accent">void clear()</td><td>Removes all elements.</td></tr>
+            <tr><td class="mono-accent">Set&lt;T&gt; union(Set&lt;T&gt; other)</td><td>Returns a new set that is the union.</td></tr>
+            <tr><td class="mono-accent">Set&lt;T&gt; intersection(Set&lt;T&gt; other)</td><td>Returns the intersection.</td></tr>
+            <tr><td class="mono-accent">Set&lt;T&gt; difference(Set&lt;T&gt; other)</td><td>Returns this \ other.</td></tr>
+            <tr><td class="mono-accent">bool isSubsetOf(Set&lt;T&gt; other)</td><td>True if this is a subset of other.</td></tr>
+            <tr><td class="mono-accent">T[] toArray() / string toString()</td><td>Conversion helpers.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Full example — Set</h3>
+        <div class="code-card" data-lang="nz" data-title="set_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -183,28 +420,305 @@ write(<span class="nz-string">&quot;cos(0) = {Math.cos(0.0)}&quot;</span>);</cod
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>set_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt; a = <span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt;();
+a.add(<span class="nz-string">"Aina"</span>);
+a.add(<span class="nz-string">"Soa"</span>);
+write(<span class="nz-string">"add duplicate? {a.add(\"Aina\")}"</span>);  <span class="nz-comment">// false</span>
+
+<span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt; b = <span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt;();
+b.add(<span class="nz-string">"Soa"</span>);
+b.add(<span class="nz-string">"Noé"</span>);
+
+write(<span class="nz-string">"union = {a.union(b).toString()}"</span>);           <span class="nz-comment">// {Aina, Soa, Noé}</span>
+write(<span class="nz-string">"intersection = {a.intersection(b).toString()}"</span>); <span class="nz-comment">// {Soa}</span>
+write(<span class="nz-string">"difference = {a.difference(b).toString()}"</span>); <span class="nz-comment">// {Aina}</span>
+
+<span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt; evens = <span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt;();
+evens.add(<span class="nz-number">2</span>); evens.add(<span class="nz-number">4</span>);
+<span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt; small = <span class="nz-type">Set</span>&lt;<span class="nz-type">int</span>&gt;();
+small.add(<span class="nz-number">1</span>); small.add(<span class="nz-number">2</span>);
+write(<span class="nz-string">"subset? {evens.intersection(small).isSubsetOf(evens)}"</span>);</code></pre>
+        </div>
+      </section>
+
+      <!-- 6. Queue -->
+      <section id="queue" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">06</span>
+          <h2>nz.collections — Queue&lt;T&gt;</h2>
+        </div>
+        <p>
+          <code>Queue&lt;T&gt;</code> is a FIFO (First-In First-Out) structure.
+          Implemented with a head index and amortized compaction.
+        </p>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Queue&lt;T&gt;()</td><td>Creates an empty queue.</td></tr>
+            <tr><td class="mono-accent">void enqueue(T value)</td><td>Adds an element at the back.</td></tr>
+            <tr><td class="mono-accent">T dequeue()</td><td>Removes and returns the front element (throws if empty).</td></tr>
+            <tr><td class="mono-accent">T peek()</td><td>Looks at the front without removing it.</td></tr>
+            <tr><td class="mono-accent">int size() / bool isEmpty()</td><td>Size helpers.</td></tr>
+            <tr><td class="mono-accent">bool contains(T value)</td><td>Search.</td></tr>
+            <tr><td class="mono-accent">void clear()</td><td>Removes all elements.</td></tr>
+            <tr><td class="mono-accent">T[] toArray() / string toString()</td><td>Conversion (front first).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Example — Queue</h3>
+        <div class="code-card" data-lang="nz" data-title="queue_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>queue_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">Queue</span>&lt;<span class="nz-type">int</span>&gt; q = <span class="nz-type">Queue</span>&lt;<span class="nz-type">int</span>&gt;();
+q.enqueue(<span class="nz-number">1</span>);
+q.enqueue(<span class="nz-number">2</span>);
+q.enqueue(<span class="nz-number">3</span>);
+write(<span class="nz-string">"dequeue = {q.dequeue()}"</span>);   <span class="nz-comment">// 1</span>
+write(<span class="nz-string">"peek = {q.peek()}, size = {q.size()}"</span>); <span class="nz-comment">// 2, 2</span>
+q.enqueue(<span class="nz-number">4</span>);
+write(q.toString());                <span class="nz-comment">// [2, 3, 4]</span></code></pre>
+        </div>
+      </section>
+
+      <!-- 7. Stack -->
+      <section id="stack" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">07</span>
+          <h2>nz.collections — Stack&lt;T&gt;</h2>
+        </div>
+        <p><code>Stack&lt;T&gt;</code> is a LIFO (Last-In First-Out) structure.</p>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Stack&lt;T&gt;()</td><td>Creates an empty stack.</td></tr>
+            <tr><td class="mono-accent">void push(T value)</td><td>Pushes an element onto the top.</td></tr>
+            <tr><td class="mono-accent">T pop()</td><td>Removes and returns the top element (throws if empty).</td></tr>
+            <tr><td class="mono-accent">T peek()</td><td>Looks at the top without removing it.</td></tr>
+            <tr><td class="mono-accent">int size() / bool isEmpty()</td><td>Size helpers.</td></tr>
+            <tr><td class="mono-accent">bool contains(T value)</td><td>Search.</td></tr>
+            <tr><td class="mono-accent">void clear()</td><td>Removes all elements.</td></tr>
+            <tr><td class="mono-accent">T[] toArray() / string toString()</td><td>Conversion (bottom first).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Example — Stack</h3>
+        <div class="code-card" data-lang="nz" data-title="stack_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>stack_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">Stack</span>&lt;<span class="nz-type">int</span>&gt; s = <span class="nz-type">Stack</span>&lt;<span class="nz-type">int</span>&gt;();
+s.push(<span class="nz-number">1</span>);
+s.push(<span class="nz-number">2</span>);
+s.push(<span class="nz-number">3</span>);
+write(<span class="nz-string">"pop = {s.pop()}"</span>);           <span class="nz-comment">// 3</span>
+write(<span class="nz-string">"peek = {s.peek()}, size = {s.size()}"</span>); <span class="nz-comment">// 2, 2</span>
+write(s.toString());                <span class="nz-comment">// [1, 2]</span></code></pre>
+        </div>
+      </section>
+
+      <!-- 8. Generic functions -->
+      <section id="generics" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">08</span>
+          <h2>Generic Functions</h2>
+        </div>
+        <p>Examples of generic functions available in the collections package:</p>
+        <div class="code-card" data-lang="nz" data-title="generics.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>generics.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-comment">// Free generic function</span>
+<span class="nz-type">T</span> identity&lt;<span class="nz-type">T</span>&gt;(<span class="nz-type">T</span> value) { <span class="nz-keyword">return</span> value; }
+
+<span class="nz-comment">// Specialized function</span>
+<span class="nz-type">int</span> firstOrZero(<span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt; list) {
+    <span class="nz-keyword">if</span> (list.isEmpty()) <span class="nz-keyword">return</span> <span class="nz-number">0</span>;
+    <span class="nz-keyword">return</span> list.get(<span class="nz-number">0</span>);
+}
+
+<span class="nz-comment">// Usage</span>
+write(identity(<span class="nz-number">42</span>));          <span class="nz-comment">// 42</span>
+write(identity(<span class="nz-string">"NZ"</span>));        <span class="nz-comment">// NZ</span>
+<span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt; nums = <span class="nz-type">List</span>&lt;<span class="nz-type">int</span>&gt;();
+nums.add(<span class="nz-number">7</span>);
+write(firstOrZero(nums));     <span class="nz-comment">// 7</span></code></pre>
+        </div>
+      </section>
+
+      <!-- 9. nz.io -->
+      <section id="io" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">09</span>
+          <h2>nz.io — File, Path &amp; Process</h2>
+        </div>
+        <p>
+          Package <code>nz.io</code> provides File, Path, FileMode and Process.
+          Encoding: UTF-8 for text, <code>int[]</code> 0..255 for binary.
+          Import with <code>import nz.io;</code>.
+        </p>
+
+        <h3>FileMode</h3>
+        <table class="doc-table">
+          <thead><tr><th>Constant</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">public static const int Write = 0</td><td>Overwrite / create.</td></tr>
+            <tr><td class="mono-accent">public static const int Append = 1</td><td>Append at the end.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>File</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">File(string filePath)</td><td>Constructor — stores the path.</td></tr>
+            <tr><td class="mono-accent">void writeAsString(string contents, int mode = FileMode.Write)</td><td>Writes UTF-8 text (Write or Append).</td></tr>
+            <tr><td class="mono-accent">string readAsString()</td><td>Reads the whole file as a string.</td></tr>
+            <tr><td class="mono-accent">bool isExists()</td><td>True if the file exists.</td></tr>
+            <tr><td class="mono-accent">void writeBytes(int[] bytes, int mode = FileMode.Write)</td><td>Writes binary (each element 0..255).</td></tr>
+            <tr><td class="mono-accent">int[] readBytes()</td><td>Reads binary → int[].</td></tr>
+            <tr><td class="mono-accent">int size()</td><td>File size in bytes.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-card" data-lang="nz" data-title="file_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>file_demo.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io;
 
-<span class="nz-type">File</span> f = <span class="nz-type">File</span>(<span class="nz-string">"notes.txt"</span>);
-f.writeAsString(<span class="nz-string">"Salama!"</span>);                       <span class="nz-comment">// FileMode.Write (default): overwrites</span>
-f.writeAsString(<span class="nz-string">"\nAndalana faha-2"</span>, FileMode.Append);
+<span class="nz-type">File</span> f = <span class="nz-type">File</span>(<span class="nz-string">"data.txt"</span>);
+f.writeAsString(<span class="nz-string">"Hello NZ!\n"</span>, FileMode.Write);
+f.writeAsString(<span class="nz-string">"Today...\n"</span>, FileMode.Append);
+<span class="nz-type">string</span> content = f.readAsString();
+write(<span class="nz-string">"exists? {f.isExists()}, size={f.size()}"</span>);
 
-<span class="nz-keyword">if</span> (f.isExists()) {
-    write(f.readAsString());
-}</code></pre>
+<span class="nz-type">int</span>[] bytes = [<span class="nz-number">72</span>, <span class="nz-number">101</span>, <span class="nz-number">108</span>, <span class="nz-number">108</span>, <span class="nz-number">111</span>]; <span class="nz-comment">// Hello</span>
+f.writeBytes(bytes);
+<span class="nz-type">int</span>[] read = f.readBytes();</code></pre>
         </div>
-      </section>
 
-      <section id="nz-system" class="doc-section">
-        <div class="section-heading">
-          <span class="section-num">04</span>
-          <h2>nz.system</h2>
-        </div>
-        <p>Access command-line arguments (<code>System.args()</code>), exit codes (<code>exit</code>), and environment utilities.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <h3>Path — construction &amp; string</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Path(string p)</td><td>Constructor.</td></tr>
+            <tr><td class="mono-accent">string str() / toString()</td><td>Path as string.</td></tr>
+            <tr><td class="mono-accent">bool isEmpty()</td><td>True if the path is empty.</td></tr>
+            <tr><td class="mono-accent">static Path of(string p)</td><td>Factory Path(p).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Path — normalize, resolve, parent, name</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">string normalize()</td><td>Normalized path (string).</td></tr>
+            <tr><td class="mono-accent">Path normalized()</td><td>Normalized path (Path).</td></tr>
+            <tr><td class="mono-accent">string resolve(string child)</td><td>Join this + child (string).</td></tr>
+            <tr><td class="mono-accent">Path resolvePath(string child)</td><td>Join this + child (Path).</td></tr>
+            <tr><td class="mono-accent">string parent()</td><td>Parent directory (string).</td></tr>
+            <tr><td class="mono-accent">Path parentPath()</td><td>Parent directory (Path).</td></tr>
+            <tr><td class="mono-accent">string fileName()</td><td>Basename.</td></tr>
+            <tr><td class="mono-accent">string stem()</td><td>Name without extension.</td></tr>
+            <tr><td class="mono-accent">string extension()</td><td>Extension including '.' (or "").</td></tr>
+            <tr><td class="mono-accent">string absolute()</td><td>Absolute path (based on cwd).</td></tr>
+            <tr><td class="mono-accent">Path absolutePath()</td><td>Absolute path (Path).</td></tr>
+            <tr><td class="mono-accent">bool isAbsolute()</td><td>True if absolute.</td></tr>
+            <tr><td class="mono-accent">bool isRoot()</td><td>True if root (/, C:, …).</td></tr>
+            <tr><td class="mono-accent">string[] parts()</td><td>Components (split, no empty parts).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Path — existence &amp; file/dir operations</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">bool exists()</td><td>True if file or directory exists.</td></tr>
+            <tr><td class="mono-accent">bool isFile()</td><td>True if it is a file.</td></tr>
+            <tr><td class="mono-accent">bool isDir()</td><td>True if it is a directory.</td></tr>
+            <tr><td class="mono-accent">int size()</td><td>File size in bytes.</td></tr>
+            <tr><td class="mono-accent">bool mkdir(bool recursive = true)</td><td>Creates the directory.</td></tr>
+            <tr><td class="mono-accent">bool remove(bool recursive = false)</td><td>Removes file or directory.</td></tr>
+            <tr><td class="mono-accent">bool copyTo(string dest)</td><td>Copies to destination.</td></tr>
+            <tr><td class="mono-accent">bool copyToPath(Path dest)</td><td>Copies to Path.</td></tr>
+            <tr><td class="mono-accent">bool moveTo(string dest)</td><td>Moves / renames.</td></tr>
+            <tr><td class="mono-accent">bool rename(string newName)</td><td>Renames inside the parent.</td></tr>
+            <tr><td class="mono-accent">string[] listDir()</td><td>Lists names inside the directory.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Path — read / write</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">string readText()</td><td>Reads UTF-8 text.</td></tr>
+            <tr><td class="mono-accent">void writeText(string content, bool append = false)</td><td>Writes text.</td></tr>
+            <tr><td class="mono-accent">int[] readBytes()</td><td>Reads binary.</td></tr>
+            <tr><td class="mono-accent">void writeBytes(int[] bytes, bool append = false)</td><td>Writes binary.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Path — builders (with*)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Path withExtension(string ext)</td><td>Changes extension (e.g. ".json").</td></tr>
+            <tr><td class="mono-accent">Path withFileName(string name)</td><td>Changes the basename.</td></tr>
+            <tr><td class="mono-accent">Path withStem(string stemName)</td><td>Changes the stem (keeps extension).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Path — static helpers</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static string join(string a, string b)</td><td>Joins two paths.</td></tr>
+            <tr><td class="mono-accent">static string joinMany(string[] parts)</td><td>Joins multiple path parts.</td></tr>
+            <tr><td class="mono-accent">static string cwd() / Path cwdPath()</td><td>Current working directory.</td></tr>
+            <tr><td class="mono-accent">static string home() / Path homePath()</td><td>Home directory.</td></tr>
+            <tr><td class="mono-accent">static string tempDir() / Path tempDirPath()</td><td>Temporary directory.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-card" data-lang="nz" data-title="path_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -212,27 +726,264 @@ f.writeAsString(<span class="nz-string">"\nAndalana faha-2"</span>, FileMode.App
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>path_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io;
+
+<span class="nz-type">Path</span> p = <span class="nz-type">Path</span>(<span class="nz-string">"/home/user/docs/report.txt"</span>);
+write(p.fileName());          <span class="nz-comment">// report.txt</span>
+write(p.stem());              <span class="nz-comment">// report</span>
+write(p.extension());         <span class="nz-comment">// .txt</span>
+write(p.parent());            <span class="nz-comment">// /home/user/docs</span>
+write(p.absolute());
+
+<span class="nz-type">Path</span> dir = <span class="nz-type">Path</span>(<span class="nz-string">"output"</span>);
+dir.mkdir(<span class="nz-keyword">true</span>);
+<span class="nz-type">Path</span> out = dir.resolvePath(<span class="nz-string">"log.txt"</span>);
+out.writeText(<span class="nz-string">"Hello\n"</span>);
+write(out.exists());          <span class="nz-comment">// true</span>
+write(out.readText());
+
+<span class="nz-type">string</span> joined = Path.join(Path.cwd(), <span class="nz-string">"data"</span>);
+<span class="nz-type">Path</span> home = Path.homePath();
+<span class="nz-type">Path</span> tmp = Path.tempDirPath().resolvePath(<span class="nz-string">"nz.tmp"</span>);</code></pre>
+        </div>
+
+        <h3>ProcessResult</h3>
+        <table class="doc-table">
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">ProcessResult(int code, string outText, string errText)</td><td>Constructor.</td></tr>
+            <tr><td class="mono-accent">int exitCode</td><td>Exit code.</td></tr>
+            <tr><td class="mono-accent">string stdoutText / stderrText</td><td>Standard output / error.</td></tr>
+            <tr><td class="mono-accent">bool ok()</td><td>True if exitCode == 0.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>Short representation.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Process</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Process(string cmd, string[] cmdArgs = null, string dir = "")</td><td>Constructor (command + args + workDir).</td></tr>
+            <tr><td class="mono-accent">static Process of(...)</td><td>Factory identical to the constructor.</td></tr>
+            <tr><td class="mono-accent">bool start()</td><td>Starts the process (async).</td></tr>
+            <tr><td class="mono-accent">bool isRunning()</td><td>True if still running.</td></tr>
+            <tr><td class="mono-accent">int wait()</td><td>Waits for completion, returns exit code.</td></tr>
+            <tr><td class="mono-accent">bool kill()</td><td>Kills the process.</td></tr>
+            <tr><td class="mono-accent">static ProcessResult run(...)</td><td>Runs to completion + captures stdout/stderr.</td></tr>
+            <tr><td class="mono-accent">static string env(string key, string fallback = "")</td><td>Reads an environment variable.</td></tr>
+            <tr><td class="mono-accent">static bool setEnv(string key, string value)</td><td>Sets an environment variable.</td></tr>
+            <tr><td class="mono-accent">static int currentPid()</td><td>PID of the current program.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-card" data-lang="nz" data-title="process_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>process_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io;
+
+<span class="nz-comment">// Synchronous run + capture</span>
+<span class="nz-type">ProcessResult</span> r = Process.run(<span class="nz-string">"echo"</span>, [<span class="nz-string">"Hello NZ"</span>]);
+write(<span class="nz-string">"ok={r.ok()}, out={r.stdoutText}"</span>);
+
+<span class="nz-comment">// Async process</span>
+<span class="nz-type">Process</span> p = Process.of(<span class="nz-string">"sleep"</span>, [<span class="nz-string">"1"</span>]);
+p.start();
+write(<span class="nz-string">"running? {p.isRunning()}"</span>);
+<span class="nz-type">int</span> code = p.wait();
+write(<span class="nz-string">"exit={code}"</span>);
+
+<span class="nz-comment">// Environment</span>
+<span class="nz-type">string</span> home = Process.env(<span class="nz-string">"HOME"</span>, <span class="nz-string">"/tmp"</span>);
+Process.setEnv(<span class="nz-string">"NZ_DEMO"</span>, <span class="nz-string">"1"</span>);
+write(<span class="nz-string">"pid={Process.currentPid()}"</span>);</code></pre>
+        </div>
+      </section>
+
+      <!-- 10. nz.math -->
+      <section id="math" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">10</span>
+          <h2>nz.math — Math</h2>
+        </div>
+        <p>
+          Static class <code>Math</code> — pure NZ mathematical library
+          (Taylor series, Newton, …; does not rely on C math library).
+          Import: <code>import nz.math;</code>
+        </p>
+
+        <h3>Constants</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static double pi()</td><td>π ≈ 3.141592653589793</td></tr>
+            <tr><td class="mono-accent">static double e()</td><td>e ≈ 2.718281828459045</td></tr>
+            <tr><td class="mono-accent">static double tau()</td><td>τ = 2π ≈ 6.283185307179586</td></tr>
+            <tr><td class="mono-accent">static double ln2()</td><td>ln(2) ≈ 0.6931471805599453</td></tr>
+            <tr><td class="mono-accent">static double ln10()</td><td>ln(10) ≈ 2.302585092994046</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Integer basics</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static int abs(int x)</td><td>Absolute value (integer).</td></tr>
+            <tr><td class="mono-accent">static int min(int a, int b)</td><td>Smaller of the two.</td></tr>
+            <tr><td class="mono-accent">static int max(int a, int b)</td><td>Larger of the two.</td></tr>
+            <tr><td class="mono-accent">static int clamp(int x, int lo, int hi)</td><td>Clamps x into [lo, hi].</td></tr>
+            <tr><td class="mono-accent">static int sign(int x)</td><td>1 if &gt;0, −1 if &lt;0, 0 if =0.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Double basics</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static double absD(double x)</td><td>Absolute value (double).</td></tr>
+            <tr><td class="mono-accent">static double minD(double a, double b)</td><td>Smaller of the two.</td></tr>
+            <tr><td class="mono-accent">static double maxD(double a, double b)</td><td>Larger of the two.</td></tr>
+            <tr><td class="mono-accent">static double clampD(double x, double lo, double hi)</td><td>Clamps x into [lo, hi].</td></tr>
+            <tr><td class="mono-accent">static double signD(double x)</td><td>1.0 / −1.0 / 0.0.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Degrees ↔ radians</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static double toRad(double deg)</td><td>Degrees → radians.</td></tr>
+            <tr><td class="mono-accent">static double toDeg(double rad)</td><td>Radians → degrees.</td></tr>
+            <tr><td class="mono-accent">static double wrapPi(double x)</td><td>Wraps x into [−π, π].</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Trigonometry</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static double sin(double x)</td><td>Sine (radians).</td></tr>
+            <tr><td class="mono-accent">static double cos(double x)</td><td>Cosine (radians).</td></tr>
+            <tr><td class="mono-accent">static double tan(double x)</td><td>Tangent (radians).</td></tr>
+            <tr><td class="mono-accent">static double asin(double x)</td><td>Arcsine (−1..1 → −π/2..π/2).</td></tr>
+            <tr><td class="mono-accent">static double acos(double x)</td><td>Arccosine (−1..1 → 0..π).</td></tr>
+            <tr><td class="mono-accent">static double atan(double x)</td><td>Arctangent.</td></tr>
+            <tr><td class="mono-accent">static double atan2(double y, double x)</td><td>Arctangent of y/x (quadrant-aware).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Roots, exponential, logarithm</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static double sqrt(double x)</td><td>Square root (x ≥ 0).</td></tr>
+            <tr><td class="mono-accent">static int isqrt(int n)</td><td>Integer square root (floor).</td></tr>
+            <tr><td class="mono-accent">static double cbrt(double x)</td><td>Cube root (Newton).</td></tr>
+            <tr><td class="mono-accent">static double exp(double x)</td><td>e^x.</td></tr>
+            <tr><td class="mono-accent">static double ln(double x)</td><td>Natural logarithm (x &gt; 0).</td></tr>
+            <tr><td class="mono-accent">static double log10(double x)</td><td>Base-10 logarithm.</td></tr>
+            <tr><td class="mono-accent">static double log(double x, double base)</td><td>Logarithm with arbitrary base.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Powers, factorial, Fibonacci</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static int square(int n)</td><td>n².</td></tr>
+            <tr><td class="mono-accent">static int cube(int n)</td><td>n³.</td></tr>
+            <tr><td class="mono-accent">static double squareD(double x)</td><td>x² (double).</td></tr>
+            <tr><td class="mono-accent">static int pow(int base, int exp)</td><td>base^exp (integer, exp ≥ 0).</td></tr>
+            <tr><td class="mono-accent">static double powi(double base, int exp)</td><td>base^exp (double base, int exp).</td></tr>
+            <tr><td class="mono-accent">static double powD(double base, double exp)</td><td>base^exp (double).</td></tr>
+            <tr><td class="mono-accent">static int fact(int n)</td><td>Factorial n! (integer).</td></tr>
+            <tr><td class="mono-accent">static double factD(int n)</td><td>Factorial n! (double, larger n).</td></tr>
+            <tr><td class="mono-accent">static int fib(int n)</td><td>Fibonacci F(n).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Arithmetic (GCD, LCM, primes, sums)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static int gcd(int a, int b)</td><td>Greatest common divisor.</td></tr>
+            <tr><td class="mono-accent">static int lcm(int a, int b)</td><td>Least common multiple.</td></tr>
+            <tr><td class="mono-accent">static bool isPrime(int n)</td><td>True if n is prime.</td></tr>
+            <tr><td class="mono-accent">static int sumTo(int n)</td><td>1+2+…+n.</td></tr>
+            <tr><td class="mono-accent">static int sumRange(int lo, int hi)</td><td>Sum from lo to hi.</td></tr>
+            <tr><td class="mono-accent">static int productTo(int n)</td><td>1×2×…×n.</td></tr>
+            <tr><td class="mono-accent">static double avg(int a, int b)</td><td>Average of two integers.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 11. nz.system -->
+      <section id="system" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">11</span>
+          <h2>nz.system — Thread, Lock, Future, Date, Time, DateTime</h2>
+        </div>
+
+        <h3>Thread</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Thread(fn, arg)</td><td>Creates a thread from a function and its argument.</td></tr>
+            <tr><td class="mono-accent">void start()</td><td>Starts the thread.</td></tr>
+            <tr><td class="mono-accent">void wait()</td><td>Waits for the thread to finish.</td></tr>
+            <tr><td class="mono-accent">bool isAlive()</td><td>True if the thread is still running.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Lock (native, re-entrant)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Lock()</td><td>Creates a new lock.</td></tr>
+            <tr><td class="mono-accent">void lock()</td><td>Acquires the lock (waits if already held). Re-entrant.</td></tr>
+            <tr><td class="mono-accent">void unlock()</td><td>Releases the lock.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="lock_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>lock_demo.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
 
-<span class="nz-type">string</span>[] args = <span class="nz-type">System</span>.args();   <span class="nz-comment">// args[0] = program name</span>
-write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length}&quot;</span>);
-
-<span class="nz-keyword">if</span> (args.length &lt; <span class="nz-number">1</span>) {
-    exit(EXIT_FAILURE);
-}</code></pre>
+<span class="nz-type">Lock</span> lock = <span class="nz-type">Lock</span>();
+lock.lock();
+<span class="nz-comment">// critical section</span>
+lock.unlock();</code></pre>
         </div>
-      </section>
 
-      <section id="nz-exception" class="doc-section">
-        <div class="section-heading">
-          <span class="section-num">05</span>
-          <h2>nz.exception</h2>
-        </div>
-        <p>Structured error helpers including <code>Err.ensure</code>, <code>Err.fail</code>, and <code>Err.failKind</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <h3>Future&lt;T&gt; (native)</h3>
+        <p><code>Future&lt;T&gt;</code> is a thread that returns a value. It starts immediately when created.</p>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Future&lt;T&gt;(fn, arg)</td><td>Constructor: function returning T + argument. Starts immediately.</td></tr>
+            <tr><td class="mono-accent">T get()</td><td>Waits for completion and returns the result.</td></tr>
+            <tr><td class="mono-accent">bool isDone()</td><td>True if the function has finished.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="future_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -240,30 +991,40 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>future_demo.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.exception;
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
 
-<span class="nz-keyword">try</span> {
-    <span class="nz-type">int</span> age = -<span class="nz-number">5</span>;
-    <span class="nz-type">Err</span>.ensure(age &gt;= <span class="nz-number">0</span>, <span class="nz-string">&quot;Age must be non-negative&quot;</span>);
-    <span class="nz-comment">// Or explicitly fail:</span>
-    <span class="nz-comment">// Err.fail(&quot;Unexpected state&quot;);</span>
-    <span class="nz-comment">// Err.failKind(&quot;NumberFormatException&quot;, &quot;Invalid number&quot;);</span>
-} <span class="nz-keyword">catch</span> (e) {
-    write(<span class="nz-string">&quot;Caught: {e}&quot;</span>);
-}</code></pre>
-        </div>
-      </section>
+<span class="nz-type">int</span> compute(<span class="nz-type">int</span> n) { <span class="nz-keyword">return</span> n * n; }
 
-      <section id="nz-json" class="doc-section">
-        <div class="section-heading">
-          <span class="section-num">06</span>
-          <h2>nz.json</h2>
+<span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(compute, <span class="nz-number">5</span>);
+<span class="nz-type">int</span> result = f.get();          <span class="nz-comment">// 25</span>
+write(<span class="nz-string">"done? {f.isDone()}"</span>);   <span class="nz-comment">// true</span></code></pre>
         </div>
-        <p>Utilities for reading (parsing) and writing (serializing) JSON data.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+
+        <h3>Date</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Date(int year, int month, int day)</td><td>Constructor (1≤year≤9999, validated).</td></tr>
+            <tr><td class="mono-accent">static Date now()</td><td>Current local date.</td></tr>
+            <tr><td class="mono-accent">int getYear() / getMonth() / getDay()</td><td>Accessors.</td></tr>
+            <tr><td class="mono-accent">int getDayOfMonth()</td><td>Alias of getDay().</td></tr>
+            <tr><td class="mono-accent">int getDayOfWeek()</td><td>1=Monday … 7=Sunday.</td></tr>
+            <tr><td class="mono-accent">int getDayOfYear()</td><td>1..366.</td></tr>
+            <tr><td class="mono-accent">bool isLeapYear()</td><td>True if leap year.</td></tr>
+            <tr><td class="mono-accent">Date plusDays(int n) / minusDays(int n)</td><td>Add / subtract days.</td></tr>
+            <tr><td class="mono-accent">Date plusWeeks(int n) / minusWeeks(int n)</td><td>Add / subtract weeks.</td></tr>
+            <tr><td class="mono-accent">Date plusMonths(int n) / minusMonths(int n)</td><td>Add / subtract months (day clamped).</td></tr>
+            <tr><td class="mono-accent">bool equals(Date o)</td><td>Equality comparison.</td></tr>
+            <tr><td class="mono-accent">bool isBefore(Date o) / isAfter(Date o)</td><td>Chronological comparison.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>Format yyyy-MM-dd.</td></tr>
+            <tr><td class="mono-accent">string format(string fmt)</td><td>yyyy, MM, dd tokens.</td></tr>
+            <tr><td class="mono-accent">static Date parse(string text)</td><td>Parse "yyyy-MM-dd".</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="date_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -271,25 +1032,164 @@ write(<span class="nz-string">&quot;Program: {args[0]}, total args: {args.length
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>date_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">Date</span> d = Date.now();
+write(d.toString());                     <span class="nz-comment">// 2026-12-22</span>
+write(<span class="nz-string">"dayOfWeek = {d.getDayOfWeek()}"</span>);
+<span class="nz-type">Date</span> next = d.plusDays(<span class="nz-number">7</span>);
+write(next.format(<span class="nz-string">"yyyy/MM/dd"</span>));
+<span class="nz-type">Date</span> parsed = Date.parse(<span class="nz-string">"2025-01-15"</span>);
+write(parsed.isBefore(d));</code></pre>
+        </div>
+
+        <h3>Time</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Time(int hour, int minute, int second = 0)</td><td>Constructor (0–23, 0–59).</td></tr>
+            <tr><td class="mono-accent">static Time now()</td><td>Current time.</td></tr>
+            <tr><td class="mono-accent">int getHour() / getMinute() / getSecond()</td><td>Accessors.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>HH:mm or HH:mm:ss.</td></tr>
+            <tr><td class="mono-accent">string format(string fmt)</td><td>HH, mm, ss tokens.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="time_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>time_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">Time</span> t = Time.now();
+write(t.toString());
+write(t.format(<span class="nz-string">"HH:mm:ss"</span>));
+<span class="nz-type">Time</span> fixed = <span class="nz-type">Time</span>(<span class="nz-number">14</span>, <span class="nz-number">30</span>, <span class="nz-number">0</span>);</code></pre>
+        </div>
+
+        <h3>DateTime</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">DateTime(int y, int m, int d, int h=0, int mi=0, int s=0)</td><td>Constructor.</td></tr>
+            <tr><td class="mono-accent">static DateTime now()</td><td>Current date + time.</td></tr>
+            <tr><td class="mono-accent">Date getDate() / Time getTime()</td><td>Accessors.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>yyyy-MM-dd HH:mm[:ss].</td></tr>
+            <tr><td class="mono-accent">string format(string fmt)</td><td>yyyy MM dd HH mm ss tokens.</td></tr>
+            <tr><td class="mono-accent">static DateTime parse(string text)</td><td>"yyyy-MM-dd" or "yyyy-MM-dd HH:mm:ss".</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="datetime_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>datetime_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">DateTime</span> dt = DateTime.now();
+write(dt.toString());
+write(dt.format(<span class="nz-string">"yyyy-MM-dd HH:mm"</span>));
+<span class="nz-type">DateTime</span> parsed = DateTime.parse(<span class="nz-string">"2026-12-22 15:30:00"</span>);
+write(parsed.getDate().getYear());</code></pre>
+        </div>
+
+        <h3>System &amp; exit</h3>
+        <table class="doc-table">
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">static string[] System.args()</td><td>Command line: args[0]=program name, then arguments.</td></tr>
+            <tr><td class="mono-accent">void exit(int code)</td><td>Terminates the program (EXIT_SUCCESS=0, EXIT_FAILURE=1).</td></tr>
+            <tr><td class="mono-accent">const int EXIT_SUCCESS</td><td>0 — completed successfully.</td></tr>
+            <tr><td class="mono-accent">const int EXIT_FAILURE</td><td>1 — error occurred.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="system_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>system_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">string</span>[] argv = System.args();
+write(<span class="nz-string">"program = {argv[0]}"</span>);
+<span class="nz-keyword">if</span> (argv.length &lt; <span class="nz-number">2</span>) {
+    write(<span class="nz-string">"Usage: ..."</span>);
+    exit(EXIT_FAILURE);
+}
+exit(EXIT_SUCCESS);</code></pre>
+        </div>
+      </section>
+
+      <!-- 12. nz.json -->
+      <section id="json" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">12</span>
+          <h2>nz.json — JSON</h2>
+        </div>
+        <p>
+          JSON library conforming to RFC 8259. Classes <code>JsonValue</code> and static JSON helpers.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="json_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>json_demo.nz</span>
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.json;
 
-<span class="nz-type">JsonValue</span> data = JSON.parse(<span class="nz-string">"{\"name\":\"NZ\",\"version\":1}"</span>);
-write(<span class="nz-string">"name = "</span> + data.get(<span class="nz-string">"name"</span>).asString());
-write(<span class="nz-string">"version = "</span> + toString(data.get(<span class="nz-string">"version"</span>).asInt()));
-write(JSON.stringify(data));</code></pre>
+<span class="nz-type">string</span> raw = <span class="nz-string">"{\"name\":\"Aina\",\"age\":21,\"tags\":[\"dev\",\"nz\"]}"</span>;
+<span class="nz-type">JsonValue</span> doc = <span class="nz-type">JsonValue</span>(raw);
+
+write(doc.type());                 <span class="nz-comment">// object</span>
+write(doc.isObject());             <span class="nz-comment">// true</span>
+write(doc.has(<span class="nz-string">"name"</span>));            <span class="nz-comment">// true</span>
+write(doc.get(<span class="nz-string">"name"</span>).asString()); <span class="nz-comment">// Aina</span>
+write(doc.get(<span class="nz-string">"age"</span>).asInt());     <span class="nz-comment">// 21</span>
+
+<span class="nz-type">JsonValue</span> tags = doc.get(<span class="nz-string">"tags"</span>);
+write(tags.isArray());
+write(tags.length());
+write(tags.at(<span class="nz-number">0</span>).asString());        <span class="nz-comment">// dev</span>
+
+<span class="nz-comment">// JsonDocument (compat)</span>
+<span class="nz-type">JsonDocument</span> d = <span class="nz-type">JsonDocument</span>(raw);
+write(d.getString(<span class="nz-string">"name"</span>));</code></pre>
         </div>
       </section>
 
-      <section id="nz-xml" class="doc-section">
+      <!-- 13. nz.exception -->
+      <section id="exception" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">07</span>
-          <h2>nz.xml</h2>
+          <span class="section-num">13</span>
+          <h2>nz.exception — Err</h2>
         </div>
-        <p>Utilities for parsing and manipulating XML documents.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <div class="code-card" data-lang="nz" data-title="err_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -297,27 +1197,26 @@ write(JSON.stringify(data));</code></pre>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>err_demo.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.xml;
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.exception;
 
-<span class="nz-type">XmlNode</span> root = <span class="nz-type">XmlNode</span>(<span class="nz-string">"library"</span>);
-root.addTextChild(<span class="nz-string">"title"</span>, <span class="nz-string">"Boky NZ"</span>);
-
-<span class="nz-type">XmlDocument</span> doc = <span class="nz-type">XmlDocument</span>(root);
-write(doc.toString());
-write(<span class="nz-string">"title = "</span> + root.findChild(<span class="nz-string">"title"</span>).text);</code></pre>
+Err.ensure(age &gt;= <span class="nz-number">0</span>, <span class="nz-string">"Age must not be negative"</span>);
+Err.ensureRange(x, <span class="nz-number">0</span>, <span class="nz-number">100</span>, <span class="nz-string">"x is not in 0..100"</span>);
+Err.fail(<span class="nz-string">"Fatal error"</span>);
+Err.failKind(<span class="nz-string">"ValidationException"</span>, <span class="nz-string">"Field required"</span>);</code></pre>
         </div>
       </section>
 
-      <section id="nz-net" class="doc-section">
+      <!-- 14. Collections Demo -->
+      <section id="demo" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">08</span>
-          <h2>nz.net</h2>
+          <span class="section-num">14</span>
+          <h2>Full Example — Collections Demo</h2>
         </div>
-        <p>Networking module providing HTTP client capabilities.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>Complete runnable example (from examples/collections):</p>
+        <div class="code-card" data-lang="nz" data-title="collections_demo.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -325,99 +1224,75 @@ write(<span class="nz-string">"title = "</span> + root.findChild(<span class="nz
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>collections_demo.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.net;
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
 
-<span class="nz-comment">// Plain http:// only. Needs a server listening on 127.0.0.1:8080.</span>
-<span class="nz-type">HttpClient</span> client = <span class="nz-type">HttpClient</span>(<span class="nz-string">"127.0.0.1"</span>, <span class="nz-number">8080</span>);
-client.setTimeout(<span class="nz-number">3000</span>);
+write(<span class="nz-string">"=== List&lt;string&gt; ==="</span>);
+<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; names = <span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt;();
+names.add(<span class="nz-string">"Aina"</span>);
+names.add(<span class="nz-string">"Soa"</span>);
+names.add(<span class="nz-string">"Noé"</span>);
+write(<span class="nz-string">"size = {names.size()}, isEmpty = {names.isEmpty()}"</span>);
+write(<span class="nz-string">"first = {names.first()}, last = {names.last()}"</span>);
+write(names.toString());
 
-<span class="nz-type">HttpResponse</span> res = client.get(<span class="nz-string">"/"</span>);
-<span class="nz-keyword">if</span> (res.status == <span class="nz-number">0</span>) {
-    write(<span class="nz-string">"Request failed: "</span> + client.lastError);
-} <span class="nz-keyword">else</span> {
-    write(<span class="nz-string">"Status: "</span> + toString(res.status));
-    write(res.body);
-}</code></pre>
+write(<span class="nz-string">""</span>);
+write(<span class="nz-string">"=== Map&lt;string, int&gt; ==="</span>);
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; ages = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+ages.put(<span class="nz-string">"Aina"</span>, <span class="nz-number">21</span>);
+ages.put(<span class="nz-string">"Soa"</span>, <span class="nz-number">25</span>);
+ages.put(<span class="nz-string">"Noé"</span>, <span class="nz-number">30</span>);
+write(ages.toString());
+write(<span class="nz-string">"getOrDefault missing = {ages.getOrDefault(\"X\", -1)}"</span>);
+ages.put(<span class="nz-string">"Aina"</span>, <span class="nz-number">19</span>);
+ages.remove(<span class="nz-string">"Noé"</span>);
+write(<span class="nz-string">"after update/remove = {ages.toString()}"</span>);
+
+write(<span class="nz-string">""</span>);
+write(<span class="nz-string">"=== Set&lt;string&gt; ==="</span>);
+<span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt; a = <span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt;();
+a.add(<span class="nz-string">"Aina"</span>); a.add(<span class="nz-string">"Soa"</span>);
+<span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt; b = <span class="nz-type">Set</span>&lt;<span class="nz-type">string</span>&gt;();
+b.add(<span class="nz-string">"Soa"</span>); b.add(<span class="nz-string">"Noé"</span>);
+write(<span class="nz-string">"union = {a.union(b).toString()}"</span>);
+write(<span class="nz-string">"intersection = {a.intersection(b).toString()}"</span>);
+
+write(<span class="nz-string">""</span>);
+write(<span class="nz-string">"=== Queue &amp; Stack ==="</span>);
+<span class="nz-type">Queue</span>&lt;<span class="nz-type">int</span>&gt; q = <span class="nz-type">Queue</span>&lt;<span class="nz-type">int</span>&gt;();
+q.enqueue(<span class="nz-number">1</span>); q.enqueue(<span class="nz-number">2</span>); q.enqueue(<span class="nz-number">3</span>);
+write(<span class="nz-string">"dequeue = {q.dequeue()}, peek = {q.peek()}"</span>);
+
+<span class="nz-type">Stack</span>&lt;<span class="nz-type">int</span>&gt; s = <span class="nz-type">Stack</span>&lt;<span class="nz-type">int</span>&gt;();
+s.push(<span class="nz-number">1</span>); s.push(<span class="nz-number">2</span>); s.push(<span class="nz-number">3</span>);
+write(<span class="nz-string">"pop = {s.pop()}, peek = {s.peek()}"</span>);
+
+write(<span class="nz-string">""</span>);
+write(<span class="nz-string">"=== identity&lt;T&gt; ==="</span>);
+write(<span class="nz-string">"identity(42) = {identity(42)}"</span>);
+write(<span class="nz-string">"identity(\"NZ\") = {identity(\"NZ\")}"</span>);</code></pre>
         </div>
       </section>
 
-      <section id="nz-security" class="doc-section">
+      <!-- 15. Notes -->
+      <section id="notes" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">09</span>
-          <h2>nz.security</h2>
+          <span class="section-num">15</span>
+          <h2>Notes &amp; Best Practices</h2>
         </div>
-        <p>Security utilities for safe application operations.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
-          <div class="code-card-header">
-            <div class="code-card-title">
-              <span class="code-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </span>
-              <span>main.nz</span>
-            </div>
-          </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.security;
-
-<span class="nz-comment">// FIPS-197 AES-128 test vector</span>
-<span class="nz-type">string</span> plain = <span class="nz-string">"00112233445566778899aabbccddeeff"</span>;
-<span class="nz-type">string</span> key = <span class="nz-string">"000102030405060708090a0b0c0d0e0f"</span>;
-
-<span class="nz-type">string</span> cipher = <span class="nz-type">Aes</span>.encryptBlockHex(plain, key);
-write(cipher);   <span class="nz-comment">// 69c4e0d86a7b0430d8cdb78070b4c55a</span>
-write(<span class="nz-type">Aes</span>.decryptBlockHex(cipher, key));</code></pre>
-        </div>
-      </section>
-
-      <section id="concurrency" class="doc-section">
-        <div class="section-heading">
-          <span class="section-num">10</span>
-          <h2>Concurrency (Thread, Lock, Future&lt;T&gt;)</h2>
-        </div>
-        <p>Concurrency primitives provided by the standard library: <code>Thread</code>, <code>Lock</code>, and <code>Future&lt;T&gt;</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
-          <div class="code-card-header">
-            <div class="code-card-title">
-              <span class="code-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </span>
-              <span>main.nz</span>
-            </div>
-          </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
-
-<span class="nz-type">int</span> square(<span class="nz-type">int</span> n) {
-    <span class="nz-keyword">return</span> n * n;
-}
-
-<span class="nz-type">int</span> total = <span class="nz-number">0</span>;
-<span class="nz-type">Lock</span> lock = <span class="nz-type">Lock</span>();
-
-<span class="nz-type">void</span> add(<span class="nz-type">int</span> times) {
-    <span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; times; i++) {
-        lock.lock();
-        total++;
-        lock.unlock();
-    }
-}
-
-<span class="nz-type">Thread</span> t1 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
-<span class="nz-type">Thread</span> t2 = <span class="nz-type">Thread</span>(add, <span class="nz-number">1000</span>);
-t1.start();
-t2.start();
-t1.wait();
-t2.wait();
-write(<span class="nz-string">"total = {total}"</span>);            <span class="nz-comment">// 2000</span>
-
-<span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(square, <span class="nz-number">5</span>);
-write(<span class="nz-string">"square = {f.get()}"</span>);         <span class="nz-comment">// 25</span></code></pre>
-        </div>
+        <ul style="margin-left:1.25rem;line-height:1.8;">
+          <li><strong>Generics:</strong> <code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code> are monomorphized at code generation time (type-specific runtime paths).</li>
+          <li><strong>Throw:</strong> Methods <code>first</code>/<code>last</code>/<code>peek</code>/<code>get</code> (Map) throw a string exception when empty or when the key is missing. Use try/catch when needed.</li>
+          <li><strong>Map literal:</strong> Can be written directly as <code>{"key": value}</code>. <code>const Map</code> is supported.</li>
+          <li><strong>Performance:</strong> List/Set/Map currently use linear search (MVP). Queue provides amortized O(1) dequeue thanks to compaction.</li>
+          <li><strong>Package hierarchy:</strong> Prefer <code>import nz.xxx;</code> over path-string imports.</li>
+        </ul>
+        <p style="margin-top:1.5rem;color:var(--text-secondary);font-size:0.95rem;">
+          This document is generated from the official NZ source code (<code>lib/nz/*.nz</code>) and the examples in the repository.
+          For the latest changes, refer to the source directly.
+        </p>
       </section>
     </main>
   </div>
