@@ -43,23 +43,24 @@
       <p class="sidebar-label">Contents</p>
       <nav id="toc-nav" class="toc-nav">
         <a href="#sec-1" class="nav-link">1. Overview &amp; Structure</a>
-        <a href="#sec-2" class="nav-link">2. Types, Variables &amp; Literals</a>
-        <a href="#sec-3" class="nav-link">3. Keywords</a>
-        <a href="#sec-4" class="nav-link">4. Operators &amp; Expressions</a>
-        <a href="#sec-5" class="nav-link">5. Strings &amp; Interpolation</a>
-        <a href="#sec-6" class="nav-link">6. Conditionals &amp; Loops</a>
-        <a href="#sec-7" class="nav-link">7. Functions &amp; Generics</a>
-        <a href="#sec-8" class="nav-link">8. Arrays &amp; Maps</a>
-        <a href="#sec-9" class="nav-link">9. OOP: class &amp; interface</a>
-        <a href="#sec-structs" class="nav-link">10. Structs</a>
-        <a href="#sec-enums" class="nav-link">11. Enums</a>
-        <a href="#sec-10" class="nav-link">12. Exceptions</a>
-        <a href="#sec-11" class="nav-link">13. Imports &amp; Modules</a>
-        <a href="#sec-12" class="nav-link">14. Concurrency</a>
-        <a href="#sec-13" class="nav-link">15. Standard Library</a>
-        <a href="#sec-14" class="nav-link">16. Compiler CLI</a>
-        <a href="#sec-15" class="nav-link">17. Complete Example</a>
-        <a href="#sec-16" class="nav-link">18. Notes &amp; Limitations</a>
+        <a href="#sec-console" class="nav-link">2. Console I/O</a>
+        <a href="#sec-2" class="nav-link">3. Types, Variables &amp; Literals</a>
+        <a href="#sec-3" class="nav-link">4. Keywords</a>
+        <a href="#sec-4" class="nav-link">5. Operators &amp; Expressions</a>
+        <a href="#sec-5" class="nav-link">6. Strings &amp; Methods</a>
+        <a href="#sec-6" class="nav-link">7. Conditionals &amp; Loops</a>
+        <a href="#sec-7" class="nav-link">8. Functions &amp; Generics</a>
+        <a href="#sec-8" class="nav-link">9. Arrays &amp; Maps</a>
+        <a href="#sec-9" class="nav-link">10. OOP: class &amp; interface</a>
+        <a href="#sec-structs" class="nav-link">11. Structs</a>
+        <a href="#sec-enums" class="nav-link">12. Enums</a>
+        <a href="#sec-10" class="nav-link">13. Exceptions</a>
+        <a href="#sec-11" class="nav-link">14. Imports &amp; Modules</a>
+        <a href="#sec-12" class="nav-link">15. Concurrency</a>
+        <a href="#sec-13" class="nav-link">16. Standard Library &amp; Math</a>
+        <a href="#sec-14" class="nav-link">17. Compiler CLI (nzc)</a>
+        <a href="#sec-15" class="nav-link">18. Complete Example</a>
+        <a href="#sec-16" class="nav-link">19. Notes &amp; Limitations</a>
       </nav>
       <div class="sidebar-footer-links">
         <p class="sidebar-footer-title">Main Site</p>
@@ -73,14 +74,14 @@
       <section id="intro" class="hero-card">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          <span>Reference · aligned with nzc · December 2026</span>
+          <span>Reference · verified with nzc 0.1.4.937 · December 2026</span>
         </div>
         <h1 class="hero-title">NZ Language <span class="accent-text">Syntax Reference</span></h1>
-        <p class="hero-subtitle">Keywords, types, control flow, OOP, and runnable examples</p>
+        <p class="hero-subtitle">Keywords, types, String/Int/Double/Bool methods, Math, Console I/O, OOP, and nzc CLI</p>
         <p class="hero-desc">
           Accurate reference derived from the ANTLR grammar (<code>NZLexer.g4</code> / <code>NZParser.g4</code>),
-          the project README, and the official examples. NZ is statically typed, garbage-collected,
-          and compiled by <code>nzc</code> (C++ / LLVM + ANTLR4).
+          the project README, and examples verified with <code>nzc 0.1.4.937</code> (Linux). NZ is statically typed,
+          garbage-collected, and compiled by <code>nzc</code> (C++ / LLVM + ANTLR4).
           <strong>There is no <code>main()</code> function</strong> — the compiler always starts from
           <code>main.nz</code>; top-level statements in that file are the program entry point.
         </p>
@@ -129,9 +130,46 @@ write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;<
         </div>
       </section>
 
-      <section id="sec-2" class="doc-section">
+      <section id="sec-console" class="doc-section">
         <div class="section-heading">
           <span class="section-num">02</span>
+          <h2>Console I/O: Output &amp; Input</h2>
+        </div>
+
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>write(value)</code></td><td class="mono-accent">void</td><td>Prints a value followed by a newline. Takes a single argument.</td></tr>
+            <tr><td><code>write("x = {x}")</code></td><td class="mono-accent">void</td><td>String interpolation: <code>{x}</code> is replaced by the value of <code>x</code>.</td></tr>
+            <tr><td><code>readLine()</code></td><td class="mono-accent">string</td><td>Reads a line typed on the keyboard. Takes no arguments.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout-box"><div class="callout-title">No print / input aliases</div>
+          The names <code>print</code>, <code>println</code>, <code>printf</code>, <code>input</code>, and <code>scan</code> do not exist in NZ. Always use <code>write</code> and <code>readLine</code>.
+        </div>
+        <div class="code-card" data-lang="nz" data-title="console.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>console.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code>write(<span class="nz-string">&quot;Votre nom ?&quot;</span>);
+<span class="nz-type">string</span> nom = readLine();
+write(<span class="nz-string">&quot;Votre âge ?&quot;</span>);
+<span class="nz-type">int</span> age = readLine().parseInt();
+write(<span class="nz-string">&quot;Bonjour {nom}, dans un an: {age + 1} ans&quot;</span>);
+<span class="nz-comment">// Input: Koto, 25 -&gt; Bonjour Koto, dans un an: 26 ans</span></code></pre>
+        </div>
+      </section>
+
+      <section id="sec-2" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
           <h2>Types, Variables &amp; Literals</h2>
         </div>
 
@@ -140,18 +178,128 @@ write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;<
           <thead><tr><th>Type</th><th>Description</th><th>Literal examples</th></tr></thead>
           <tbody>
             <tr><td class="mono-accent">int</td><td>Signed integer (64-bit)</td><td><code>42</code>, <code>-7</code>, <code>0xFF</code>, <code>0b1010</code>, <code>0o77</code></td></tr>
-            <tr><td class="mono-accent">double</td><td>Double-precision float</td><td><code>3.14</code>, <code>1.5e-3</code>, <code>2e10</code></td></tr>
+            <tr><td class="mono-accent">double</td><td>Double-precision float (64-bit)</td><td><code>3.14</code>, <code>1.5e-3</code>, <code>2e10</code></td></tr>
             <tr><td class="mono-accent">bool</td><td>Boolean</td><td><code>true</code>, <code>false</code></td></tr>
-            <tr><td class="mono-accent">string</td><td>UTF-8 string</td><td><code>"hello"</code>, <code>'line\n'</code></td></tr>
+            <tr><td class="mono-accent">string</td><td>Immutable UTF-8 string</td><td><code>"hello"</code>, <code>'line
+'</code></td></tr>
             <tr><td class="mono-accent">void</td><td>No value (function return)</td><td>—</td></tr>
           </tbody>
         </table>
-        <div class="callout-box"><div class="callout-title">No nullable type T?</div>
+        <div class="callout-box"><div class="callout-title">No nullable type T? &amp; no standalone conversion functions</div>
           <code>int</code>, <code>double</code> and <code>bool</code> can never be null.
           Global/static defaults: <code>0</code> / <code>0.0</code> / <code>false</code> / <code>""</code>.
-          Local <code>int</code>/<code>double</code>/<code>bool</code> without initializer hold garbage.
-          Local <code>string</code> always defaults to <code>""</code>.
+          Local <code>int</code>/<code>double</code>/<code>bool</code> without initializer hold garbage; local <code>string</code> always defaults to <code>""</code>.
+          Standalone functions <code>toString</code>, <code>parseInt</code>, and <code>parseDouble</code>, as well as <code>Int.xxx</code> and <code>Double.xxx</code>, <strong>do not exist</strong> — use instance methods instead. To display an array, use interpolation: <code>"{tab}"</code>.
         </div>
+
+        <h3>Int (64-bit signed integer)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.parseInt()</code> / <code>s.parseInt(base)</code></td><td class="mono-accent">int</td><td>Converts a string to an integer (base 10 by default).</td></tr>
+            <tr><td><code>n.toString()</code></td><td class="mono-accent">string</td><td>Converts an integer to text.</td></tr>
+            <tr><td><code>n.toString(Base.Bin)</code> / <code>Base.Oct</code> / <code>Base.Dec</code> / <code>Base.Hex</code></td><td class="mono-accent">string</td><td>Formats an integer in the given base.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="int_methods.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>int_methods.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code>write(<span class="nz-string">&quot;12345&quot;</span>.parseInt());         <span class="nz-comment">// 12345</span>
+write(<span class="nz-string">&quot;1010&quot;</span>.parseInt(<span class="nz-number">2</span>));         <span class="nz-comment">// 10</span>
+write(<span class="nz-string">&quot;FF&quot;</span>.parseInt(<span class="nz-type">Base</span>.Hex));   <span class="nz-comment">// 255</span>
+<span class="nz-type">int</span> n = <span class="nz-number">42</span>;
+write(n.toString(<span class="nz-type">Base</span>.Bin));      <span class="nz-comment">// 101010</span>
+write(n.toString(<span class="nz-type">Base</span>.Oct));      <span class="nz-comment">// 52</span>
+write(<span class="nz-number">255</span>.toString(<span class="nz-type">Base</span>.Hex));    <span class="nz-comment">// FF</span>
+<span class="nz-type">int</span> m = -<span class="nz-number">10</span>;
+write(m.toString(<span class="nz-type">Base</span>.Bin));      <span class="nz-comment">// -1010</span>
+
+<span class="nz-comment">// Arithmetic &amp; limits: integer division truncates toward zero, overflow wraps around</span>
+write(<span class="nz-number">7</span> / <span class="nz-number">2</span>);                      <span class="nz-comment">// 3</span>
+write(-<span class="nz-number">7</span> / <span class="nz-number">2</span>);                     <span class="nz-comment">// -3</span>
+write(-<span class="nz-number">7</span> % <span class="nz-number">3</span>);                     <span class="nz-comment">// -1</span>
+write(<span class="nz-number">7</span> / <span class="nz-number">2.0</span>);                    <span class="nz-comment">// 3.5</span>
+<span class="nz-type">int</span> max = <span class="nz-number">9223372036854775807</span>;
+write(max + <span class="nz-number">1</span>);                    <span class="nz-comment">// -9223372036854775808</span></code></pre>
+        </div>
+
+        <h3>Double (64-bit float)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.parseDouble()</code></td><td class="mono-accent">double</td><td>Converts a string to a double; throws <code>NumberFormatException</code> on invalid text.</td></tr>
+            <tr><td><code>d.toString()</code></td><td class="mono-accent">string</td><td>Converts a double to text.</td></tr>
+            <tr><td><code>d.toInteger()</code></td><td class="mono-accent">int</td><td>Removes the fractional part (truncates toward zero).</td></tr>
+          </tbody>
+        </table>
+        <p>A double with no fractional part displays without <code>.0</code> (for example, <code>write(100.0)</code> outputs <code>100</code>).</p>
+        <div class="code-card" data-lang="nz" data-title="double_methods.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>double_methods.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">double</span> d = <span class="nz-string">&quot;3.99&quot;</span>.parseDouble();
+write(d);                          <span class="nz-comment">// 3.99</span>
+write(d.toInteger());              <span class="nz-comment">// 3</span>
+write((-<span class="nz-number">3.99</span>).toInteger());        <span class="nz-comment">// -3</span>
+write(<span class="nz-string">&quot;2.5e3&quot;</span>.parseDouble());      <span class="nz-comment">// 2500</span>
+write(<span class="nz-string">&quot;Prix: &quot;</span> + d.toString());    <span class="nz-comment">// Prix: 3.99</span>
+write(<span class="nz-number">1.0</span> / <span class="nz-number">3.0</span>);                  <span class="nz-comment">// 0.333333333333333</span>
+write(<span class="nz-number">100.0</span>);                      <span class="nz-comment">// 100</span></code></pre>
+        </div>
+
+        <h3>Bool</h3>
+        <p>There is <strong>no implicit conversion</strong> between <code>bool</code> and numbers: <code>bool b = 1;</code> and <code>if (x)</code> (where <code>x</code> is an integer) are rejected. Write <code>x != 0</code> instead.</p>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>true</code>, <code>false</code></td><td class="mono-accent">bool</td><td>Boolean literals.</td></tr>
+            <tr><td><code>!a</code></td><td class="mono-accent">bool</td><td>Logical negation.</td></tr>
+            <tr><td><code>a &amp;&amp; b</code></td><td class="mono-accent">bool</td><td>Logical AND (short-circuit: <code>b</code> skipped if <code>a</code> is false).</td></tr>
+            <tr><td><code>a || b</code></td><td class="mono-accent">bool</td><td>Logical OR (short-circuit: <code>b</code> skipped if <code>a</code> is true).</td></tr>
+            <tr><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td class="mono-accent">bool</td><td>Comparisons.</td></tr>
+            <tr><td><code>b.toString()</code></td><td class="mono-accent">string</td><td>Returns <code>"true"</code> or <code>"false"</code>.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="bool_methods.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>bool_methods.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">bool</span> a = <span class="nz-keyword">true</span>;
+<span class="nz-type">bool</span> b = <span class="nz-keyword">false</span>;
+write(!a);                         <span class="nz-comment">// false</span>
+write(a &amp;&amp; b);                     <span class="nz-comment">// false</span>
+write(a || b);                     <span class="nz-comment">// true</span>
+write(a != b);                     <span class="nz-comment">// true</span>
+<span class="nz-type">int</span> x = <span class="nz-number">7</span>;
+<span class="nz-type">bool</span> pair = (x % <span class="nz-number">2</span> == <span class="nz-number">0</span>);
+write(pair.toString());            <span class="nz-comment">// false</span>
+<span class="nz-keyword">if</span> (x != <span class="nz-number">0</span> &amp;&amp; !pair) {
+    write(<span class="nz-string">&quot;x est impair&quot;</span>);
+}</code></pre>
+        </div>
+
         <h3>Variables and constants</h3>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
@@ -177,7 +325,7 @@ write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;<
 
       <section id="sec-3" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">03</span>
+          <span class="section-num">04</span>
           <h2>Keywords</h2>
         </div>
 
@@ -197,7 +345,7 @@ write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;<
 
       <section id="sec-4" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">04</span>
+          <span class="section-num">05</span>
           <h2>Operators &amp; Expressions</h2>
         </div>
 
@@ -235,12 +383,66 @@ a += <span class="nz-number">5</span>;                       <span class="nz-com
 
       <section id="sec-5" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">05</span>
-          <h2>Strings &amp; Interpolation</h2>
+          <span class="section-num">06</span>
+          <h2>Strings &amp; Methods</h2>
         </div>
 
-        <p>Strings accept double or single quotes. Interpolation uses <code>{expression}</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>Strings accept double or single quotes and are <strong>immutable</strong>: methods return a new string. Positions start at <code>0</code> and length is counted in <strong>bytes</strong> (an accented UTF-8 letter counts as 2 bytes). Interpolation uses <code>{expression}</code>. Indexing <code>s[i]</code> returns the read-only character (one byte) at position <code>i</code>; an out-of-bounds index throws <code>ArrayOutOfBoundsException</code>.</p>
+
+        <h3>Length &amp; search</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.length</code> / <code>s.length()</code></td><td class="mono-accent">int</td><td>Number of bytes.</td></tr>
+            <tr><td><code>s.isEmpty()</code></td><td class="mono-accent">bool</td><td>True if the string is empty.</td></tr>
+            <tr><td><code>s.contains(x)</code></td><td class="mono-accent">bool</td><td>True if <code>x</code> is present.</td></tr>
+            <tr><td><code>s.startsWith(p)</code></td><td class="mono-accent">bool</td><td>True if the string starts with <code>p</code>.</td></tr>
+            <tr><td><code>s.endsWith(x)</code></td><td class="mono-accent">bool</td><td>True if the string ends with <code>x</code>.</td></tr>
+            <tr><td><code>s.indexOf(x)</code> / <code>s.indexOf(x, start)</code></td><td class="mono-accent">int</td><td>First position, or <code>-1</code>.</td></tr>
+            <tr><td><code>s.lastIndexOf(x)</code></td><td class="mono-accent">int</td><td>Last position, or <code>-1</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Extraction &amp; splitting</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.substring(start)</code> / <code>s.substring(start, end)</code></td><td class="mono-accent">string</td><td>From <code>start</code> to <code>end</code> (excluded).</td></tr>
+            <tr><td><code>s.left(n)</code></td><td class="mono-accent">string</td><td>First <code>n</code> bytes.</td></tr>
+            <tr><td><code>s.right(n)</code></td><td class="mono-accent">string</td><td>Last <code>n</code> bytes.</td></tr>
+            <tr><td><code>s.split(separator)</code></td><td class="mono-accent">string[]</td><td>Splits into an array.</td></tr>
+            <tr><td><code>s.toChar()</code></td><td class="mono-accent">string[]</td><td>Array of characters.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Transformation</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.toUpperCase()</code></td><td class="mono-accent">string</td><td>Converts to uppercase.</td></tr>
+            <tr><td><code>s.toLowerCase()</code></td><td class="mono-accent">string</td><td>Converts to lowercase.</td></tr>
+            <tr><td><code>s.trim()</code></td><td class="mono-accent">string</td><td>Removes leading and trailing spaces.</td></tr>
+            <tr><td><code>s.replace(a, b)</code></td><td class="mono-accent">string</td><td>Replaces the first occurrence.</td></tr>
+            <tr><td><code>s.replaceAll(a, b)</code></td><td class="mono-accent">string</td><td>Replaces all occurrences.</td></tr>
+            <tr><td><code>s.padLeft(width [, c])</code></td><td class="mono-accent">string</td><td>Pads on the left (space by default).</td></tr>
+            <tr><td><code>s.padRight(width [, c])</code></td><td class="mono-accent">string</td><td>Pads on the right.</td></tr>
+            <tr><td><code>s.repeat(n)</code></td><td class="mono-accent">string</td><td>Repeats <code>n</code> times.</td></tr>
+            <tr><td><code>s.reverse()</code></td><td class="mono-accent">string</td><td>Reverses the string.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Conversion from string</h3>
+        <table class="doc-table">
+          <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.parseInt()</code> / <code>s.parseInt(base)</code></td><td class="mono-accent">int</td><td>Parses to integer.</td></tr>
+            <tr><td><code>s.parseDouble()</code></td><td class="mono-accent">double</td><td>Parses to double.</td></tr>
+            <tr><td><code>s.parseBool()</code></td><td class="mono-accent">bool</td><td>Accepts <code>true</code> / <code>false</code> (case-insensitive with surrounding spaces; <code>1</code>, <code>0</code>, and <code>yes</code> are rejected).</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Examples: search, split, transform, parse &amp; char codes</h3>
+        <div class="code-card" data-lang="nz" data-title="strings.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -248,23 +450,45 @@ a += <span class="nz-number">5</span>;                       <span class="nz-com
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>strings.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-type">string</span> s = <span class="nz-string">&quot;Hello, NZ!&quot;</span>;
-<span class="nz-type">string</span> multi = <span class="nz-string">&quot;line 1\nline 2&quot;</span>;
-<span class="nz-type">string</span> single = <span class="nz-string">&#x27;single quotes&#x27;</span>;
+          <pre class="code-pre"><code><span class="nz-type">string</span> f = <span class="nz-string">&quot;rapport.final.pdf&quot;</span>;
+write(f.length);                   <span class="nz-comment">// 17</span>
+write(f.indexOf(<span class="nz-string">&quot;.&quot;</span>));             <span class="nz-comment">// 7</span>
+write(f.lastIndexOf(<span class="nz-string">&quot;.&quot;</span>));         <span class="nz-comment">// 13</span>
 
-<span class="nz-type">int</span> x = <span class="nz-number">10</span>;
-<span class="nz-type">int</span> y = <span class="nz-number">32</span>;
-write(<span class="nz-string">&quot;sum = {x + y}&quot;</span>);       <span class="nz-comment">// sum = 42</span>
-write(<span class="nz-string">&quot;x = {x}, y = {y}&quot;</span>);</code></pre>
+<span class="nz-type">string</span> d = <span class="nz-string">&quot;2026-12-24&quot;</span>;
+<span class="nz-type">string</span>[] p = d.split(<span class="nz-string">&quot;-&quot;</span>);
+write(<span class="nz-string">&quot;{p[2]}/{p[1]}/{p[0]}&quot;</span>);     <span class="nz-comment">// 24/12/2026</span>
+write(<span class="nz-string">&quot;NZ&quot;</span>.toChar());              <span class="nz-comment">// [N, Z]</span>
+
+<span class="nz-type">string</span> s = <span class="nz-string">&quot;  Salama NZ  &quot;</span>.trim();
+write(s.toUpperCase());            <span class="nz-comment">// SALAMA NZ</span>
+write(<span class="nz-string">&quot;a-a-a&quot;</span>.replace(<span class="nz-string">&quot;a&quot;</span>, <span class="nz-string">&quot;b&quot;</span>));  <span class="nz-comment">// b-a-a</span>
+write(<span class="nz-string">&quot;a-a-a&quot;</span>.replaceAll(<span class="nz-string">&quot;a&quot;</span>, <span class="nz-string">&quot;b&quot;</span>)); <span class="nz-comment">// b-b-b</span>
+write(<span class="nz-string">&quot;7&quot;</span>.padLeft(<span class="nz-number">3</span>, <span class="nz-string">&quot;0&quot;</span>));        <span class="nz-comment">// 007</span>
+write(<span class="nz-string">&quot;=&quot;</span>.repeat(<span class="nz-number">10</span>));             <span class="nz-comment">// ==========</span>
+write(<span class="nz-string">&quot;radar&quot;</span>.reverse());          <span class="nz-comment">// radar</span>
+
+<span class="nz-comment">// Concatenation, comparison &amp; char codes</span>
+write(<span class="nz-string">&quot;5&quot;</span> + <span class="nz-number">3</span>);                    <span class="nz-comment">// 53</span>
+write(<span class="nz-string">&quot;abc&quot;</span> &lt; <span class="nz-string">&quot;abd&quot;</span>);              <span class="nz-comment">// true</span>
+write(nzCharCode(<span class="nz-string">&quot;A&quot;</span>, <span class="nz-number">0</span>));         <span class="nz-comment">// 65</span>
+write(nzFromCharCode(<span class="nz-number">65</span>));         <span class="nz-comment">// A</span>
+
+<span class="nz-comment">// Conversion with error handling</span>
+<span class="nz-keyword">try</span> {
+    write(<span class="nz-string">&quot;12a&quot;</span>.parseInt());
+} <span class="nz-keyword">catch</span> (NumberFormatException e) {
+    write(e.getMessage());         <span class="nz-comment">// NumberFormatException: invalid character in integer</span>
+}</code></pre>
         </div>
       </section>
 
       <section id="sec-6" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">06</span>
+          <span class="section-num">07</span>
           <h2>Conditionals &amp; Loops</h2>
         </div>
 
@@ -354,7 +578,7 @@ write(<span class="nz-string">&quot;x = {x}, y = {y}&quot;</span>);</code></pre>
 
       <section id="sec-7" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">07</span>
+          <span class="section-num">08</span>
           <h2>Functions &amp; Generics</h2>
         </div>
 
@@ -390,12 +614,12 @@ write(identity(<span class="nz-number">42</span>));</code></pre>
 
       <section id="sec-8" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">08</span>
+          <span class="section-num">09</span>
           <h2>Arrays &amp; Maps</h2>
         </div>
 
         <p>Arrays are dynamic. Methods: <code>add</code>, <code>remove</code>, <code>removeAt</code>, property <code>length</code>.
-        <strong>No <code>push</code> / <code>pop</code></strong>.</p>
+        <strong>No <code>push</code> / <code>pop</code></strong>. To print an array, use interpolation: <code>"{numbers}"</code>.</p>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -444,7 +668,7 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
 
       <section id="sec-9" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">09</span>
+          <span class="section-num">10</span>
           <h2>OOP: class &amp; interface</h2>
         </div>
 
@@ -529,7 +753,7 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
 
       <section id="sec-structs" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">10</span>
+          <span class="section-num">11</span>
           <h2>Structs</h2>
         </div>
 
@@ -559,7 +783,7 @@ write(<span class="nz-string">&quot;Vec2 = ({v.x}, {v.y})&quot;</span>);</code><
 
       <section id="sec-enums" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">11</span>
+          <span class="section-num">12</span>
           <h2>Enums</h2>
         </div>
 
@@ -593,7 +817,7 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
 
       <section id="sec-10" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">12</span>
+          <span class="section-num">13</span>
           <h2>Exceptions</h2>
         </div>
 
@@ -614,15 +838,15 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
 
 <span class="nz-keyword">try</span> {
     <span class="nz-keyword">if</span> (x &lt; <span class="nz-number">0</span>) {
-        <span class="nz-keyword">throw</span> <span class="nz-string">"Negative value forbidden"</span>;
+        <span class="nz-keyword">throw</span> <span class="nz-string">&quot;Negative value forbidden&quot;</span>;
     }
     write(<span class="nz-string">"{10 / zero}"</span>);
 } <span class="nz-keyword">catch</span> (DivisionByZeroException e) {
     write(<span class="nz-string">"{e.getName()}: {e.getMessage()}"</span>);
 } <span class="nz-keyword">catch</span> (<span class="nz-type">string</span> msg) {
-    write(<span class="nz-string">"Error: "</span> + msg);
+    write(<span class="nz-string">&quot;Error: &quot;</span> + msg);
 } <span class="nz-keyword">finally</span> {
-    write(<span class="nz-string">"Always runs"</span>);
+    write(<span class="nz-string">&quot;Always runs&quot;</span>);
 }</code></pre>
         </div>
         <p>Common kinds: <code>DivisionByZeroException</code>, <code>ArrayOutOfBoundsException</code>, <code>NullPointerException</code>, <code>NumberFormatException</code>, <code>FileException</code>.</p>
@@ -631,7 +855,7 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
 
       <section id="sec-11" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">13</span>
+          <span class="section-num">14</span>
           <h2>Imports &amp; Modules</h2>
         </div>
         <div class="code-card" data-lang="nz" data-title="main.nz">
@@ -655,7 +879,7 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
 
       <section id="sec-12" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">14</span>
+          <span class="section-num">15</span>
           <h2>Concurrency</h2>
         </div>
 
@@ -694,17 +918,17 @@ t1.start();
 t2.start();
 t1.wait();
 t2.wait();
-write(<span class="nz-string">"total = {total}"</span>);            <span class="nz-comment">// 2000</span>
+write(<span class="nz-string">&quot;total = {total}&quot;</span>);            <span class="nz-comment">// 2000</span>
 
 <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(square, <span class="nz-number">5</span>);
-write(<span class="nz-string">"square = {f.get()}"</span>);         <span class="nz-comment">// 25</span></code></pre>
+write(<span class="nz-string">&quot;square = {f.get()}&quot;</span>);         <span class="nz-comment">// 25</span></code></pre>
         </div>
       </section>
 
       <section id="sec-13" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">15</span>
-          <h2>Standard Library Overview</h2>
+          <span class="section-num">16</span>
+          <h2>Standard Library &amp; Math</h2>
         </div>
         <p>For full documentation and examples for every standard library package, see the dedicated <a href="stdlib.html" style="color:var(--accent);font-weight:600;">Standard Library Reference</a>.</p>
 
@@ -712,7 +936,7 @@ write(<span class="nz-string">"square = {f.get()}"</span>);         <span class=
           <thead><tr><th>Package</th><th>Main contents</th></tr></thead>
           <tbody>
             <tr><td class="mono-accent">nz.collections</td><td><code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code></td></tr>
-            <tr><td class="mono-accent">nz.math</td><td>Math helpers</td></tr>
+            <tr><td class="mono-accent">nz.math</td><td>Math helpers &amp; constants (<code>Math.xxx(...)</code>)</td></tr>
             <tr><td class="mono-accent">nz.io</td><td>Files</td></tr>
             <tr><td class="mono-accent">nz.system</td><td><code>System.args()</code>, <code>exit</code></td></tr>
             <tr><td class="mono-accent">nz.exception</td><td><code>Err.ensure</code>, <code>Err.fail</code>, <code>Err.failKind</code></td></tr>
@@ -722,17 +946,97 @@ write(<span class="nz-string">"square = {f.get()}"</span>);         <span class=
           </tbody>
         </table>
 
+        <h3>Math library (<code>import nz.math;</code>)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Methods</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>pi, e, tau, ln2, ln10</code></td><td>Constants (call with parentheses, e.g. <code>Math.pi()</code>)</td></tr>
+            <tr><td><code>abs, min, max, clamp, sign</code></td><td>Integer tools</td></tr>
+            <tr><td><code>absD, minD, maxD, clampD, signD</code></td><td>Double (real) versions</td></tr>
+            <tr><td><code>square, cube, pow, isqrt, fact, fib, gcd, lcm, isPrime</code></td><td>Integer arithmetic</td></tr>
+            <tr><td><code>sumTo, sumRange, productTo, avg, avg3, distSq</code></td><td>Sums, products, averages, squared distance</td></tr>
+            <tr><td><code>sqrt, cbrt, exp, ln, log10, log, powi, powD, squareD, factD</code></td><td>Powers and logarithms</td></tr>
+            <tr><td><code>sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, toRad, toDeg, wrapPi</code></td><td>Trigonometry (radians)</td></tr>
+            <tr><td><code>trunc, floor, ceil, round, frac</code></td><td>Rounding (returns <code>double</code>)</td></tr>
+            <tr><td><code>hypot, dist, lerp, smoothstep, map</code></td><td>Geometry and interpolation</td></tr>
+            <tr><td><code>seed, random, randomInt, randomRange</code></td><td>Random numbers</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="math_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>math_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
+
+write(<span class="nz-type">Math</span>.abs(-<span class="nz-number">42</span>));               <span class="nz-comment">// 42</span>
+write(<span class="nz-type">Math</span>.clamp(<span class="nz-number">15</span>, <span class="nz-number">0</span>, <span class="nz-number">10</span>));       <span class="nz-comment">// 10</span>
+write(<span class="nz-type">Math</span>.pow(<span class="nz-number">2</span>, <span class="nz-number">10</span>));             <span class="nz-comment">// 1024</span>
+write(<span class="nz-type">Math</span>.gcd(<span class="nz-number">48</span>, <span class="nz-number">18</span>));            <span class="nz-comment">// 6</span>
+write(<span class="nz-type">Math</span>.isPrime(<span class="nz-number">17</span>));            <span class="nz-comment">// true</span>
+write(<span class="nz-type">Math</span>.sqrt(<span class="nz-number">2.0</span>));              <span class="nz-comment">// 1.41421356237309</span>
+write(<span class="nz-type">Math</span>.floor(<span class="nz-number">3.7</span>));             <span class="nz-comment">// 3</span>
+write(<span class="nz-type">Math</span>.round(<span class="nz-number">3.5</span>));             <span class="nz-comment">// 4</span>
+write(<span class="nz-type">Math</span>.avg(<span class="nz-number">3</span>, <span class="nz-number">4</span>));              <span class="nz-comment">// 3.5</span>
+write(<span class="nz-type">Math</span>.toDeg(<span class="nz-type">Math</span>.pi()));       <span class="nz-comment">// 180</span></code></pre>
+        </div>
       </section>
 
       <section id="sec-14" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">16</span>
-          <h2>Compiler CLI</h2>
+          <span class="section-num">17</span>
+          <h2>Compiler CLI (nzc)</h2>
         </div>
 
-        <div class="callout-box"><div class="callout-title">Entry file</div>
-          <code>nzc</code> always starts from <code>main.nz</code>. There is no separate <code>main()</code> symbol.
+        <div class="callout-box"><div class="callout-title">Command required</div>
+          <code>nzc</code> (called <code>nzc.exe</code> on Windows) runs in your terminal (<code>cmd</code> / Linux / macOS shell), not inside <code>.nz</code> code. A command is mandatory: <code>nzc main.nz</code> alone is rejected.
         </div>
+
+        <h3>Commands</h3>
+        <table class="doc-table">
+          <thead><tr><th>Command</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>nzc --version</code> (or <code>-v</code>)</td><td>Displays the compiler version.</td></tr>
+            <tr><td><code>nzc --help</code> (or <code>-h</code>)</td><td>Displays help.</td></tr>
+            <tr><td><code>nzc create hello</code></td><td>Creates a project: <code>build.json</code>, <code>nzc.json</code>, <code>readme.md</code>, <code>src/main.nz</code>.</td></tr>
+            <tr><td><code>nzc run hello</code></td><td>Compiles the project and executes it.</td></tr>
+            <tr><td><code>nzc build hello</code></td><td>Compiles without running (output in <code>hello/build/</code>).</td></tr>
+            <tr><td><code>nzc clear hello</code></td><td>Clears the <code>hello/build/</code> directory.</td></tr>
+            <tr><td><code>nzc run main.nz</code></td><td>Compiles and runs a single file.</td></tr>
+            <tr><td><code>nzc build main.nz -o app</code></td><td>Compiles a single file and names the executable.</td></tr>
+            <tr><td><code>nzc --check main.nz</code></td><td>Checks syntax and types without compiling.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Options</h3>
+        <table class="doc-table">
+          <thead><tr><th>Option</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>-o &lt;file&gt;</code></td><td>Output file name.</td></tr>
+            <tr><td><code>--emit-ir</code></td><td>Keeps the LLVM IR file (<code>.ll</code>).</td></tr>
+            <tr><td><code>--emit-obj</code></td><td>Keeps the object file (<code>.o</code>).</td></tr>
+            <tr><td><code>--target &lt;triplet&gt;</code></td><td>Cross-compilation, e.g. <code>x86_64-w64-windows-gnu</code>.</td></tr>
+            <tr><td><code>--run</code></td><td>Legacy form; prefer <code>nzc run</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Environment variables</h3>
+        <table class="doc-table">
+          <thead><tr><th>Variable</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">NZ_TOOLCHAIN</td><td>Toolchain directory.</td></tr>
+            <tr><td class="mono-accent">NZ_CLANG</td><td>Path to the <code>clang</code> compiler.</td></tr>
+            <tr><td class="mono-accent">NZ_RUNTIME</td><td>Path to <code>nz_runtime.c</code>.</td></tr>
+            <tr><td class="mono-accent">NZ_TARGET</td><td>Default target triplet.</td></tr>
+          </tbody>
+        </table>
+
         <div class="code-card" data-lang="nz" data-title="shell">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -744,20 +1048,32 @@ write(<span class="nz-string">"square = {f.get()}"</span>);         <span class=
               <span>shell</span>
             </div>
           </div>
-          <pre class="code-pre"><code># Version
-nzc --version
-
-# Run directly (entry = main.nz)
-nzc run main.nz
-
-# Build a standalone native binary
-nzc build main.nz -o my_prog</code></pre>
+          <pre class="code-pre"><code>nzc create hello
+nzc --check hello/src/main.nz
+nzc run hello
+nzc build hello
+nzc clear hello</code></pre>
         </div>
+
+        <h3>Useful Windows <code>cmd</code> commands around <code>nzc</code></h3>
+        <table class="doc-table">
+          <thead><tr><th>Command</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>cd hello</code></td><td>Enter directory.</td></tr>
+            <tr><td><code>cd ..</code></td><td>Go up one directory.</td></tr>
+            <tr><td><code>dir</code></td><td>List files.</td></tr>
+            <tr><td><code>mkdir tests</code></td><td>Create a directory.</td></tr>
+            <tr><td><code>cls</code></td><td>Clear the screen.</td></tr>
+            <tr><td><code>notepad src\main.nz</code></td><td>Edit the file.</td></tr>
+            <tr><td><code>build\hello.exe</code></td><td>Run the compiled program.</td></tr>
+            <tr><td><code>where nzc</code></td><td>Verify that <code>nzc</code> is in your <code>PATH</code>.</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section id="sec-15" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">17</span>
+          <span class="section-num">18</span>
           <h2>Complete Example</h2>
         </div>
         <div class="code-card" data-lang="nz" data-title="main.nz">
@@ -804,18 +1120,23 @@ write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);
 
       <section id="sec-16" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">18</span>
+          <span class="section-num">19</span>
           <h2>Notes &amp; Limitations</h2>
         </div>
 
         <ul>
           <li>No <code>main()</code> — entry is always <code>main.nz</code> top-level statements.</li>
+          <li>No <code>print</code>, <code>println</code>, <code>printf</code>, <code>input</code>, or <code>scan</code> — use <code>write()</code> and <code>readLine()</code>.</li>
+          <li>No standalone <code>toString</code>, <code>parseInt</code>, or <code>parseDouble</code> functions, and no <code>Int.xxx</code> / <code>Double.xxx</code> — use instance methods.</li>
+          <li>No implicit conversion between <code>bool</code> and numbers (write <code>x != 0</code> instead of <code>if (x)</code>).</li>
           <li>No <code>T?</code> nullable type. Primitives are never null.</li>
+          <li>Strings are immutable; length is measured in bytes (UTF-8).</li>
           <li>Arrays use <code>add</code> / <code>remove</code> / <code>removeAt</code> / <code>length</code> (not <code>push</code> / <code>pop</code>).</li>
           <li>String interpolation: <code>"text {expr}"</code>.</li>
           <li>There is no <code>new</code> keyword: call the constructor directly, e.g. <code>Circle(5.0)</code>.</li>
+          <li>A CLI command is mandatory for <code>nzc</code> (<code>nzc main.nz</code> alone is rejected).</li>
         </ul>
-        <p class="doc-footer-note">Corrected against the ANTLR grammar, README and examples (December 2026).</p>
+        <p class="doc-footer-note">Corrected against the ANTLR grammar, README, and NZ_Guide_String_Int_Double_Bool_FR (nzc 0.1.4.937, December 2026).</p>
 
       </section>
 
