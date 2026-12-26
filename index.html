@@ -243,7 +243,7 @@
     <span><strong>Editor:</strong> VS Code</span>
   </div> 
   <a href="https://drive.google.com/uc?export=download&id=1NnE7koqoEKovrRK95zaqv7DtRKPnkLJq" class="btn btn-secondary btn-block download-trigger" data-file="nz_vscode-0.1.x.zip">
-    Download VS Code Extension (.vsix)
+    Download VS Code Extension
   </a>
 </div>
 
@@ -260,19 +260,22 @@
                 <span class="file-tag">.zip</span>
               </div>
               <div class="terminal-box">
-                <div class="cmd-line"><span class="comment"># 1. Extract the downloaded archive</span></div>
+                <div class="cmd-line"><span class="comment"># 1. macOS</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">xcode-select --install</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 2. Extract the downloaded archive</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">unzip nz-macos-universal.zip</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 2. Navigate into the directory</span></div>
+                <div class="cmd-line"><span class="comment"># 3. Navigate into the directory</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">cd nz-macos-universal</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 3. Grant execute permissions</span></div>
+                <div class="cmd-line"><span class="comment"># 4. Grant execute permissions</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">chmod +x install.sh</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 4. Run the installation script</span></div>
+                <div class="cmd-line"><span class="comment"># 5. Run the installation script</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">./install.sh</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 5. Verify the installation</span></div>
+                <div class="cmd-line"><span class="comment"># 6. Verify the installation</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">~/.local/nz/bin/nzc --version</span></div>
               </div>
             </div>
@@ -284,19 +287,22 @@
                 <span class="file-tag">.zip</span>
               </div>
               <div class="terminal-box">
-                <div class="cmd-line"><span class="comment"># 1. Extract the downloaded archive</span></div>
+                <div class="cmd-line"><span class="comment"># 1. Ubuntu / Debian</span></div>
+                <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">sudo apt install clang-18 libc6-dev</span></div>
+                <br />
+                <div class="cmd-line"><span class="comment"># 2. Extract the downloaded archive</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">unzip nz-linux-x64.zip</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 2. Navigate into the directory</span></div>
+                <div class="cmd-line"><span class="comment"># 3. Navigate into the directory</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">cd nz-linux-x64</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 3. Grant execute permissions</span></div>
+                <div class="cmd-line"><span class="comment"># 4. Grant execute permissions</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">chmod +x install.sh</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 4. Run the installation script</span></div>
+                <div class="cmd-line"><span class="comment"># 5. Run the installation script</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">./install.sh</span></div>
                 <br />
-                <div class="cmd-line"><span class="comment"># 5. Verify the installation</span></div>
+                <div class="cmd-line"><span class="comment"># 6. Verify the installation</span></div>
                 <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">~/.local/nz/bin/nzc --version</span></div>
               </div>
             </div>
