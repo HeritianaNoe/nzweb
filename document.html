@@ -123,7 +123,7 @@
 }
 
 hit();
-write(<span class="nz-string">&quot;count = {count}, args = {args.length}&quot;</span>);
+write(<span class="nz-string">&quot;count = {count}, args = {args.length()}&quot;</span>);
 <span class="nz-keyword">if</span> (count == <span class="nz-number">0</span>) {
     exit(EXIT_FAILURE);   <span class="nz-comment">// natural end exits with 0</span>
 }</code></pre>
@@ -387,13 +387,13 @@ a += <span class="nz-number">5</span>;                       <span class="nz-com
           <h2>Strings &amp; Methods</h2>
         </div>
 
-        <p>Strings accept double or single quotes and are <strong>immutable</strong>: methods return a new string. Positions start at <code>0</code> and length is counted in <strong>bytes</strong> (an accented UTF-8 letter counts as 2 bytes). Interpolation uses <code>{expression}</code>. Indexing <code>s[i]</code> returns the read-only character (one byte) at position <code>i</code>; an out-of-bounds index throws <code>ArrayOutOfBoundsException</code>.</p>
+        <p>Strings accept double or single quotes and are <strong>immutable</strong>: methods return a new string. Positions start at <code>0</code> and length is counted in <strong>code points</strong>. Interpolation uses <code>{expression}</code>. Indexing <code>s[i]</code> returns the read-only character at position <code>i</code>; an out-of-bounds index throws <code>ArrayOutOfBoundsException</code>.</p>
 
         <h3>Length &amp; search</h3>
         <table class="doc-table">
           <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>s.length</code> / <code>s.length()</code></td><td class="mono-accent">int</td><td>Number of bytes.</td></tr>
+            <tr><td><code>s.length()</code></td><td class="mono-accent">int</td><td>Number of code points (never <code>s.length</code>).</td></tr>
             <tr><td><code>s.isEmpty()</code></td><td class="mono-accent">bool</td><td>True if the string is empty.</td></tr>
             <tr><td><code>s.contains(x)</code></td><td class="mono-accent">bool</td><td>True if <code>x</code> is present.</td></tr>
             <tr><td><code>s.startsWith(p)</code></td><td class="mono-accent">bool</td><td>True if the string starts with <code>p</code>.</td></tr>
@@ -454,7 +454,7 @@ a += <span class="nz-number">5</span>;                       <span class="nz-com
             </div>
           </div>
           <pre class="code-pre"><code><span class="nz-type">string</span> f = <span class="nz-string">&quot;rapport.final.pdf&quot;</span>;
-write(f.length);                   <span class="nz-comment">// 17</span>
+write(f.length());                   <span class="nz-comment">// 17</span>
 write(f.indexOf(<span class="nz-string">&quot;.&quot;</span>));             <span class="nz-comment">// 7</span>
 write(f.lastIndexOf(<span class="nz-string">&quot;.&quot;</span>));         <span class="nz-comment">// 13</span>
 
@@ -618,9 +618,23 @@ write(identity(<span class="nz-number">42</span>));</code></pre>
           <h2>Arrays &amp; Maps</h2>
         </div>
 
-        <p>Arrays are dynamic. Methods: <code>add</code>, <code>remove</code>, <code>removeAt</code>, property <code>length</code>.
-        <strong>No <code>push</code> / <code>pop</code></strong>. To print an array, use interpolation: <code>"{numbers}"</code>.</p>
-        <div class="code-card" data-lang="nz" data-title="main.nz">
+        <p>Arrays are dynamic, statically typed and indexed from <code>0</code>. Their size is read only with the <code>length()</code> <strong>method</strong>: there is no <code>.length</code>, <code>.rows</code> or <code>.cols</code> property, and no <code>push</code> / <code>pop</code>. Print an array with <code>write(t)</code> or <code>"{t}"</code>.</p>
+
+        <h3>1D arrays: <code>T[]</code></h3>
+<table class="doc-table">
+<thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>T[] t = [];</code> / <code>[a, b, c]</code></td><td>T[]</td><td>Empty or initialised array.</td></tr>
+<tr><td><code>t.length()</code></td><td>int</td><td>Number of elements.</td></tr>
+<tr><td><code>t.isEmpty()</code></td><td>bool</td><td>True if empty.</td></tr>
+<tr><td><code>t[i]</code></td><td>T</td><td>Read or write element <code>i</code>.</td></tr>
+<tr><td><code>t.add(v)</code> / <code>t.append(v)</code></td><td>void</td><td>Appends at the end.</td></tr>
+<tr><td><code>t.remove(v)</code></td><td>void</td><td>Removes the first occurrence of value <code>v</code>.</td></tr>
+<tr><td><code>t.removeAt(i)</code></td><td>void</td><td>Removes the element at index <code>i</code>.</td></tr>
+<tr><td><code>for (T x : t)</code></td><td>—</td><td>For-each loop.</td></tr>
+</tbody>
+</table>
+<div class="code-card" data-lang="nz" data-title="array1d.nz">
           <div class="code-card-header">
             <div class="code-card-title">
               <span class="code-dots">
@@ -628,25 +642,137 @@ write(identity(<span class="nz-number">42</span>));</code></pre>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </span>
-              <span>main.nz</span>
+              <span>array1d.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-type">int</span>[] numbers = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>, <span class="nz-number">5</span>];
-<span class="nz-type">string</span>[] names = [<span class="nz-string">&quot;Alice&quot;</span>, <span class="nz-string">&quot;Bob&quot;</span>];
-<span class="nz-type">int</span>[] empty = [];
+          <pre class="code-pre"><code><span class="nz-type">int</span>[] nums = [];
+nums.add(<span class="nz-number">10</span>);
+nums.add(<span class="nz-number">20</span>);
+nums.append(<span class="nz-number">30</span>);          <span class="nz-comment">// append = add</span>
+write(nums);              <span class="nz-comment">// [10, 20, 30]</span>
+write(nums.length());     <span class="nz-comment">// 3</span>
+nums[<span class="nz-number">1</span>] = <span class="nz-number">99</span>;
+nums.remove(<span class="nz-number">99</span>);          <span class="nz-comment">// first occurrence of the value</span>
+nums.removeAt(<span class="nz-number">0</span>);         <span class="nz-comment">// by index</span>
+write(nums);              <span class="nz-comment">// [30]</span>
 
-<span class="nz-type">int</span> first = numbers[<span class="nz-number">0</span>];
-numbers[<span class="nz-number">1</span>] = <span class="nz-number">20</span>;
-<span class="nz-type">int</span> n = numbers.length;
+<span class="nz-type">int</span> last = nums[nums.length() - <span class="nz-number">1</span>];   <span class="nz-comment">// &quot;pop&quot;</span>
+nums.removeAt(nums.length() - <span class="nz-number">1</span>);
+write(nums.isEmpty());    <span class="nz-comment">// true</span>
 
-numbers.add(<span class="nz-number">6</span>);
-numbers.remove(<span class="nz-number">20</span>);       <span class="nz-comment">// remove first occurrence of value</span>
-numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment">// remove by index</span>
-
-<span class="nz-keyword">for</span> (<span class="nz-type">int</span> v : numbers) {
-    write(v);
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> v : [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>]) {
+    write(<span class="nz-string">&quot;value: {v}&quot;</span>);
 }</code></pre>
         </div>
+
+        <h3>Element-wise operations</h3>
+        <p><code>+ - * / %</code> work between an <code>int[]</code> or <code>double[]</code> and a scalar. Other arrays are rejected at compile time.</p>
+<div class="code-card" data-lang="nz" data-title="ops.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>ops.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span>[] a = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>];
+write(a * <span class="nz-number">2</span>);              <span class="nz-comment">// [2, 4, 6]</span>
+write(a + <span class="nz-number">2</span>);              <span class="nz-comment">// [3, 4, 5]</span>
+write(a - <span class="nz-number">1</span>);              <span class="nz-comment">// [0, 1, 2]</span>
+write([<span class="nz-number">10</span>, <span class="nz-number">20</span>, <span class="nz-number">30</span>] / <span class="nz-number">10</span>);  <span class="nz-comment">// [1, 2, 3]</span></code></pre>
+        </div>
+
+        <h3>2D arrays: <code>T[][]</code></h3>
+        <p>An array of arrays: <code>m[row][col]</code>. <code>m.length()</code> is the number of rows, <code>m[i].length()</code> the size of row <code>i</code>.</p>
+<div class="code-card" data-lang="nz" data-title="matrix.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>matrix.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span>[][] m = [
+    [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>],
+    [<span class="nz-number">4</span>, <span class="nz-number">5</span>, <span class="nz-number">6</span>]
+];
+write(m[<span class="nz-number">0</span>][<span class="nz-number">1</span>]);            <span class="nz-comment">// 2</span>
+m[<span class="nz-number">1</span>][<span class="nz-number">2</span>] = <span class="nz-number">60</span>;
+m.append([<span class="nz-number">7</span>, <span class="nz-number">8</span>, <span class="nz-number">9</span>]);       <span class="nz-comment">// new row</span>
+m[<span class="nz-number">0</span>].add(<span class="nz-number">99</span>);              <span class="nz-comment">// rows may differ in size</span>
+write(m.length());         <span class="nz-comment">// 3</span>
+write(m[<span class="nz-number">0</span>].length());      <span class="nz-comment">// 4</span>
+
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; m.length(); i++) {
+    <span class="nz-type">string</span> row = <span class="nz-string">&quot;&quot;</span>;
+    <span class="nz-keyword">for</span> (<span class="nz-type">int</span> j = <span class="nz-number">0</span>; j &lt; m[i].length(); j++) {
+        row = row + <span class="nz-string">&quot;{m[i][j]} &quot;</span>;
+    }
+    write(row);
+}</code></pre>
+        </div>
+
+        <h3>3D arrays: <code>T[][][]</code></h3>
+        <p>Depth × rows × columns: <code>t[x][y][z]</code>, each level with its own <code>length()</code>. Stay within 1D–3D; higher dimensions are not intended for normal use.</p>
+<div class="code-card" data-lang="nz" data-title="cube.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>cube.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span>[][][] cube = [];
+<span class="nz-type">int</span> value = <span class="nz-number">1</span>;
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; <span class="nz-number">2</span>; i++) {          <span class="nz-comment">// depth</span>
+    <span class="nz-type">int</span>[][] layer = [];
+    <span class="nz-keyword">for</span> (<span class="nz-type">int</span> j = <span class="nz-number">0</span>; j &lt; <span class="nz-number">2</span>; j++) {      <span class="nz-comment">// rows</span>
+        <span class="nz-type">int</span>[] line = [];
+        <span class="nz-keyword">for</span> (<span class="nz-type">int</span> k = <span class="nz-number">0</span>; k &lt; <span class="nz-number">3</span>; k++) {  <span class="nz-comment">// columns</span>
+            line.add(value);
+            value++;
+        }
+        layer.append(line);
+    }
+    cube.append(layer);
+}
+write(cube.length());        <span class="nz-comment">// 2</span>
+write(cube[<span class="nz-number">0</span>].length());     <span class="nz-comment">// 2</span>
+write(cube[<span class="nz-number">0</span>][<span class="nz-number">0</span>].length());  <span class="nz-comment">// 3</span>
+write(cube[<span class="nz-number">1</span>][<span class="nz-number">0</span>][<span class="nz-number">2</span>]);        <span class="nz-comment">// 9</span>
+
+<span class="nz-type">string</span>[][][] names = [[[<span class="nz-string">&quot;Jean&quot;</span>, <span class="nz-string">&quot;Marie&quot;</span>]], [[<span class="nz-string">&quot;Luc&quot;</span>, <span class="nz-string">&quot;Anna&quot;</span>]]];
+names[<span class="nz-number">0</span>][<span class="nz-number">0</span>][<span class="nz-number">0</span>] = <span class="nz-string">&quot;Joseph&quot;</span>;
+<span class="nz-keyword">for</span> (<span class="nz-type">var</span> x = <span class="nz-number">0</span>; x &lt; names.length(); x++) {
+    <span class="nz-keyword">for</span> (<span class="nz-type">var</span> y = <span class="nz-number">0</span>; y &lt; names[x].length(); y++) {
+        <span class="nz-keyword">for</span> (<span class="nz-type">var</span> z = <span class="nz-number">0</span>; z &lt; names[x][y].length(); z++) {
+            write(<span class="nz-string">&quot;Name: {names[x][y][z]}&quot;</span>);
+        }
+    }
+}</code></pre>
+        </div>
+
+        <h3>Common mistakes</h3>
+<table class="doc-table">
+<thead><tr><th>Wrong</th><th>Write instead</th></tr></thead>
+<tbody>
+<tr><td><code>a.length</code></td><td><code>a.length()</code></td></tr>
+<tr><td><code>m.rows</code> / <code>m.cols</code></td><td><code>m.length()</code> and <code>m[i].length()</code></td></tr>
+<tr><td><code>a.push(x)</code></td><td><code>a.add(x)</code> or <code>a.append(x)</code></td></tr>
+<tr><td><code>a.pop()</code></td><td><code>x = a[a.length() - 1]; a.removeAt(a.length() - 1);</code></td></tr>
+<tr><td><code>string[] s; s * 2</code></td><td>Only <code>int[]</code> / <code>double[]</code> support it.</td></tr>
+</tbody>
+</table>
+
         <h3>Map literals</h3>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
@@ -663,6 +789,59 @@ numbers.removeAt(<span class="nz-number">0</span>);      <span class="nz-comment
 { <span class="nz-string">&quot;a&quot;</span> : <span class="nz-number">1</span>, <span class="nz-string">&quot;b&quot;</span> : <span class="nz-number">2</span>, <span class="nz-string">&quot;c&quot;</span> : <span class="nz-number">3</span> }</code></pre>
         </div>
         <p>Collections: <code>List&lt;T&gt;</code>, <code>Map&lt;K,V&gt;</code>, <code>Set&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code> in <code>nz.collections</code>.</p>
+
+        <h3>Map&lt;K, V&gt; (<code>import nz.collections;</code>)</h3>
+        <div class="code-card" data-lang="nz" data-title="map_example.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>map_example.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; ages = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+ages.put(<span class="nz-string">&quot;Aina&quot;</span>, <span class="nz-number">18</span>);
+ages.put(<span class="nz-string">&quot;Heritiana&quot;</span>, <span class="nz-number">25</span>);
+ages.put(<span class="nz-string">&quot;Noé&quot;</span>, <span class="nz-number">22</span>);
+write(ages.toString());
+
+<span class="nz-comment">// Update &amp; check</span>
+ages.put(<span class="nz-string">&quot;Aina&quot;</span>, <span class="nz-number">19</span>);
+<span class="nz-keyword">if</span> (ages.containsKey(<span class="nz-string">&quot;Heritiana&quot;</span>)) {
+    write(<span class="nz-string">&quot;Heritiana = {ages.get(\&quot;Heritiana\&quot;)}&quot;</span>);
+    ages.remove(<span class="nz-string">&quot;Heritiana&quot;</span>);
+}
+write(<span class="nz-string">&quot;Size: {ages.size()}&quot;</span>);
+write(ages.toString());</code></pre>
+        </div>
+
+        <div class="code-card" data-lang="nz" data-title="map_frequency.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>map_frequency.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">string</span>[] teny = [<span class="nz-string">&quot;aina&quot;</span>, <span class="nz-string">&quot;noe&quot;</span>, <span class="nz-string">&quot;aina&quot;</span>, <span class="nz-string">&quot;heritiana&quot;</span>, <span class="nz-string">&quot;aina&quot;</span>];
+<span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt; isa = <span class="nz-type">Map</span>&lt;<span class="nz-type">string</span>, <span class="nz-type">int</span>&gt;();
+
+<span class="nz-keyword">for</span> (<span class="nz-type">string</span> t : teny) {
+    <span class="nz-type">int</span> efa = isa.containsKey(t) ? isa.get(t) : <span class="nz-number">0</span>;
+    isa.put(t, efa + <span class="nz-number">1</span>);
+}
+write(isa.toString());</code></pre>
+        </div>
 
       </section>
 
@@ -1111,10 +1290,10 @@ team.add(<span class="nz-string">&quot;Heritiana&quot;</span>);
 c.increment();
 c.increment();
 
-write(<span class="nz-string">&quot;scores length = {scores.length}&quot;</span>);
+write(<span class="nz-string">&quot;scores length = {scores.length()}&quot;</span>);
 write(<span class="nz-string">&quot;team size = {team.size()}&quot;</span>);
 write(<span class="nz-string">&quot;counter = {c.getValue()}&quot;</span>);
-write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);</code></pre>
+write(<span class="nz-string">&quot;args = {System.args().length()}&quot;</span>);</code></pre>
         </div>
       </section>
 
@@ -1130,8 +1309,8 @@ write(<span class="nz-string">&quot;args = {System.args().length}&quot;</span>);
           <li>No standalone <code>toString</code>, <code>parseInt</code>, or <code>parseDouble</code> functions, and no <code>Int.xxx</code> / <code>Double.xxx</code> — use instance methods.</li>
           <li>No implicit conversion between <code>bool</code> and numbers (write <code>x != 0</code> instead of <code>if (x)</code>).</li>
           <li>No <code>T?</code> nullable type. Primitives are never null.</li>
-          <li>Strings are immutable; length is measured in bytes (UTF-8).</li>
-          <li>Arrays use <code>add</code> / <code>remove</code> / <code>removeAt</code> / <code>length</code> (not <code>push</code> / <code>pop</code>).</li>
+          <li>Strings are immutable; <code>length()</code> counts code points.</li>
+          <li>Arrays use <code>add</code> / <code>append</code> / <code>remove</code> / <code>removeAt</code> / <code>length()</code> (not <code>push</code> / <code>pop</code>).</li>
           <li>String interpolation: <code>"text {expr}"</code>.</li>
           <li>There is no <code>new</code> keyword: call the constructor directly, e.g. <code>Circle(5.0)</code>.</li>
           <li>A CLI command is mandatory for <code>nzc</code> (<code>nzc main.nz</code> alone is rejected).</li>

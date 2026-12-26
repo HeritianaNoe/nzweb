@@ -160,7 +160,7 @@
 <span class="nz-comment">// Array literal &amp; methods</span>
 <span class="nz-type">int</span>[] nums = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>];
 nums.add(<span class="nz-number">5</span>);
-<span class="nz-type">int</span> len = nums.length;
+<span class="nz-type">int</span> len = nums.length();
 nums.removeAt(<span class="nz-number">0</span>);
 
 <span class="nz-comment">// String interpolation</span>
@@ -1133,7 +1133,7 @@ write(parsed.getDate().getYear());</code></pre>
 
 <span class="nz-type">string</span>[] argv = System.args();
 write(<span class="nz-string">"program = {argv[0]}"</span>);
-<span class="nz-keyword">if</span> (argv.length &lt; <span class="nz-number">2</span>) {
+<span class="nz-keyword">if</span> (argv.length() &lt; <span class="nz-number">2</span>) {
     write(<span class="nz-string">"Usage: ..."</span>);
     exit(EXIT_FAILURE);
 }
