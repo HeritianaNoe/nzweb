@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Windows — NZNative WebView &amp; Bridge</title>
+  <link rel="icon" type="image/png" href="nz.png" />
+  <link rel="stylesheet" href="help.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle table of contents">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand-link">
+          <img src="nz.png" alt="NZ Icon" class="brand-icon" />
+          <span class="brand-text-full">NZ Programming Language</span>
+          <span class="brand-text-short">NZ</span>
+        </a>
+      </div>
+      <nav class="header-right" style="display:flex;gap:18px;align-items:center;font-size:0.9rem;">
+        <a href="index.html#features" style="color:var(--text-secondary);">Features</a>
+        <a href="index.html#examples" style="color:var(--text-secondary);">Examples</a>
+        <a href="index.html#installation" style="color:var(--text-secondary);">Install</a>
+        <a href="document.html" style="color:var(--text-secondary);">Docs</a>
+        <a href="windows.html" style="color:var(--accent);font-weight:600;">Windows</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="page-container">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-mobile-header">
+        <span>Table of Contents</span>
+        <button id="close-sidebar-btn" type="button" class="close-sidebar-btn" aria-label="Close table of contents">✕</button>
+      </div>
+      <p class="sidebar-label">Windows / NZNative</p>
+      <nav id="toc-nav" class="toc-nav">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#abi" class="nav-link">1. C ABI (extern)</a>
+        <a href="#lifecycle" class="nav-link">2. App &amp; Window lifecycle</a>
+        <a href="#html" class="nav-link">3. HTML + data binding</a>
+        <a href="#bridge" class="nav-link">4. JS ↔ NZ bridge</a>
+        <a href="#example-simple" class="nav-link">5. Simple window</a>
+        <a href="#example-bridge" class="nav-link">6. Full bridge example</a>
+        <a href="#build" class="nav-link">7. Build &amp; deploy (Windows)</a>
+        <a href="#notes" class="nav-link">8. Notes &amp; limits</a>
+      </nav>
+      <div class="sidebar-footer-links">
+        <p class="sidebar-footer-title">Documentation</p>
+        <a href="document.html">Syntax &amp; Language Reference</a>
+        <a href="stdlib.html">Standard Library</a>
+        <a href="index.html#examples">Interactive Examples</a>
+        <a href="index.html#installation">Installation Guide</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="intro" class="hero-card">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Windows · NZNative · WebView2 · December 2026</span>
+        </div>
+        <h1 class="hero-title">NZ on <span class="accent-text">Windows</span></h1>
+        <p class="hero-subtitle">NZNative WebView · C ABI · data binding · JS ↔ NZ bridge</p>
+        <p class="hero-desc">
+          Native desktop windows on Windows use <strong>WebView2</strong> via the
+          <code>nz_native.dll</code> shared library. NZ code talks to it through
+          top-level <code>extern</code> declarations (integer handles, no mangling).
+        </p>
+      </section>
+
+      <section id="overview" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">00</span>
+          <h2>Overview</h2>
+        </div>
+        <p>
+          NZNative is a shared library (<code>nz_native.dll</code> on Windows,
+          <code>libnz_native.so</code> / <code>.dylib</code> elsewhere).
+          When <code>NZ_ENABLE_NZNATIVE=ON</code>, <code>nzc</code> links the loader
+          and copies the DLL next to the generated executable. At startup the loader
+          loads the sibling library so that <code>extern</code> symbols resolve.
+        </p>
+        <p>
+          On Windows the backend is <strong>WebView2</strong> (Edge).
+          If the SDK is missing at build time, <code>nz_webview_available()</code>
+          returns <code>0</code> and window creation does not succeed.
+        </p>
+        <p>
+          The high-level package <code>nz.ui</code> is a compatibility stub;
+          real apps use the C ABI directly (see examples under <code>examples/ui*</code>).
+        </p>
+      </section>
+
+      <section id="abi" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2>C ABI — <code>extern</code> declarations</h2>
+        </div>
+        <p>
+          Grammar: <code>extern &lt;return-type&gt; &lt;symbol&gt;(&lt;typed parameters&gt;);</code>
+          The name is emitted as an external LLVM symbol with no NZ mangling.
+          Handles and sizes are NZ <code>int</code> (64-bit), matching <code>int64_t</code> on the C side.
+        </p>
+
+        <h3>Availability &amp; app</h3>
+        <table class="doc-table">
+          <thead><tr><th>Declaration</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">extern int nz_webview_available();</td><td>1 if a WebView backend is present, else 0.</td></tr>
+            <tr><td class="mono-accent">extern int nz_app_create_handle();</td><td>Creates the app object. Returns handle ≠ 0 on success.</td></tr>
+            <tr><td class="mono-accent">extern void nz_app_destroy_handle(int app);</td><td>Destroys the app.</td></tr>
+            <tr><td class="mono-accent">extern int nz_app_run_handle(int app);</td><td>Runs the native message loop (blocks until quit).</td></tr>
+            <tr><td class="mono-accent">extern void nz_app_quit_handle(int app, int code);</td><td>Requests quit with exit code.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Window</h3>
+        <table class="doc-table">
+          <thead><tr><th>Declaration</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono-accent">extern int nz_window_create_handle(int app, string title, int width, int height, string html, string url);</td>
+              <td>Creates a window. Pass HTML and/or a URL (empty string when unused). Returns handle ≠ 0 on success.</td>
+            </tr>
+            <tr>
+              <td class="mono-accent">extern int nz_window_create_data_handle(int app, string title, int width, int height, string html, string json);</td>
+              <td>Same, but injects initial JSON for data binding (<code>data-nz</code> / <code>data-nz-rows</code>).</td>
+            </tr>
+            <tr><td class="mono-accent">extern void nz_window_show_handle(int window);</td><td>Shows the window.</td></tr>
+            <tr><td class="mono-accent">extern void nz_window_hide_handle(int window);</td><td>Hides the window.</td></tr>
+            <tr><td class="mono-accent">extern void nz_window_destroy_handle(int window);</td><td>Destroys the window.</td></tr>
+            <tr><td class="mono-accent">extern void nz_window_eval_handle(int window, string javascript);</td><td>Evaluates JS in the page.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Bridge (JS → NZ and NZ → JS)</h3>
+        <table class="doc-table">
+          <thead><tr><th>Declaration</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono-accent">extern string nz_window_wait_message_handle(int window);</td>
+              <td>Blocks until the page posts a message (or returns <code>""</code> when the window is closed).</td>
+            </tr>
+            <tr>
+              <td class="mono-accent">extern void nz_window_post_handle(int window, string json);</td>
+              <td>Sends JSON back to the page (updates bound data / UI).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="lifecycle" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2>App &amp; window lifecycle</h2>
+        </div>
+        <ol>
+          <li>Check <code>nz_webview_available()</code>.</li>
+          <li><code>nz_app_create_handle()</code> → app handle.</li>
+          <li>Create a window with HTML (and optional JSON state).</li>
+          <li><code>nz_window_show_handle</code>.</li>
+          <li>Either:
+            <ul>
+              <li><code>nz_app_run_handle(app)</code> — blocking message loop, or</li>
+              <li>poll with <code>nz_window_wait_message_handle</code> and handle commands (bridge style).</li>
+            </ul>
+          </li>
+          <li>Destroy window, then app.</li>
+        </ol>
+        <p>Always test handles against <code>0</code> before use.</p>
+      </section>
+
+      <section id="html" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2>HTML + data binding</h2>
+        </div>
+        <p>Special markers in the HTML string are expanded by the runtime:</p>
+        <table class="doc-table">
+          <thead><tr><th>Marker / attribute</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">&lt;!--nz:bootstrap-css--&gt;</td><td>Injects Bootstrap CSS.</td></tr>
+            <tr><td class="mono-accent">&lt;!--nz:bootstrap-js--&gt;</td><td>Injects Bootstrap JS.</td></tr>
+            <tr><td class="mono-accent">&lt;!--nz:data--&gt;</td><td>Placeholder for the initial JSON payload.</td></tr>
+            <tr><td class="mono-accent">data-nz="field"</td><td>Binds element text to a JSON field.</td></tr>
+            <tr><td class="mono-accent">data-nz-rows="array"</td><td>Repeats rows from a JSON array (table body, etc.).</td></tr>
+            <tr><td class="mono-accent">data-nz-form</td><td>Form container: inputs are collected on send.</td></tr>
+            <tr><td class="mono-accent">data-nz-send="cmd"</td><td>Button that posts <code>{"cmd":"…", …fields}</code> to NZ.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Build JSON with <code>import nz.json;</code> helpers such as
+          <code>JSON.stringifyString</code> / <code>JSON.stringifyInt</code>,
+          or parse incoming messages with <code>JsonDocument</code>.
+        </p>
+      </section>
+
+      <section id="bridge" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">04</span>
+          <h2>JS ↔ NZ bridge</h2>
+        </div>
+        <p>Flow for interactive apps:</p>
+        <ol>
+          <li>User clicks a control with <code>data-nz-send="ampio"</code>.</li>
+          <li>The page sends a JSON message (command + form fields).</li>
+          <li>NZ receives it via <code>nz_window_wait_message_handle</code>.</li>
+          <li>NZ updates state and calls <code>nz_window_post_handle(window, newJson)</code>.</li>
+          <li>The page refreshes bound fields / rows from the new JSON.</li>
+        </ol>
+        <p>The loop ends when the window is closed (<code>wait_message</code> returns <code>""</code>).</p>
+      </section>
+
+      <section id="example-simple" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">05</span>
+          <h2>Simple window (no bridge)</h2>
+        </div>
+        <div class="code-card" data-lang="nz" data-title="ui_simple.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>ui_simple.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-comment">// NZNative C ABI imported directly by NZ.</span>
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_webview_available();
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_app_create_handle();
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_app_destroy_handle(<span class="nz-type">int</span> app);
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_app_run_handle(<span class="nz-type">int</span> app);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_app_quit_handle(<span class="nz-type">int</span> app, <span class="nz-type">int</span> code);
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_window_create_handle(<span class="nz-type">int</span> app, <span class="nz-type">string</span> title, <span class="nz-type">int</span> width, <span class="nz-type">int</span> height, <span class="nz-type">string</span> html, <span class="nz-type">string</span> url);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_destroy_handle(<span class="nz-type">int</span> window);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_show_handle(<span class="nz-type">int</span> window);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_hide_handle(<span class="nz-type">int</span> window);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_eval_handle(<span class="nz-type">int</span> window, <span class="nz-type">string</span> javascript);
+
+<span class="nz-keyword">if</span> (nz_webview_available() == <span class="nz-number">0</span>) {
+    write(<span class="nz-string">"NZNative WebView backend is not installed in this build."</span>);
+} <span class="nz-keyword">else</span> {
+    <span class="nz-type">int</span> app = nz_app_create_handle();
+    <span class="nz-keyword">if</span> (app != <span class="nz-number">0</span>) {
+        <span class="nz-type">string</span> page = <span class="nz-string">"&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;title&gt;NZ&lt;/title&gt;&lt;/head&gt;"</span> +
+                      <span class="nz-string">"&lt;body&gt;&lt;h1&gt;Hello from NZ&lt;/h1&gt;&lt;button onclick=\&quot;document.body.style.background='#dff'\&quot;&gt;Click&lt;/button&gt;&lt;/body&gt;&lt;/html&gt;"</span>;
+        <span class="nz-type">int</span> window = nz_window_create_handle(app, <span class="nz-string">"NZ + NZNative"</span>, <span class="nz-number">960</span>, <span class="nz-number">640</span>, page, <span class="nz-string">""</span>);
+        <span class="nz-keyword">if</span> (window != <span class="nz-number">0</span>) {
+            nz_window_show_handle(window);
+            nz_app_run_handle(app);
+            nz_window_destroy_handle(window);
+        }
+        nz_app_destroy_handle(app);
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="example-bridge" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">06</span>
+          <h2>Full bridge example (form + table)</h2>
+        </div>
+        <p>
+          Same pattern as <code>examples/ui_bridge/main.nz</code>:
+          Bootstrap form, live table, commands <code>ampio</code> / <code>fafao</code>.
+        </p>
+        <div class="code-card" data-lang="nz" data-title="ui_bridge.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>ui_bridge.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.json;
+
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_webview_available();
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_app_create_handle();
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_app_destroy_handle(<span class="nz-type">int</span> app);
+<span class="nz-keyword">extern</span> <span class="nz-type">int</span> nz_window_create_data_handle(<span class="nz-type">int</span> app, <span class="nz-type">string</span> title, <span class="nz-type">int</span> width, <span class="nz-type">int</span> height, <span class="nz-type">string</span> html, <span class="nz-type">string</span> json);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_show_handle(<span class="nz-type">int</span> window);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_destroy_handle(<span class="nz-type">int</span> window);
+<span class="nz-comment">// bridge</span>
+<span class="nz-keyword">extern</span> <span class="nz-type">string</span> nz_window_wait_message_handle(<span class="nz-type">int</span> window);
+<span class="nz-keyword">extern</span> <span class="nz-type">void</span> nz_window_post_handle(<span class="nz-type">int</span> window, <span class="nz-type">string</span> json);
+
+<span class="nz-type">string</span> rows = <span class="nz-string">""</span>;
+<span class="nz-type">int</span> total = <span class="nz-number">0</span>;
+
+<span class="nz-type">string</span> state(<span class="nz-type">string</span> hafatra) {
+    <span class="nz-keyword">return</span> <span class="nz-string">"{\"entana\":["</span> + rows + <span class="nz-string">"],\"total\":"</span> + <span class="nz-type">JSON</span>.stringifyInt(total)
+        + <span class="nz-string">",\"hafatra\":"</span> + <span class="nz-type">JSON</span>.stringifyString(hafatra) + <span class="nz-string">"}"</span>;
+}
+
+<span class="nz-type">string</span> page = <span class="nz-string">"&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;!--nz:bootstrap-css--&gt;&lt;/head&gt;"</span>
+    + <span class="nz-string">"&lt;body class='bg-light'&gt;&lt;div class='container py-4'&gt;"</span>
+    + <span class="nz-string">"&lt;h1 class='mb-3'&gt;Tahiry &lt;span class='badge text-bg-primary' data-nz='total'&gt;&lt;/span&gt;&lt;/h1&gt;"</span>
+    + <span class="nz-string">"&lt;div class='row g-2 mb-3' data-nz-form&gt;"</span>
+    + <span class="nz-string">"&lt;div class='col-6'&gt;&lt;input class='form-control' name='anarana' placeholder='Entana' required&gt;&lt;/div&gt;"</span>
+    + <span class="nz-string">"&lt;div class='col-3'&gt;&lt;input class='form-control' name='isa' type='number' min='1' max='1000000' placeholder='Isa' required&gt;&lt;/div&gt;"</span>
+    + <span class="nz-string">"&lt;div class='col-3'&gt;&lt;button class='btn btn-primary w-100' data-nz-send='ampio'&gt;Ampio&lt;/button&gt;&lt;/div&gt;"</span>
+    + <span class="nz-string">"&lt;/div&gt;"</span>
+    + <span class="nz-string">"&lt;table class='table table-striped bg-white'&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Entana&lt;/th&gt;&lt;th&gt;Isa&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;"</span>
+    + <span class="nz-string">"&lt;tbody data-nz-rows='entana'&gt;&lt;/tbody&gt;&lt;/table&gt;"</span>
+    + <span class="nz-string">"&lt;button class='btn btn-outline-danger' data-nz-send='fafao'&gt;Fafao&lt;/button&gt;"</span>
+    + <span class="nz-string">"&lt;p class='text-muted mt-3' data-nz='hafatra'&gt;&lt;/p&gt;"</span>
+    + <span class="nz-string">"&lt;/div&gt;&lt;!--nz:data--&gt;&lt;!--nz:bootstrap-js--&gt;&lt;/body&gt;&lt;/html&gt;"</span>;
+
+<span class="nz-keyword">if</span> (nz_webview_available() == <span class="nz-number">0</span>) {
+    write(<span class="nz-string">"WebView tsy misy amin'ity build ity."</span>);
+} <span class="nz-keyword">else</span> {
+    <span class="nz-type">int</span> app = nz_app_create_handle();
+    <span class="nz-keyword">if</span> (app != <span class="nz-number">0</span>) {
+        <span class="nz-type">int</span> window = nz_window_create_data_handle(app, <span class="nz-string">"NZ bridge"</span>, <span class="nz-number">900</span>, <span class="nz-number">600</span>, page, state(<span class="nz-string">"Vonona"</span>));
+        <span class="nz-keyword">if</span> (window != <span class="nz-number">0</span>) {
+            nz_window_show_handle(window);
+            <span class="nz-type">string</span> msg = nz_window_wait_message_handle(window);
+            <span class="nz-keyword">while</span> (msg != <span class="nz-string">""</span>) {
+                write(<span class="nz-string">"JS -&gt; NZ: "</span> + msg);
+                <span class="nz-type">JsonDocument</span> d = <span class="nz-type">JsonDocument</span>(msg);
+                <span class="nz-type">string</span> cmd = d.getString(<span class="nz-string">"cmd"</span>);
+                <span class="nz-keyword">if</span> (cmd == <span class="nz-string">"ampio"</span>) {
+                    <span class="nz-type">string</span> anarana = d.getString(<span class="nz-string">"anarana"</span>);
+                    <span class="nz-type">int</span> isa = d.getInt(<span class="nz-string">"isa"</span>);
+                    <span class="nz-keyword">if</span> (rows != <span class="nz-string">""</span>) rows = rows + <span class="nz-string">","</span>;
+                    rows = rows + <span class="nz-string">"{\"anarana\":"</span> + <span class="nz-type">JSON</span>.stringifyString(anarana)
+                        + <span class="nz-string">",\"isa\":"</span> + <span class="nz-type">JSON</span>.stringifyInt(isa) + <span class="nz-string">"}"</span>;
+                    total = total + isa;
+                    nz_window_post_handle(window, state(<span class="nz-string">"Nampiana: "</span> + anarana));
+                } <span class="nz-keyword">else</span> <span class="nz-keyword">if</span> (cmd == <span class="nz-string">"fafao"</span>) {
+                    rows = <span class="nz-string">""</span>;
+                    total = <span class="nz-number">0</span>;
+                    nz_window_post_handle(window, state(<span class="nz-string">"Voafafa"</span>));
+                }
+                msg = nz_window_wait_message_handle(window);
+            }
+            nz_window_destroy_handle(window);
+        }
+        nz_app_destroy_handle(app);
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="build" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">07</span>
+          <h2>Build &amp; deploy on Windows</h2>
+        </div>
+        <ul>
+          <li>
+            Build NZNative with WebView2 SDK available
+            (<code>WEBVIEW2_SDK_DIR</code> if the headers/loader are not on the default path).
+          </li>
+          <li>
+            Compile with <code>nzc</code> built with <code>NZ_ENABLE_NZNATIVE=ON</code>
+            so the loader is linked and <code>nz_native.dll</code> is copied next to the exe.
+          </li>
+          <li>
+            Packaging script: <code>scripts/package-windows.ps1</code>
+            (produces <code>nz-windows-x64.zip</code> / compiler archive).
+          </li>
+          <li>
+            At runtime the process loads <code>nz_native.dll</code> from the same folder
+            as the executable (see <code>runtime/nz_nznative_loader.c</code>).
+          </li>
+        </ul>
+        <div class="code-card" data-lang="cmd" data-title="run">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>Command Prompt</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code>nzc run examples\ui_bridge
+rem or
+nzc build examples\ui_bridge -o ui_bridge.exe
+ui_bridge.exe</code></pre>
+        </div>
+      </section>
+
+      <section id="notes" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">08</span>
+          <h2>Notes &amp; limits</h2>
+        </div>
+        <ul>
+          <li>
+            <code>nz.ui</code> (<code>Window</code> / <code>UI</code> classes) is a migration stub:
+            <code>UI.webviewAvailable()</code> returns <code>false</code> until higher-level FFI wrappers land.
+            Prefer the <code>extern</code> C ABI shown above.
+          </li>
+          <li>
+            If WebView2 is not present on the machine, <code>nz_webview_available()</code> is 0
+            and you should fall back (console message, etc.).
+          </li>
+          <li>
+            Native dialogs, richer filesystem integration, and Promise-style JS replies
+            are listed as future work in the NZNative migration notes.
+          </li>
+          <li>
+            Other platforms: Linux uses WebKitGTK 4.1, macOS uses WKWebView;
+            the same <code>extern</code> API applies when those backends are built.
+          </li>
+        </ul>
+        <p>
+          Related: <a href="document.html">Syntax reference</a>,
+          <a href="stdlib.html">Standard library</a> (JSON helpers under <code>nz.json</code>).
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      function openSidebar() { sidebar.classList.add('open'); backdrop.classList.add('open'); }
+      function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+      const links = document.querySelectorAll('#toc-nav .nav-link');
+      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      function onScroll() {
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 120) current = sec;
+        }
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (current && current.id)));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+  </script>
+</body>
+</html>

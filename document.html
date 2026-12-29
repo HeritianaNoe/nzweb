@@ -28,6 +28,7 @@
         <a href="index.html#examples" style="color:var(--text-secondary);">Examples</a>
         <a href="index.html#installation" style="color:var(--text-secondary);">Install</a>
         <a href="document.html" style="color:var(--accent);font-weight:600;">Docs</a>
+        <a href="windows.html" style="color:var(--text-secondary);">Windows</a>
       </nav>
     </div>
   </header>
@@ -67,6 +68,7 @@
         <a href="index.html#features">Key Features</a>
         <a href="index.html#examples">Interactive Examples</a>
         <a href="index.html#installation">Installation Guide</a>
+        <a href="windows.html">Windows Guide</a>
       </div>
     </aside>
 
@@ -621,17 +623,27 @@ write(identity(<span class="nz-number">42</span>));</code></pre>
         <p>Arrays are dynamic, statically typed and indexed from <code>0</code>. Their size is read only with the <code>length()</code> <strong>method</strong>: there is no <code>.length</code>, <code>.rows</code> or <code>.cols</code> property, and no <code>push</code> / <code>pop</code>. Print an array with <code>write(t)</code> or <code>"{t}"</code>.</p>
 
         <h3>1D arrays: <code>T[]</code></h3>
+        <p>
+          Arrays are dynamic. Core mutators and queries are implemented in the runtime;
+          <code>filter</code> is a compiler intrinsic that builds a new array from a lambda predicate.
+        </p>
 <table class="doc-table">
 <thead><tr><th>Syntax</th><th>Return</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>T[] t = [];</code> / <code>[a, b, c]</code></td><td>T[]</td><td>Empty or initialised array.</td></tr>
-<tr><td><code>t.length()</code></td><td>int</td><td>Number of elements.</td></tr>
+<tr><td><code>t.length()</code></td><td>int</td><td>Number of elements (method, not a property).</td></tr>
 <tr><td><code>t.isEmpty()</code></td><td>bool</td><td>True if empty.</td></tr>
-<tr><td><code>t[i]</code></td><td>T</td><td>Read or write element <code>i</code>.</td></tr>
+<tr><td><code>t[i]</code></td><td>T</td><td>Read or write element <code>i</code> (bounds-checked).</td></tr>
 <tr><td><code>t.add(v)</code> / <code>t.append(v)</code></td><td>void</td><td>Appends at the end.</td></tr>
+<tr><td><code>t.insert(i, v)</code></td><td>void</td><td>Inserts <code>v</code> at index <code>i</code> (shifts the rest).</td></tr>
 <tr><td><code>t.remove(v)</code></td><td>void</td><td>Removes the first occurrence of value <code>v</code>.</td></tr>
 <tr><td><code>t.removeAt(i)</code></td><td>void</td><td>Removes the element at index <code>i</code>.</td></tr>
-<tr><td><code>for (T x : t)</code></td><td>—</td><td>For-each loop.</td></tr>
+<tr><td><code>t.reverse()</code></td><td>void</td><td>Reverses the array in place.</td></tr>
+<tr><td><code>t.sort()</code></td><td>void</td><td>Sorts in place (int, double, string).</td></tr>
+<tr><td><code>t.toList()</code></td><td>List&lt;T&gt;</td><td>Copies into a <code>List&lt;T&gt;</code> (<code>import nz.collections;</code>).</td></tr>
+<tr><td><code>t.max()</code> / <code>t.min()</code> / <code>t.sum()</code></td><td>T / T / T</td><td>Numeric aggregates (int[] and double[]).</td></tr>
+<tr><td><code>t.filter(x =&gt; pred)</code></td><td>T[]</td><td>New array of elements for which the lambda is true.</td></tr>
+<tr><td><code>for (T x : t)</code></td><td>—</td><td>For-each loop (also works on array literals).</td></tr>
 </tbody>
 </table>
 <div class="code-card" data-lang="nz" data-title="array1d.nz">
@@ -663,6 +675,82 @@ write(nums.isEmpty());    <span class="nz-comment">// true</span>
 <span class="nz-keyword">for</span> (<span class="nz-type">int</span> v : [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>]) {
     write(<span class="nz-string">&quot;value: {v}&quot;</span>);
 }</code></pre>
+        </div>
+
+        <h3>insert, reverse, sort, max / min / sum, toList</h3>
+        <div class="code-card" data-lang="nz" data-title="array_functions.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>array_functions.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.collections;
+
+<span class="nz-type">string</span>[] fruits = [<span class="nz-string">"paoma"</span>, <span class="nz-string">"akondro"</span>, <span class="nz-string">"manga"</span>];
+fruits.insert(<span class="nz-number">1</span>, <span class="nz-string">"paiso"</span>);
+write(fruits);
+fruits.reverse();
+write(fruits);
+fruits.sort();
+write(fruits);
+
+<span class="nz-type">List</span>&lt;<span class="nz-type">string</span>&gt; list = fruits.toList();
+list.add(<span class="nz-string">"voasary"</span>);
+write(<span class="nz-string">"list={list.size()} array={fruits.length()} farany={list.get(4)}"</span>);
+
+<span class="nz-type">int</span>[] a = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>];
+write(<span class="nz-string">"max={a.max()} min={a.min()} sum={a.sum()}"</span>);
+
+<span class="nz-type">double</span>[] m = [<span class="nz-number">1.5</span>, <span class="nz-number">2.0</span>, <span class="nz-number">3.0</span>];
+write(<span class="nz-string">"max={m.max()} min={m.min()} sum={m.sum()}"</span>);
+
+<span class="nz-type">int</span>[] b = [<span class="nz-number">3</span>, <span class="nz-number">2</span>, <span class="nz-number">1</span>];
+b.sort();
+write(b);
+a.insert(a.length(), <span class="nz-number">4</span>);
+a.insert(<span class="nz-number">0</span>, <span class="nz-number">0</span>);
+write(a);</code></pre>
+        </div>
+
+        <h3>filter (lambda)</h3>
+        <p>
+          <code>filter</code> is a language built-in for arrays. It returns a <strong>new</strong> array;
+          the original is never modified. The predicate is a lambda of the form
+          <code>x =&gt; expression</code> (or a single-parameter lambda).
+        </p>
+        <div class="code-card" data-lang="nz" data-title="array_filter.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>array_filter.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-type">int</span>[] numbers = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>, <span class="nz-number">5</span>, <span class="nz-number">6</span>, <span class="nz-number">7</span>, <span class="nz-number">8</span>, <span class="nz-number">9</span>, <span class="nz-number">10</span>];
+
+<span class="nz-type">int</span>[] evens = numbers.filter(n =&gt; n % <span class="nz-number">2</span> == <span class="nz-number">0</span>);
+write(evens);                 <span class="nz-comment">// [2, 4, 6, 8, 10]</span>
+
+<span class="nz-type">int</span>[] big = numbers.filter(n =&gt; n &gt; <span class="nz-number">5</span>);
+write(big);                   <span class="nz-comment">// [6, 7, 8, 9, 10]</span>
+
+<span class="nz-type">string</span>[] names = [<span class="nz-string">"Aina"</span>, <span class="nz-string">"Noé"</span>, <span class="nz-string">"Fara"</span>, <span class="nz-string">"Heri"</span>, <span class="nz-string">"Lala"</span>];
+<span class="nz-type">string</span>[] shortNames = names.filter(s =&gt; s.length() &lt;= <span class="nz-number">4</span>);
+write(shortNames);
+
+<span class="nz-comment">// Chaining</span>
+<span class="nz-type">int</span>[] result = numbers
+  .filter(n =&gt; n &gt; <span class="nz-number">3</span>)
+  .filter(n =&gt; n % <span class="nz-number">2</span> == <span class="nz-number">0</span>);
+write(result);                <span class="nz-comment">// [4, 6, 8, 10]</span></code></pre>
         </div>
 
         <h3>Element-wise operations</h3>
@@ -1125,22 +1213,15 @@ write(<span class="nz-string">&quot;square = {f.get()}&quot;</span>);         <s
           </tbody>
         </table>
 
-        <h3>Math library (<code>import nz.math;</code>)</h3>
-        <table class="doc-table">
-          <thead><tr><th>Methods</th><th>Role</th></tr></thead>
-          <tbody>
-            <tr><td><code>pi, e, tau, ln2, ln10</code></td><td>Constants (call with parentheses, e.g. <code>Math.pi()</code>)</td></tr>
-            <tr><td><code>abs, min, max, clamp, sign</code></td><td>Integer tools</td></tr>
-            <tr><td><code>absD, minD, maxD, clampD, signD</code></td><td>Double (real) versions</td></tr>
-            <tr><td><code>square, cube, pow, isqrt, fact, fib, gcd, lcm, isPrime</code></td><td>Integer arithmetic</td></tr>
-            <tr><td><code>sumTo, sumRange, productTo, avg, avg3, distSq</code></td><td>Sums, products, averages, squared distance</td></tr>
-            <tr><td><code>sqrt, cbrt, exp, ln, log10, log, powi, powD, squareD, factD</code></td><td>Powers and logarithms</td></tr>
-            <tr><td><code>sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, toRad, toDeg, wrapPi</code></td><td>Trigonometry (radians)</td></tr>
-            <tr><td><code>trunc, floor, ceil, round, frac</code></td><td>Rounding (returns <code>double</code>)</td></tr>
-            <tr><td><code>hypot, dist, lerp, smoothstep, map</code></td><td>Geometry and interpolation</td></tr>
-            <tr><td><code>seed, random, randomInt, randomRange</code></td><td>Random numbers</td></tr>
-          </tbody>
-        </table>
+        <h3>Math &amp; HTTP</h3>
+        <p>
+          Full API tables and examples for <code>nz.math</code> (constants, trig, roots, GCD, …)
+          and <code>nz.net</code> (<code>HttpClient</code>, <code>HttpServer</code>, status codes)
+          live in the
+          <a href="stdlib.html#math" style="color:var(--accent);font-weight:600;">Standard Library Reference</a>
+          (<a href="stdlib.html#math">Math</a> ·
+          <a href="stdlib.html#net">HTTP</a>).
+        </p>
         <div class="code-card" data-lang="nz" data-title="math_example.nz">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -1155,14 +1236,7 @@ write(<span class="nz-string">&quot;square = {f.get()}&quot;</span>);         <s
           <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
 
 write(<span class="nz-type">Math</span>.abs(-<span class="nz-number">42</span>));               <span class="nz-comment">// 42</span>
-write(<span class="nz-type">Math</span>.clamp(<span class="nz-number">15</span>, <span class="nz-number">0</span>, <span class="nz-number">10</span>));       <span class="nz-comment">// 10</span>
-write(<span class="nz-type">Math</span>.pow(<span class="nz-number">2</span>, <span class="nz-number">10</span>));             <span class="nz-comment">// 1024</span>
-write(<span class="nz-type">Math</span>.gcd(<span class="nz-number">48</span>, <span class="nz-number">18</span>));            <span class="nz-comment">// 6</span>
-write(<span class="nz-type">Math</span>.isPrime(<span class="nz-number">17</span>));            <span class="nz-comment">// true</span>
-write(<span class="nz-type">Math</span>.sqrt(<span class="nz-number">2.0</span>));              <span class="nz-comment">// 1.41421356237309</span>
-write(<span class="nz-type">Math</span>.floor(<span class="nz-number">3.7</span>));             <span class="nz-comment">// 3</span>
-write(<span class="nz-type">Math</span>.round(<span class="nz-number">3.5</span>));             <span class="nz-comment">// 4</span>
-write(<span class="nz-type">Math</span>.avg(<span class="nz-number">3</span>, <span class="nz-number">4</span>));              <span class="nz-comment">// 3.5</span>
+write(<span class="nz-type">Math</span>.sqrt(<span class="nz-number">2.0</span>));              <span class="nz-comment">// ≈ 1.414…</span>
 write(<span class="nz-type">Math</span>.toDeg(<span class="nz-type">Math</span>.pi()));       <span class="nz-comment">// 180</span></code></pre>
         </div>
       </section>

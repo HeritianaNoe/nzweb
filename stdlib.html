@@ -28,6 +28,7 @@
         <a href="index.html#examples" style="color:var(--text-secondary);">Examples</a>
         <a href="index.html#installation" style="color:var(--text-secondary);">Install</a>
         <a href="document.html" style="color:var(--text-secondary);">Docs</a>
+        <a href="windows.html" style="color:var(--text-secondary);">Windows</a>
       </nav>
     </div>
   </header>
@@ -53,15 +54,17 @@
         <a href="#generics" class="nav-link">8. Generic Functions</a>
         <a href="#io" class="nav-link">9. nz.io</a>
         <a href="#math" class="nav-link">10. nz.math</a>
-        <a href="#system" class="nav-link">11. nz.system</a>
-        <a href="#json" class="nav-link">12. nz.json</a>
-        <a href="#exception" class="nav-link">13. nz.exception</a>
-        <a href="#demo" class="nav-link">14. Collections Demo</a>
-        <a href="#notes" class="nav-link">15. Notes &amp; Best Practices</a>
+        <a href="#net" class="nav-link">11. nz.net (HTTP)</a>
+        <a href="#system" class="nav-link">12. nz.system</a>
+        <a href="#json" class="nav-link">13. nz.json</a>
+        <a href="#exception" class="nav-link">14. nz.exception</a>
+        <a href="#demo" class="nav-link">15. Collections Demo</a>
+        <a href="#notes" class="nav-link">16. Notes &amp; Best Practices</a>
       </nav>
       <div class="sidebar-footer-links">
         <p class="sidebar-footer-title">Documentation</p>
         <a href="document.html">Syntax &amp; Language Reference</a>
+        <a href="windows.html">Windows Guide</a>
         <a href="index.html#examples">Interactive Examples</a>
         <a href="index.html#installation">Installation Guide</a>
       </div>
@@ -113,6 +116,7 @@
 <span class="nz-keyword">import</span> nz.collections;
 <span class="nz-keyword">import</span> nz.io;
 <span class="nz-keyword">import</span> nz.math;
+<span class="nz-keyword">import</span> nz.net;
 <span class="nz-keyword">import</span> nz.system;
 <span class="nz-keyword">import</span> nz.json;
 <span class="nz-keyword">import</span> nz.exception;
@@ -197,6 +201,9 @@ write(<span class="nz-string">"Hello {name}, age={age}"</span>);
         <p>
           <code>List&lt;T&gt;</code> is a dynamic (resizable) list that stores elements of the same type.
           It is backed by a <code>T[]</code> array and preserves insertion order.
+          Arrays convert to lists with <code>array.toList()</code>. Filtering is available on the
+          underlying array via the compiler intrinsic <code>arr.filter(x =&gt; ...)</code>;
+          you can also build a filtered list by iterating and calling <code>add</code>.
         </p>
 
         <h3>Constructor &amp; basic properties</h3>
@@ -206,6 +213,8 @@ write(<span class="nz-string">"Hello {name}, age={age}"</span>);
             <tr><td class="mono-accent">List&lt;T&gt;()</td><td>Creates an empty list.</td></tr>
             <tr><td class="mono-accent">int size()</td><td>Number of elements in the list.</td></tr>
             <tr><td class="mono-accent">bool isEmpty()</td><td>True if the list contains no elements.</td></tr>
+            <tr><td class="mono-accent">T[] toArray()</td><td>Returns the backing array.</td></tr>
+            <tr><td class="mono-accent">string toString()</td><td>Readable representation <code>[a, b, c]</code>.</td></tr>
           </tbody>
         </table>
 
@@ -294,9 +303,11 @@ write(<span class="nz-string">"indexOf(30) = {a.indexOf(30)}"</span>);    <span 
           <h2>nz.collections — Map&lt;K, V&gt;</h2>
         </div>
         <p>
-          <code>Map&lt;K,V&gt;</code> is a dictionary (key → value). Keys are unique.
-          Implemented with a pair of arrays (<code>keys[]</code>, <code>values[]</code>).
+          <code>Map&lt;K,V&gt;</code> is a dictionary (key → value). Keys are unique and insertion order is preserved.
+          Internally it uses parallel <code>keys[]</code> / <code>values[]</code> plus a hash table (<code>slots</code>)
+          that rehashes when the load factor exceeds ½.
           Supports map literals: <code>Map&lt;string,int&gt; m = {"a": 1, "b": 2};</code>
+          (and <code>const</code> maps).
         </p>
 
         <h3>Constructor &amp; properties</h3>
@@ -925,12 +936,137 @@ write(<span class="nz-string">"pid={Process.currentPid()}"</span>);</code></pre>
             <tr><td class="mono-accent">static double avg(int a, int b)</td><td>Average of two integers.</td></tr>
           </tbody>
         </table>
+        <h3>Full example — Math</h3>
+        <div class="code-card" data-lang="nz" data-title="math_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>math_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.math;
+
+write(<span class="nz-type">Math</span>.abs(-<span class="nz-number">42</span>));                 <span class="nz-comment">// 42</span>
+write(<span class="nz-type">Math</span>.clamp(<span class="nz-number">15</span>, <span class="nz-number">0</span>, <span class="nz-number">10</span>));         <span class="nz-comment">// 10</span>
+write(<span class="nz-type">Math</span>.pow(<span class="nz-number">2</span>, <span class="nz-number">10</span>));               <span class="nz-comment">// 1024</span>
+write(<span class="nz-type">Math</span>.gcd(<span class="nz-number">48</span>, <span class="nz-number">18</span>));              <span class="nz-comment">// 6</span>
+write(<span class="nz-type">Math</span>.isPrime(<span class="nz-number">17</span>));              <span class="nz-comment">// true</span>
+write(<span class="nz-type">Math</span>.sqrt(<span class="nz-number">2.0</span>));                <span class="nz-comment">// ≈ 1.414…</span>
+write(<span class="nz-type">Math</span>.floor(<span class="nz-number">3.7</span>));               <span class="nz-comment">// 3</span>
+write(<span class="nz-type">Math</span>.round(<span class="nz-number">3.5</span>));               <span class="nz-comment">// 4</span>
+write(<span class="nz-type">Math</span>.avg(<span class="nz-number">3</span>, <span class="nz-number">4</span>));                <span class="nz-comment">// 3.5</span>
+write(<span class="nz-type">Math</span>.toDeg(<span class="nz-type">Math</span>.pi()));         <span class="nz-comment">// 180</span>
+write(<span class="nz-type">Math</span>.sin(<span class="nz-type">Math</span>.pi() / <span class="nz-number">2.0</span>));     <span class="nz-comment">// ≈ 1.0</span>
+write(<span class="nz-type">Math</span>.hypot(<span class="nz-number">3.0</span>, <span class="nz-number">4.0</span>));          <span class="nz-comment">// 5.0</span>
+write(<span class="nz-type">Math</span>.lerp(<span class="nz-number">0.0</span>, <span class="nz-number">10.0</span>, <span class="nz-number">0.5</span>));    <span class="nz-comment">// 5.0</span></code></pre>
+        </div>
       </section>
 
-      <!-- 11. nz.system -->
-      <section id="system" class="doc-section">
+      <!-- 11. nz.net -->
+      <section id="net" class="doc-section">
         <div class="section-heading">
           <span class="section-num">11</span>
+          <h2>nz.net — HTTP client &amp; server</h2>
+        </div>
+        <p>
+          Package <code>nz.net</code>: plain HTTP/1.1 over TCP (<code>http://</code> only; TLS/https is not supported).
+          Import: <code>import nz.net;</code>
+        </p>
+
+        <h3>HttpStatus</h3>
+        <p>
+          Named constants such as <code>HttpStatus.OK</code> (200), <code>NotFound</code> (404),
+          <code>InternalServerError</code> (500), plus <code>HttpStatus.reason(code)</code> for the reason phrase.
+        </p>
+
+        <h3>HttpResponse</h3>
+        <table class="doc-table">
+          <thead><tr><th>Member / method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">int status</td><td>Status code (0 = transport failure).</td></tr>
+            <tr><td class="mono-accent">string reasonPhrase</td><td>Reason text.</td></tr>
+            <tr><td class="mono-accent">string body</td><td>Response body.</td></tr>
+            <tr><td class="mono-accent">string header(name, fallback="")</td><td>Read a header (case-insensitive).</td></tr>
+            <tr><td class="mono-accent">void setHeader(name, value)</td><td>Set a header.</td></tr>
+            <tr><td class="mono-accent">text / json / html / redirect / file / …</td><td>Builders for common responses (server side).</td></tr>
+            <tr><td class="mono-accent">bool isSuccess()</td><td>True if status is 2xx.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>HttpClient</h3>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">HttpClient(host, port=80)</td><td>Client bound to a host/port.</td></tr>
+            <tr><td class="mono-accent">void setTimeout(int ms)</td><td>Request timeout (default 30000).</td></tr>
+            <tr><td class="mono-accent">void setHeader(name, value)</td><td>Default header on every request.</td></tr>
+            <tr><td class="mono-accent">string lastError</td><td>Transport error message when status is 0.</td></tr>
+            <tr><td class="mono-accent">get / head / post / put / patch / remove</td><td>HTTP methods (path + optional body).</td></tr>
+            <tr><td class="mono-accent">request(method, path, body, …)</td><td>Generic request.</td></tr>
+            <tr><td class="mono-accent">static fetch(url)</td><td>One-shot GET on a full <code>http://</code> URL.</td></tr>
+            <tr><td class="mono-accent">static send(method, url, body)</td><td>One-shot request on a full URL.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Redirects (301/302/303/307/308) are followed up to <code>maxRedirects</code> (default 5).
+          <code>https://</code> targets are never followed.
+        </p>
+
+        <h3>HttpServer (summary)</h3>
+        <p>
+          <code>HttpServer(host, port)</code> / <code>HttpServer.create(host, port)</code>,
+          then set a handler and call <code>listen()</code> / <code>serveOnce()</code> / <code>serveForever()</code>.
+          Handlers receive <code>HttpRequest</code> (method, path, query, headers, body, form/param helpers)
+          and return <code>HttpResponse</code>.
+        </p>
+
+        <h3>Full example — HttpClient</h3>
+        <div class="code-card" data-lang="nz" data-title="http_client.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>http_client.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.net;
+
+<span class="nz-type">HttpClient</span> client = <span class="nz-type">HttpClient</span>(<span class="nz-string">"127.0.0.1"</span>, <span class="nz-number">8080</span>);
+client.setTimeout(<span class="nz-number">3000</span>);
+client.setHeader(<span class="nz-string">"Accept"</span>, <span class="nz-string">"application/json"</span>);
+
+<span class="nz-type">HttpResponse</span> res = client.get(<span class="nz-string">"/"</span>);
+<span class="nz-keyword">if</span> (res.status == <span class="nz-number">0</span>) {
+    <span class="nz-comment">// transport failure: DNS, connection refused, timeout, malformed reply</span>
+    write(<span class="nz-string">"Request failed: "</span> + client.lastError);
+    write(<span class="nz-string">"Start a server on 127.0.0.1:8080 and retry."</span>);
+    <span class="nz-keyword">return</span>;
+}
+
+write(<span class="nz-string">"Status: "</span> + res.status.toString() + <span class="nz-string">" "</span> + res.reasonPhrase);
+write(<span class="nz-string">"Content-Type: "</span> + res.header(<span class="nz-string">"Content-Type"</span>, <span class="nz-string">"(none)"</span>));
+write(res.body);
+
+<span class="nz-type">HttpResponse</span> created = client.post(<span class="nz-string">"/items"</span>, <span class="nz-string">"{\"name\":\"nz\"}"</span>);
+write(<span class="nz-string">"POST -&gt; "</span> + created.status.toString());
+
+<span class="nz-comment">// One-shot request on a full URL</span>
+<span class="nz-type">HttpResponse</span> other = <span class="nz-type">HttpClient</span>.fetch(<span class="nz-string">"http://127.0.0.1:8080/health"</span>);
+write(<span class="nz-string">"fetch -&gt; "</span> + other.status.toString());</code></pre>
+        </div>
+      </section>
+
+      <!-- 12. nz.system -->
+      <section id="system" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">12</span>
           <h2>nz.system — Thread, Lock, Future, Date, Time, DateTime</h2>
         </div>
 
@@ -1141,10 +1277,10 @@ exit(EXIT_SUCCESS);</code></pre>
         </div>
       </section>
 
-      <!-- 12. nz.json -->
+      <!-- 13. nz.json -->
       <section id="json" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">12</span>
+          <span class="section-num">13</span>
           <h2>nz.json — JSON</h2>
         </div>
         <p>
@@ -1183,10 +1319,10 @@ write(d.getString(<span class="nz-string">"name"</span>));</code></pre>
         </div>
       </section>
 
-      <!-- 13. nz.exception -->
+      <!-- 14. nz.exception -->
       <section id="exception" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">13</span>
+          <span class="section-num">14</span>
           <h2>nz.exception — Err</h2>
         </div>
         <div class="code-card" data-lang="nz" data-title="err_demo.nz">
@@ -1209,10 +1345,10 @@ Err.failKind(<span class="nz-string">"ValidationException"</span>, <span class="
         </div>
       </section>
 
-      <!-- 14. Collections Demo -->
+      <!-- 15. Collections Demo -->
       <section id="demo" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">14</span>
+          <span class="section-num">15</span>
           <h2>Full Example — Collections Demo</h2>
         </div>
         <p>Complete runnable example (from examples/collections):</p>
@@ -1276,10 +1412,10 @@ write(<span class="nz-string">"identity(\"NZ\") = {identity(\"NZ\")}"</span>);</
         </div>
       </section>
 
-      <!-- 15. Notes -->
+      <!-- 16. Notes -->
       <section id="notes" class="doc-section">
         <div class="section-heading">
-          <span class="section-num">15</span>
+          <span class="section-num">16</span>
           <h2>Notes &amp; Best Practices</h2>
         </div>
         <ul style="margin-left:1.25rem;line-height:1.8;">
