@@ -100,9 +100,10 @@
         </div>
 
         <p>A <code>.nz</code> source file is a compilation unit. It may contain package, imports, declarations, and <strong>top-level statements</strong>.</p>
-        <div class="callout-box"><div class="callout-title">Entry point rule</div>
+        <div class="callout-box"><div class="callout-title">Entry point &amp; package</div>
           The NZ compiler always treats <code>main.nz</code> as the program entry. There is no <code>void main()</code>.
           Top-level statements in <code>main.nz</code> run in source order. Top-level variables are global.
+          <strong>Every</strong> <code>.nz</code> file must declare a package (e.g. <code>package app;</code>).
         </div>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
@@ -115,7 +116,9 @@
               <span>main.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.system;
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> app;
+
+<span class="nz-keyword">import</span> nz.system;
 
 <span class="nz-type">string</span>[] args = <span class="nz-type">System</span>.args();   <span class="nz-comment">// args[0] = program name</span>
 <span class="nz-type">int</span> count = <span class="nz-number">0</span>;
@@ -584,7 +587,7 @@ write(nzFromCharCode(<span class="nz-number">65</span>));         <span class="n
           <h2>Functions &amp; Generics</h2>
         </div>
 
-        <p>Functions use a block body. Default parameters and generic type parameters are supported.</p>
+        <p>Functions use a block body or a single-expression body with <code>=&gt;</code>. Default parameters and generic type parameters are supported. The short form is also used for <code>filter</code> predicates.</p>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -600,9 +603,9 @@ write(nzFromCharCode(<span class="nz-number">65</span>));         <span class="n
     <span class="nz-keyword">return</span> a + b;
 }
 
-<span class="nz-keyword">void</span> greet(<span class="nz-type">string</span> name = <span class="nz-string">&quot;World&quot;</span>) {
-    write(<span class="nz-string">&quot;Hello, &quot;</span> + name);
-}
+<span class="nz-comment">// Expression-bodied functions</span>
+<span class="nz-type">int</span> add(<span class="nz-type">int</span> a, <span class="nz-type">int</span> b) =&gt; a + b;
+<span class="nz-keyword">void</span> greet(<span class="nz-type">string</span> name = <span class="nz-string">&quot;World&quot;</span>) =&gt; write(<span class="nz-string">&quot;Hello, {name}&quot;</span>);
 
 T identity&lt;T&gt;(T value) {
     <span class="nz-keyword">return</span> value;
@@ -610,7 +613,10 @@ T identity&lt;T&gt;(T value) {
 
 <span class="nz-type">int</span> r = addition(<span class="nz-number">3</span>, <span class="nz-number">4</span>);
 greet(<span class="nz-string">&quot;Aina&quot;</span>);
-write(identity(<span class="nz-number">42</span>));</code></pre>
+write(identity(<span class="nz-number">42</span>));
+
+<span class="nz-type">int</span>[] nums = [<span class="nz-number">1</span>, <span class="nz-number">2</span>, <span class="nz-number">3</span>, <span class="nz-number">4</span>];
+<span class="nz-type">int</span>[] even = nums.filter(n =&gt; n % <span class="nz-number">2</span> == <span class="nz-number">0</span>);</code></pre>
         </div>
       </section>
 
@@ -1125,6 +1131,15 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
           <span class="section-num">14</span>
           <h2>Imports &amp; Modules</h2>
         </div>
+
+        <div class="callout-box"><div class="callout-title">Package declaration required</div>
+          Every <code>.nz</code> file (including <code>main.nz</code> and <code>*_test.nz</code>) <strong>must</strong> start with a package declaration, e.g. <code>package app;</code>. A file without one is a compile error.
+        </div>
+
+        <p>Package and dotted package-import names contain only lowercase ASCII letters <code>a</code>–<code>z</code>, with dots separating components. They must match the directory layout under the project <code>root</code> configured in <code>build.json</code>. For <code>defaultPackage</code> <code>app</code>, package <code>app.utils</code> lives under <code>src/utils</code>. A package declaration that does not match the configured name is an error.</p>
+
+        <p>In <code>build.json</code>, each entry of <code>packages</code> maps a package name to a file under <code>root</code>. Files of <code>defaultPackage</code> are visible to <code>main.nz</code> without an import; other packages need <code>import</code>.</p>
+
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -1136,12 +1151,18 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
               <span>main.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">package</span> nz.io;
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> app;
 
-<span class="nz-keyword">import</span> nz.math;                 <span class="nz-comment">// qualified package name</span>
-<span class="nz-keyword">import</span> <span class="nz-string">&quot;lib/geometry.nz&quot;</span>;       <span class="nz-comment">// relative file path</span>
-<span class="nz-keyword">import</span> nz.collections;</code></pre>
+<span class="nz-keyword">import</span> nz.system;              <span class="nz-comment">// standard library package</span>
+<span class="nz-keyword">import</span> nz.math;
+<span class="nz-keyword">import</span> nz.collections;
+<span class="nz-keyword">import</span> app.utils;              <span class="nz-comment">// project package (src/utils/...)</span>
+
+write(<span class="nz-string">&quot;hello from {System.version}&quot;</span>);</code></pre>
         </div>
+
+        <p>Relative file imports with a string path are also supported where useful:</p>
+        <pre class="code-pre"><code><span class="nz-keyword">import</span> <span class="nz-string">&quot;lib/geometry.nz&quot;</span>;</code></pre>
       </section>
 
       <section id="sec-12" class="doc-section">
@@ -1150,7 +1171,7 @@ write(<span class="nz-string">&quot;Color = {c}, Day = {today}&quot;</span>);</c
           <h2>Concurrency</h2>
         </div>
 
-        <p><code>Thread</code>, <code>Lock</code>, <code>Future&lt;T&gt;</code> via the standard library.</p>
+        <p><code>Thread</code>, <code>Lock</code>, <code>Future&lt;T&gt;</code> and <code>ThreadPool</code> are provided by <code>import nz.system;</code>. Tasks submitted to a pool must be top-level <code>void</code> functions. <code>pool.wait()</code> waits until the queue is idle; <code>pool.shutdown()</code> drains remaining work and rejects new submissions. Unhandled task exceptions are reported by <code>wait()</code>/<code>shutdown()</code>. Pools are also drained before the program exits.</p>
         <div class="code-card" data-lang="nz" data-title="main.nz">
           <div class="code-card-header">
             <div class="code-card-title">
@@ -1188,7 +1209,21 @@ t2.wait();
 write(<span class="nz-string">&quot;total = {total}&quot;</span>);            <span class="nz-comment">// 2000</span>
 
 <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(square, <span class="nz-number">5</span>);
-write(<span class="nz-string">&quot;square = {f.get()}&quot;</span>);         <span class="nz-comment">// 25</span></code></pre>
+write(<span class="nz-string">&quot;square = {f.get()}&quot;</span>);         <span class="nz-comment">// 25</span>
+
+<span class="nz-comment">// ThreadPool: fixed workers, top-level void tasks</span>
+<span class="nz-type">int</span> sum = <span class="nz-number">0</span>;
+<span class="nz-type">Lock</span> guard = <span class="nz-type">Lock</span>();
+<span class="nz-type">void</span> inc(<span class="nz-type">int</span> value) {
+    guard.lock();
+    sum += value;
+    guard.unlock();
+}
+<span class="nz-type">ThreadPool</span> pool = <span class="nz-type">ThreadPool</span>(<span class="nz-number">4</span>);
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; <span class="nz-number">100</span>; i++) pool.submit(inc, <span class="nz-number">1</span>);
+pool.wait();
+write(<span class="nz-string">&quot;sum = {sum}, workers = {pool.size()}&quot;</span>);
+pool.shutdown();</code></pre>
         </div>
       </section>
 
@@ -1264,6 +1299,7 @@ write(<span class="nz-type">Math</span>.toDeg(<span class="nz-type">Math</span>.
             <tr><td><code>nzc run main.nz</code></td><td>Compiles and runs a single file.</td></tr>
             <tr><td><code>nzc build main.nz -o app</code></td><td>Compiles a single file and names the executable.</td></tr>
             <tr><td><code>nzc --check main.nz</code></td><td>Checks syntax and types without compiling.</td></tr>
+            <tr><td><code>nzc test [dir]</code></td><td>Runs every <code>*_test.nz</code> under the directory (default current). Uses <code>nz.test</code> helpers.</td></tr>
           </tbody>
         </table>
 

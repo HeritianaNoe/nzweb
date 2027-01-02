@@ -17,7 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const codeExamples = {
     hello: {
       filename: "main.nz",
-      raw: `write("Hello from NZ Language!");
+      raw: `package app;
+
+write("Hello from NZ Language!");
 
 int x = 10;
 int y = 32;
@@ -36,7 +38,9 @@ string b = 'single quotes';
 
 write(a);
 write(b);`,
-      highlighted: `<span class="fn">write</span>(<span class="str">"Hello from NZ Language!"</span>);
+      highlighted: `<span class="kw">package</span> app;
+
+<span class="fn">write</span>(<span class="str">"Hello from NZ Language!"</span>);
 
 <span class="type">int</span> x = <span class="num">10</span>;
 <span class="type">int</span> y = <span class="num">32</span>;
@@ -59,7 +63,9 @@ write(b);`,
 
     oop: {
       filename: "main.nz",
-      raw: `interface Shape {
+      raw: `package app;
+
+interface Shape {
     double area();
     string name();
 }
@@ -95,7 +101,9 @@ write(r.name());
 write(r.area());
 write(s.name());
 write(s.area());`,
-      highlighted: `<span class="kw">interface</span> <span class="type">Shape</span> {
+      highlighted: `<span class="kw">package</span> app;
+
+<span class="kw">interface</span> <span class="type">Shape</span> {
     <span class="type">double</span> <span class="fn">area</span>();
     <span class="type">string</span> <span class="fn">name</span>();
 }
@@ -135,7 +143,9 @@ write(s.area());`,
 
     http: {
       filename: "main.nz",
-      raw: `import nz.net;
+      raw: `package app;
+
+import nz.net;
 
 HttpClient client = HttpClient("127.0.0.1", 8080);
 client.setTimeout(3000);
@@ -157,7 +167,9 @@ write("POST -> " + toString(created.status));
 
 HttpResponse other = HttpClient.fetch("http://127.0.0.1:8080/health");
 write("fetch -> " + toString(other.status));`,
-      highlighted: `<span class="kw">import</span> nz.net;
+      highlighted: `<span class="kw">package</span> app;
+
+<span class="kw">import</span> nz.net;
 
 <span class="type">HttpClient</span> client = <span class="fn">HttpClient</span>(<span class="str">"127.0.0.1"</span>, <span class="num">8080</span>);
 client.<span class="fn">setTimeout</span>(<span class="num">3000</span>);

@@ -56,7 +56,8 @@
         <a href="#math" class="nav-link">10. nz.math</a>
         <a href="#net" class="nav-link">11. nz.net (HTTP)</a>
         <a href="#system" class="nav-link">12. nz.system</a>
-        <a href="#json" class="nav-link">13. nz.json</a>
+        <a href="#json" class="nav-link">13. nz.io.json / csv / xml</a>
+        <a href="#encoding" class="nav-link">13b. nz.system.encoding</a>
         <a href="#exception" class="nav-link">14. nz.exception</a>
         <a href="#demo" class="nav-link">15. Collections Demo</a>
         <a href="#notes" class="nav-link">16. Notes &amp; Best Practices</a>
@@ -118,7 +119,7 @@
 <span class="nz-keyword">import</span> nz.math;
 <span class="nz-keyword">import</span> nz.net;
 <span class="nz-keyword">import</span> nz.system;
-<span class="nz-keyword">import</span> nz.json;
+<span class="nz-keyword">import</span> nz.io.json;
 <span class="nz-keyword">import</span> nz.exception;
 
 <span class="nz-comment">// Classic path style (still supported)</span>
@@ -973,7 +974,7 @@ write(<span class="nz-type">Math</span>.lerp(<span class="nz-number">0.0</span>,
           <h2>nz.net — HTTP client &amp; server</h2>
         </div>
         <p>
-          Package <code>nz.net</code>: plain HTTP/1.1 over TCP (<code>http://</code> only; TLS/https is not supported).
+          Package <code>nz.net</code>: HTTP and HTTPS (certificate verification via WinHTTP on Windows, system libcurl elsewhere; <code>NZ_CA_BUNDLE</code> for a private CA on Linux/macOS).
           Import: <code>import nz.net;</code>
         </p>
 
@@ -1067,7 +1068,7 @@ write(<span class="nz-string">"fetch -&gt; "</span> + other.status.toString());<
       <section id="system" class="doc-section">
         <div class="section-heading">
           <span class="section-num">12</span>
-          <h2>nz.system — Thread, Lock, Future, Date, Time, DateTime</h2>
+          <h2>nz.system — Thread, Lock, Future, ThreadPool, Date, Time, DateTime</h2>
         </div>
 
         <h3>Thread</h3>
@@ -1137,6 +1138,46 @@ lock.unlock();</code></pre>
 <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt; f = <span class="nz-type">Future</span>&lt;<span class="nz-type">int</span>&gt;(compute, <span class="nz-number">5</span>);
 <span class="nz-type">int</span> result = f.get();          <span class="nz-comment">// 25</span>
 write(<span class="nz-string">"done? {f.isDone()}"</span>);   <span class="nz-comment">// true</span></code></pre>
+        </div>
+
+        <h3>ThreadPool (native)</h3>
+        <p>Fixed number of worker threads. Submit top-level <code>void</code> functions. <code>wait()</code> waits until the queue is idle; <code>shutdown()</code> drains and stops accepting work.</p>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">ThreadPool(int workers)</td><td>Create pool with fixed worker count.</td></tr>
+            <tr><td class="mono-accent">void submit(fn, arg)</td><td>Queue a top-level void function with one argument.</td></tr>
+            <tr><td class="mono-accent">void wait()</td><td>Wait until the queue is idle.</td></tr>
+            <tr><td class="mono-accent">void shutdown()</td><td>Drain queued work and reject new submissions.</td></tr>
+            <tr><td class="mono-accent">int size()</td><td>Number of workers.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="pool_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>pool_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> app;
+<span class="nz-keyword">import</span> nz.system;
+
+<span class="nz-type">int</span> total = <span class="nz-number">0</span>;
+<span class="nz-type">Lock</span> guard = <span class="nz-type">Lock</span>();
+<span class="nz-type">void</span> add(<span class="nz-type">int</span> value) {
+    guard.lock();
+    total += value;
+    guard.unlock();
+}
+<span class="nz-type">ThreadPool</span> pool = <span class="nz-type">ThreadPool</span>(<span class="nz-number">4</span>);
+<span class="nz-keyword">for</span> (<span class="nz-type">int</span> i = <span class="nz-number">0</span>; i &lt; <span class="nz-number">100</span>; i++) pool.submit(add, <span class="nz-number">1</span>);
+pool.wait();
+write(<span class="nz-string">&quot;total: {total}&quot;</span>);
+pool.shutdown();</code></pre>
         </div>
 
         <h3>Date</h3>
@@ -1281,10 +1322,13 @@ exit(EXIT_SUCCESS);</code></pre>
       <section id="json" class="doc-section">
         <div class="section-heading">
           <span class="section-num">13</span>
-          <h2>nz.json — JSON</h2>
+          <h2>nz.io.json, nz.io.csv, nz.io.xml</h2>
+        </div>
+        <div class="callout-box"><div class="callout-title">Breaking change</div>
+          <code>nz.json</code> is now <code>nz.io.json</code>, and <code>nz.xml</code> is now <code>nz.io.xml</code>. Update imports accordingly.
         </div>
         <p>
-          JSON library conforming to RFC 8259. Classes <code>JsonValue</code> and static JSON helpers.
+          JSON library conforming to RFC 8259. Classes <code>JsonValue</code> / <code>JsonDocument</code> and static helpers. CSV (RFC 4180) and XML are also under <code>nz.io.*</code>.
         </p>
         <div class="code-card" data-lang="nz" data-title="json_demo.nz">
           <div class="code-card-header">
@@ -1297,7 +1341,7 @@ exit(EXIT_SUCCESS);</code></pre>
               <span>json_demo.nz</span>
             </div>
           </div>
-          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.json;
+          <pre class="code-pre"><code><span class="nz-keyword">import</span> nz.io.json;
 
 <span class="nz-type">string</span> raw = <span class="nz-string">"{\"name\":\"Aina\",\"age\":21,\"tags\":[\"dev\",\"nz\"]}"</span>;
 <span class="nz-type">JsonValue</span> doc = <span class="nz-type">JsonValue</span>(raw);
@@ -1320,6 +1364,69 @@ write(d.getString(<span class="nz-string">"name"</span>));</code></pre>
       </section>
 
       <!-- 14. nz.exception -->
+
+
+        <h3>CSV (nz.io.csv)</h3>
+        <p><code>Csv.parse</code>, <code>Csv.stringify</code>, <code>Csv.readFile</code>, <code>Csv.writeFile</code> follow RFC 4180. Use <code>CsvTable</code> for row/column access.</p>
+        <div class="code-card" data-lang="nz" data-title="csv_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>csv_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> app;
+<span class="nz-keyword">import</span> nz.io.csv;
+
+<span class="nz-type">CsvTable</span> t = Csv.parse(<span class="nz-string">&quot;a,b,c\n1,,3\n&quot;</span>);
+write(<span class="nz-string">&quot;rows={t.rowCount()}&quot;</span>);
+write(t.get(<span class="nz-number">0</span>, <span class="nz-number">0</span>));   <span class="nz-comment">// a</span>
+<span class="nz-type">string</span> out = Csv.stringify(t);</code></pre>
+        </div>
+      <section id="encoding" class="doc-section">
+        <div class="section-heading">
+          <span class="section-num">13b</span>
+          <h2>nz.system.encoding — Base64, Hex, URL</h2>
+        </div>
+        <p>Encode and decode UTF-8 text. Decoding throws <code>EncodingException</code> on malformed input or non-text results.</p>
+        <table class="doc-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-accent">Encoding.base64Encode(s)</td><td>Standard Base64.</td></tr>
+            <tr><td class="mono-accent">Encoding.base64Decode(s)</td><td>Decode Base64.</td></tr>
+            <tr><td class="mono-accent">Encoding.base64UrlEncode(s)</td><td>URL-safe Base64 without padding (JWT).</td></tr>
+            <tr><td class="mono-accent">Encoding.base64UrlDecode(s)</td><td>Decode URL-safe Base64.</td></tr>
+            <tr><td class="mono-accent">Encoding.hexEncode(s)</td><td>Hex encode.</td></tr>
+            <tr><td class="mono-accent">Encoding.hexDecode(s)</td><td>Hex decode.</td></tr>
+            <tr><td class="mono-accent">Encoding.urlEncode(s)</td><td>Percent-encode.</td></tr>
+            <tr><td class="mono-accent">Encoding.urlDecode(s)</td><td>Percent-decode.</td></tr>
+            <tr><td class="mono-accent">Encoding.formDecode(s)</td><td>HTML form decode (<code>+</code> as space).</td></tr>
+          </tbody>
+        </table>
+        <div class="code-card" data-lang="nz" data-title="encoding_demo.nz">
+          <div class="code-card-header">
+            <div class="code-card-title">
+              <span class="code-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </span>
+              <span>encoding_demo.nz</span>
+            </div>
+          </div>
+          <pre class="code-pre"><code><span class="nz-keyword">package</span> app;
+<span class="nz-keyword">import</span> nz.system.encoding;
+
+write(Encoding.base64Encode(<span class="nz-string">&quot;salama&quot;</span>));     <span class="nz-comment">// c2FsYW1h</span>
+write(Encoding.urlEncode(<span class="nz-string">&quot;a b&amp;c&quot;</span>));         <span class="nz-comment">// a%20b%26c</span>
+write(Encoding.hexEncode(<span class="nz-string">&quot;Az é&quot;</span>));
+write(Encoding.base64UrlEncode(<span class="nz-string">&quot;~~~?&quot;</span>));</code></pre>
+        </div>
+      </section>
       <section id="exception" class="doc-section">
         <div class="section-heading">
           <span class="section-num">14</span>
